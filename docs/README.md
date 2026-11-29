@@ -35,11 +35,11 @@ APR-002 / [ADR-0001](decisions/ADR-0001-documentation-first-workflow.md).
 | ----- | ---- | ---------- | ------ | --------------------- |
 | 0 | Documentation foundation | Owner request for engineering rules | **Approved** (APR-002) | This index + `AGENTS.md` + `process/`, `foundation/`, `decisions/`, `stages/00-documentation-foundation/SR-001.md` |
 | 1 | Discovery & requirements | Stage 0 approved; Q-006 answered; Q-009 answered | In progress — analysis, candidate workflows, Draft SRS, Draft use cases and proposed scope documented; exit on hold pending Q-007, Q-012–Q-038 | `product/` + `workflows/` + `requirements/` + `use-cases/` + `stages/01-requirements/SR-002.md` |
-| 2 | Architecture & technical decisions | Stage 1 approved; Q-002, Q-005, Q-011 answered | Draft analysis only — entry on hold pending Stage 1 baseline, Q-002, Q-005, Q-011, Q-036–Q-038 | `architecture/` + `decisions/` + `stages/02-architecture/SR-003.md` |
+| 2 | Architecture & technical decisions | Stage 1 approved; Q-002, Q-005, Q-011 answered | Draft analysis only — entry on hold pending Stage 1 baseline, Q-005 and Q-036–Q-038; ADR-0012 accepted for `SLICE-001` only (APR-006) | `architecture/` + `decisions/` + `stages/02-architecture/SR-003.md` |
 | 3 | Contracts & data design | Stage 2 ADRs approved | Not started | `stages/03-contracts/` |
 | 4 | UX & interaction design | Stage 3 contracts reviewed; Q-004, Q-007 answered | Draft analysis only — entry on hold pending Stage 3, Q-004, Q-007, Q-039–Q-042 | `design/` + `stages/04-design/SR-004.md` |
 | 5 | Delivery planning | Stages 1–4 approved; Q-008 answered | Draft analysis only — entry on hold pending Stages 1–4 and Q-008 | `planning/` + `stages/05-delivery-plan/SR-005.md` |
-| 6 | Implementation | Stage 5 approved; per-slice approval recorded | Not started | `stages/06-implementation/` + approved workspaces |
+| 6 | Implementation | Stage 5 approved; per-slice approval recorded | In progress — `SLICE-001` approved by APR-006 with a one-slice Stage 1–5 waiver; all other slices on hold | `stages/06-implementation/SR-007.md` + `apps/web`, `apps/api`, `packages/shared` scaffold |
 | 7 | Verification & quality | Approved slices complete | Draft analysis only — entry on hold pending approved Stage 6 slices | `quality/` + `stages/07-quality/SR-006.md` |
 | 8 | Release & operations | Stage 7 passed | Not started | `stages/08-operations/` |
 
@@ -149,6 +149,8 @@ stage.
 | D-077 | [Security checklist](quality/security-checklist.md) | 7 | Draft — CHK-001–CHK-040 unverified | Project owner (not yet approved) | 2026-11-29 |
 | D-078 | [Payment testing](quality/payment-testing.md) | 7 | Draft — PT-001–PT-022; sandbox/mocked only | Project owner (not yet approved) | 2026-11-29 |
 | D-079 | [Stage 7 report (SR-006)](stages/07-quality/SR-006.md) | 7 | Draft — entry review Hold; analysis only | Project owner (not yet approved) | 2026-11-29 |
+| D-080 | [ADR-0012](decisions/ADR-0012-initial-monorepo-scaffolding.md) | 2 / 6 | Accepted for `SLICE-001` only — Express and minimal layout | APR-006 | 2026-11-29 |
+| D-081 | [Stage 6 report (SR-007)](stages/06-implementation/SR-007.md) | 6 | Approved — `SLICE-001` authorized by APR-006; implementation record in §13 | APR-006 | 2026-11-29 |
 
 APR-004 approved D-022 and D-023 as the Stage 1 **product-direction baseline**. It does
 not approve a requirements baseline, implementation or numeric KPI targets. APR-005
@@ -189,6 +191,14 @@ payment credential or production data is used in development or automated tests;
 sandbox and mocked gateway paths are proposed only. See
 [SR-006](stages/07-quality/SR-006.md) and the
 [quality approval request](stages/07-quality/SR-006.md#9-approval-request).
+D-080/D-081 were Draft approval documentation and are now approved. APR-006 accepts
+[ADR-0012](decisions/ADR-0012-initial-monorepo-scaffolding.md) (Express and the minimal
+`apps/web`/`apps/api`/`packages/shared` layout) and authorizes `SLICE-001` in
+[SR-007](stages/06-implementation/SR-007.md) with exact scope and `AC-S-01`–`AC-S-12`.
+APR-006 waives the Stage 1–5 entry gates **for this scaffold only**; Stages 1–5 remain
+Draft/Hold and no business feature, MongoDB model, payment integration or real secret is
+authorized. See the [approval record](stages/06-implementation/SR-007.md#12-approval-record)
+and [implementation record](stages/06-implementation/SR-007.md#13-implementation-record).
 APR-003 / ADR-0003 superseded APR-001 and restored a KPI section with definitions only.
 
 ## Canonical sources (single source of truth)
@@ -212,6 +222,7 @@ APR-003 / ADR-0003 superseded APR-001 and restored a KPI section with definition
 | Proposed UX journeys, IA, screen inventory, design system and wireframe rules (Draft; not an approved baseline) | [Design documents](design/) — journeys, IA, page inventory, design system, component guidelines and wireframe requirements |
 | Proposed roadmap, milestones, epics, stories, tasks and delivery gates (Draft; not an approved plan) | [Planning documents](planning/) — roadmap, milestones, epics, user stories, backlog, sprint plan, DoR and DoD |
 | Proposed risks, test strategy, security controls and payment test cases (Draft; no test executed) | [Quality documents](quality/) — risk register, testing strategy, security checklist and payment testing |
+| Approved `SLICE-001` scaffold scope, commands and verification evidence | [SR-007 §5 and §13](stages/06-implementation/SR-007.md#5-proposed-slice-slice-001) and [ADR-0012](decisions/ADR-0012-initial-monorepo-scaffolding.md) |
 | Technical and process decisions | [Decision log](decisions/README.md) and numbered ADRs |
 | Document statuses and IDs | This index (document register) |
 

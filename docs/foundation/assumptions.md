@@ -10,7 +10,7 @@ requirement or as a basis for implementation.
 
 | ID | Assumption | Basis | Status | Impact if wrong | Linked question | Owner / resolution stage |
 | -- | ---------- | ----- | ------ | --------------- | --------------- | ------------------------ |
-| A-001 | The planned monorepo layout is `apps/web` (Next.js App Router), `apps/api` (Node.js REST API, framework undecided), and `packages/{shared,contracts,config,ui}`, with apps depending on packages only. | Earlier guidance; directories absent on disk as of 2026-11-29. | Unverified | Architecture, contracts and paths would be wrong. | Q-002, Q-011 | Stage 2 |
+| A-001 | The planned monorepo layout is `apps/web` (Next.js App Router), `apps/api` (Node.js REST API), and `packages/{shared,contracts,config,ui}`, with apps depending on packages only; the approved scaffold uses `apps/web`, `apps/api` and `packages/shared` only. | Earlier guidance; narrowed for `SLICE-001` by [ADR-0012](../decisions/ADR-0012-initial-monorepo-scaffolding.md) / APR-006. | Verified for `SLICE-001`; broader set unverified | Architecture, contracts and paths would be wrong outside the scaffold. | Q-002, Q-011 | Stage 2 |
 | A-002 | The approver is the project owner. | Owner designated themselves as approver on 2026-11-29. | Resolved | All approvals would be invalid. | Q-001 | Stage 0 — resolved 2026-11-29 |
 | A-003 | The nine-stage workflow (0–8) and its gates are acceptable. | Owner approved Stage 0 and the workflow via APR-002. | Resolved | Process documents would need restructuring. | Q-006 | Stage 0 — resolved 2026-11-29 |
 | A-004 | Documentation language is English. | Owner instructions are in English; no audience specified. | Unverified | Documents may need translation. | Q-003 | Stage 1 |
@@ -18,11 +18,11 @@ requirement or as a basis for implementation.
 | A-006 | Git is used, with `main` tracking `origin/main`. | `git status` on 2026-11-29. | Verified | Branch and release docs would need revision. | — | Stage 0 |
 | A-007 | OpenCode is the AI development environment. | Owner project specifications. | Verified | Tooling guidance would change. | — | Stage 0 |
 | A-008 | The commands `npm install`, `npm run dev`, `npm run build`, `npm run typecheck` are intended project commands. | Earlier guidance; no manifests exist to verify them. | Unverified | Command docs and Stage 5 verification would change. | Q-002 | Stage 5 |
-| A-009 | Each implementation slice requires separate approval in addition to Stage 5 plan approval. | Interpretation of Rule 9 and stage-gating. | Unverified | Approval granularity may be wrong. | Q-008 | Stage 5 |
+| A-009 | Each implementation slice requires separate approval in addition to Stage 5 plan approval. | Confirmed for `SLICE-001` by APR-006; Rule 9 and stage-gating. | Resolved for `SLICE-001` | Future slices could be approved incorrectly. | Q-008 | Stage 5 |
 | A-010 | Next.js, shadcn/ui and Tailwind CSS are the confirmed frontend, UI and styling constraints. | Owner project specifications, 2026-11-29. | Verified | Frontend plan would change. Placement still to be decided. | Q-002 | Stage 2 |
 | A-011 | MongoDB and SSLCommerz are the confirmed database and payment gateway. | Owner project specifications, 2026-11-29. | Verified | Data and payment design would change. | Q-005 | Stage 2 |
 | A-012 | Admin, Operator and Passenger are the primary user roles. | Owner project specifications, 2026-11-29. | Verified | Role model would change; permissions remain undefined. | Q-003 | Stage 1 |
-| A-013 | Express is the Node.js web framework for the REST API. | Earlier unverified guidance only; revised owner specification says Node.js + REST without naming a framework. | Unverified | API design and dependencies would change. | Q-011 | Stage 2 |
+| A-013 | Express is the Node.js web framework for the REST API in the approved scaffold. | Owner request; [ADR-0012](../decisions/ADR-0012-initial-monorepo-scaffolding.md) Accepted under APR-006 for `SLICE-001` only. | Verified for `SLICE-001` | API design and dependencies would change if rejected for later slices. | Q-011 | Stage 2 |
 | A-014 | The ten-rule engineering baseline replaces the earlier eight-rule baseline. | Owner chose "Replace entirely"; recorded as ADR-0002 and approved via APR-002. | Verified | Rule numbering and references would need rework. | Q-006 | Stage 0 — resolved 2026-11-29 |
 | A-015 | The primary problem is passenger inconvenience in railway ticket booking. | Owner answer to problem-discovery question, 2026-11-29. | Verified | Problem statement would need rewriting. | Q-012 | Stage 1 |
 | A-016 | Long queues / counter wait is a confirmed pain point. | Owner answer to problem-discovery question, 2026-11-29. | Verified | Discovery pain-point section would change. | Q-012 | Stage 1 |
@@ -73,6 +73,8 @@ requirement or as a basis for implementation.
 | A-061 | Sandbox credentials are test-only, owner-supplied and distinct from real credentials. | Owner instruction; Q-047 open. | Verified | Sandbox use would be mistaken for production authority. | Q-047 | Stage 7 |
 | A-062 | Risk probability and severity are qualitative exposure ratings, not measured frequencies or accepted risk appetite. | No incident data exists. | Verified | Ratings would be read as measured service levels. | Q-001 | Stage 7 |
 | A-063 | This stage produces documentation only; no test result, credential, environment, application artefact or release decision is created. | Rules 3, 9; Stage 7 gate. | Verified | Draft analysis would be treated as verification evidence. | Q-008 | Stage 7 |
+| A-064 | The approved initial scaffold contains only `apps/web`, `apps/api` and `packages/shared`; the broader package set in ADR-0004 is deferred. | Owner request; [ADR-0012](../decisions/ADR-0012-initial-monorepo-scaffolding.md) Accepted under APR-006. | Verified | Creating `contracts`, `config` or `ui` now would exceed the approved scope. | Q-002 | Stage 2/6 |
+| A-065 | `.github/workflows/` is a placeholder folder only; no CI provider, job, secret or deployment behavior is approved. | Owner request; [SLICE-001](../stages/06-implementation/SR-007.md#5-proposed-slice-slice-001) scope. | Verified | A CI workflow would introduce unapproved infrastructure. | Q-037 | Stage 6 |
 
 ## Maintenance rules
 
@@ -102,3 +104,5 @@ explicitly under the procedure approved in APR-002.
 | 2026-11-29 | A-047–A-052 added for design premises | Owner design request and D-059–D-065 analysis |
 | 2026-11-29 | A-053–A-057 added for planning premises | Owner planning request and D-066–D-074 analysis |
 | 2026-11-29 | A-058–A-063 added for quality premises | Owner quality/risk request and D-075–D-079 analysis |
+| 2026-11-29 | A-013 updated for Express owner input; A-064–A-065 added for scaffold premises | Owner scaffolding request and D-080–D-081 analysis |
+| 2026-11-29 | A-001, A-009, A-013 and A-064 resolved for `SLICE-001` only by APR-006 | Owner approval answer and APR-006 |

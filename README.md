@@ -19,8 +19,10 @@ and SSLCommerz payments. OpenCode is the AI development environment.
   [SR-002](docs/stages/01-requirements/SR-002.md); exit is on hold pending Q-007,
   Q-012–Q-038 and an approved requirements baseline.
 - Stage 2 — Architecture & Technical Decisions: draft analysis only; entry on hold
-  pending the Stage 1 baseline and Q-002, Q-005, Q-011 and Q-036–Q-038. ADR-0004–ADR-0011
-  are Proposed, not approved. See [SR-003](docs/stages/02-architecture/SR-003.md).
+  pending the Stage 1 baseline, Q-005 and Q-036–Q-038. ADR-0012 is Accepted for
+  `SLICE-001` only (APR-006), naming Express and the minimal scaffold layout; ADR-0004
+  and ADR-0005 remain Proposed except for the clauses partially superseded by ADR-0012.
+  See [SR-003](docs/stages/02-architecture/SR-003.md).
 - Stage 3 — Contracts & data design: not started.
 - Stage 4 — UX & Interaction Design: draft analysis only; entry on hold pending Stage 3
   and Q-004/Q-007 (plus Q-039–Q-042). shadcn/ui is the primary component library; no
@@ -30,15 +32,18 @@ and SSLCommerz payments. OpenCode is the AI development environment.
   and Q-008. The roadmap, milestones, epics, stories and backlog are relative and
   capacity-independent; no dates, deadlines, team capacity or velocity were invented.
   See [SR-005](docs/stages/05-delivery-plan/SR-005.md).
-- Stage 6 — Implementation: not started; no approved slice exists.
+- Stage 6 — Implementation: `SLICE-001` (initial scaffold only) is approved by APR-006,
+  which waives the Stage 1–5 gates for this slice alone. [SR-007](docs/stages/06-implementation/SR-007.md#13-implementation-record)
+  records the scaffold and verification. No other slice is authorized.
 - Stage 7 — Verification & Quality: draft risk, testing, security and payment analysis
   only; entry on hold pending approved Stage 6 slices. No test was executed, no risk
   accepted and no credential used. Real payment credentials are prohibited in
   development and automated tests; SSLCommerz sandbox and mocked gateway paths are
   proposed only. See [SR-006](docs/stages/07-quality/SR-006.md).
 - Stage 8 — Release & operations: not started.
-- Application code and business logic: none. No implementation may begin before
-  Stage 5 approval and a Stage 6 slice approval.
+- Application code: only the minimal `SLICE-001` scaffold. Business features, MongoDB
+  models, payment integration and additional workspaces remain unauthorized. Stages 1–5
+  and all future slices remain Draft/Hold.
 
 ## Documentation
 
@@ -59,3 +64,49 @@ Primary user roles supplied by the owner: Admin, Operator, Passenger. Detailed
 permissions and business requirements are not defined and must not be invented.
 The fixed stack includes Better Auth (`better-auth`) as the authentication component;
 its integration pattern remains a proposed ADR.
+
+## Monorepo setup
+
+The `SLICE-001` scaffold is authorized by [APR-006](docs/process/approval-protocol.md#approval-log).
+It contains no business feature, MongoDB model, authentication flow or payment integration.
+
+```text
+railwaygo/
+├── apps/
+│   ├── web/                 # Next.js + TypeScript + Tailwind CSS + shadcn/ui shell
+│   └── api/                 # Node.js + Express + TypeScript entry point (no routes)
+├── packages/
+│   └── shared/              # framework-free TypeScript package
+├── docs/                    # project documentation
+├── scripts/                 # placeholder for project scripts
+├── .github/workflows/       # placeholder only; no CI workflow
+├── AGENTS.md
+├── package.json
+├── package-lock.json
+├── tsconfig.base.json
+├── .gitignore
+├── .env.example
+└── README.md
+```
+
+### Commands (npm only)
+
+```bash
+npm install          # install all three workspaces
+npm run dev          # start workspace dev scripts (web :3000, API :4000)
+npm run build        # build web, API and shared
+npm run lint         # ESLint across workspaces
+npm run typecheck    # TypeScript check across workspaces
+```
+
+The root `dev`, `build`, `lint` and `typecheck` scripts delegate to the workspaces with
+`--workspaces --if-present`, so they run sequentially. For parallel development, run
+`npm run dev --workspace @railwaygo/web` and `npm run dev --workspace @railwaygo/api`
+in separate terminals.
+
+Copy `.env.example` to `.env` and replace placeholders locally. Never commit real
+credentials, payment keys or production URIs. MongoDB and SSLCommerz entries are
+examples only; no client or integration is configured.
+
+Verification evidence and the exact file scope are recorded in
+[SR-007 §13](docs/stages/06-implementation/SR-007.md#13-implementation-record).

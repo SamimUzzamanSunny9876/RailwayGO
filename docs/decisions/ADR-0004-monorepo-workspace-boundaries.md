@@ -1,12 +1,12 @@
 # ADR-0004 — Monorepo workspace boundaries and dependency direction
 
-Status: **Proposed**
+Status: **Proposed — workspace layout partially superseded for `SLICE-001`**
 Stage: 2
 Date: 2026-11-29
 Decision owner: Project owner
 Approval record: pending
 Supersedes: none
-Superseded by: none
+Superseded by: [ADR-0012](ADR-0012-initial-monorepo-scaffolding.md) (partial — initial scaffold layout only; other content unchanged)
 Canonical index: [docs/README.md](../README.md)
 
 ## Context

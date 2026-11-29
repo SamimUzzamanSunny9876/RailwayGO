@@ -1,12 +1,12 @@
 # ADR-0005 — Modular monolith REST API pattern
 
-Status: **Proposed**
+Status: **Proposed — framework-open clause partially superseded for `SLICE-001`**
 Stage: 2
 Date: 2026-11-29
 Decision owner: Project owner
 Approval record: pending
 Supersedes: none
-Superseded by: none
+Superseded by: [ADR-0012](ADR-0012-initial-monorepo-scaffolding.md) (partial — Express named for the scaffold API only; modular-monolith pattern unchanged)
 Canonical index: [docs/README.md](../README.md)
 
 ## Context

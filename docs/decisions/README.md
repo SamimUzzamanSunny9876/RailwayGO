@@ -23,6 +23,7 @@ changed decision is superseded by a new ADR that links to the old one (Rule 8).
 | [ADR-0009](ADR-0009-sslcommerz-payment-module.md) | Dedicated SSLCommerz payment module | Proposed | 2 | — | pending |
 | [ADR-0010](ADR-0010-mongodb-data-access.md) | MongoDB data access and transaction strategy | Proposed | 2 | — | pending |
 | [ADR-0011](ADR-0011-error-handling-and-observability.md) | Error handling and observability model | Proposed | 2 | — | pending |
+| [ADR-0012](ADR-0012-initial-monorepo-scaffolding.md) | Initial monorepo scaffolding and Express framework input | Accepted (`SLICE-001` scope only) | 2 / 6 | ADR-0004 / ADR-0005 (partial) | APR-006 |
 
 ## Status vocabulary
 

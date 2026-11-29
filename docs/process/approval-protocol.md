@@ -1,8 +1,9 @@
 # Approval Protocol
 
 Status: **Approved** (D-004, Stage 0, APR-002). The approver is the **project owner**
-(Q-001 answered 2026-11-29). Stage 0 is approved; implementation remains blocked
-until Stage 5 and a Stage 6 slice are approved.
+(Q-001 answered 2026-11-29). Stage 0 is approved. APR-006 grants a **one-slice waiver**
+of the Stage 1–5 entry gates for `SLICE-001` only; Stages 1–5 otherwise remain Draft/Hold
+and no other implementation is authorized.
 
 ## What requires approval
 
@@ -62,8 +63,9 @@ Explicit written approval is required. The following do **not** count:
 
 ## Approval log
 
-Five approval records exist. APR-001 is **superseded** by APR-003; none authorizes
-application code, business logic, a final requirement or a final permission.
+Six approval records exist. APR-001 is **superseded** by APR-003. APR-006 authorizes
+`SLICE-001` only; it does not approve Stages 1–5 generally, a business feature, a
+final requirement or a final permission.
 
 | ID | Date | Approver | Scope | Decision | Channel/link | Evidence |
 | -- | ---- | -------- | ----- | -------- | ------------ | -------- |
@@ -72,6 +74,7 @@ application code, business logic, a final requirement or a final permission.
 | APR-003 | 2026-11-29 | Project owner | Reverse the APR-001 KPI omission; require measurable success metrics (definitions only, targets TBD) in product documents | Approved — supersedes APR-001 | OpenCode session answer, 2026-11-29 | "Supersede APR-001, include KPIs (Recommended)" |
 | APR-004 | 2026-11-29 | Project owner | D-022 Product vision and D-023 Product goals as the Stage 1 product-direction baseline; KPI baselines/targets remain TBD | Approved | OpenCode session answer, 2026-11-29 | "Approve both drafts (Recommended)" |
 | APR-005 | 2026-11-29 | Project owner | D-027–D-031 as Stage 1 candidate workflow analysis only; no workflow, permission, feature or requirement approved | Approved — analysis only | OpenCode session answer, 2026-11-29 | "Approve analysis drafts (Recommended)" |
+| APR-006 | 2026-11-29 | Project owner | `SLICE-001` in [SR-007](../stages/06-implementation/SR-007.md#5-proposed-slice-slice-001), acceptance of [ADR-0012](../decisions/ADR-0012-initial-monorepo-scaffolding.md), and a one-slice waiver of Stages 1–5 entry gates for this scaffold only; answers Q-002, Q-008 and Q-011 for this slice | Approved with conditions: exact `SLICE-001` file/workspace scope and `AC-S-01`–`AC-S-12`; npm only; no business feature, MongoDB model, payment integration, extra app/package or real secret; existing approved documentation preserved | OpenCode session owner answer and repeated scaffolding request, 2026-11-29 | "Yes — record approval, then implement (Recommended)" and "Complete only the initial project setup. Do not start feature development." |
 
 ## Requesting approval
 

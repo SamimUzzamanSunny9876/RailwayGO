@@ -103,6 +103,9 @@ elsewhere.
 | **Definition of Ready (DoR)** | The entry gate for a task or slice; see [DoR](../planning/definition-of-ready.md). |
 | **Definition of Done (DoD)** | The exit gate for a task or slice; see [DoD](../planning/definition-of-done.md). |
 | **Slice approval** | A separate owner approval naming the files/workspaces and criteria for an implementation slice (Q-008). |
+| **Implementation slice request** | A Draft proposal defining a slice's exact scope, criteria and dependencies before an APR exists; see [SR-007](../stages/06-implementation/SR-007.md#5-proposed-slice-slice-001). |
+| **Owner input** | A preference or constraint expressed by the project owner; it is recorded but is not an approval record or accepted ADR until formally accepted. |
+| **One-slice waiver** | A recorded approval (APR-006) that waives stage entry gates for exactly one named slice; it does not approve earlier stages or later work. |
 | **Progress tracking** | Status, evidence and dependency reporting by task, sprint goal and milestone without velocity or burn-down. |
 | **Risk** | A preliminary condition that could affect booking, payment, access, data or availability outcomes; canonical register in [risk register](../quality/risk-register.md). |
 | **Probability (risk)** | A qualitative exposure rating (`Unlikely`, `Possible`, `Likely`), not a measured frequency. |
@@ -124,4 +127,6 @@ Terms for Stage 1 workflow analysis were added on 2026-11-29. Scope-classificati
 terms were added on 2026-11-29 for D-041/D-042. Architecture terms were added on
 2026-11-29 for D-043–D-058. Design terms were added on 2026-11-29 for D-059–D-065.
 Planning terms were added on 2026-11-29 for D-066–D-074. Quality, risk and payment-test
-terms were added on 2026-11-29 for D-075–D-079. No existing term meaning was changed.
+terms were added on 2026-11-29 for D-075–D-079. Approval-documentation terms were added
+on 2026-11-29 for D-080/D-081. `One-slice waiver` was added for APR-006. No existing
+term meaning was changed.

@@ -17,7 +17,7 @@ Canonical source for where stage deliverables live. Definitions and gates are in
 | 3 | `docs/stages/03-contracts/` | Not started — folder not created | REST contracts, data model, error catalogue |
 | 4 | `docs/design/`, `docs/stages/04-design/` | Draft analysis only — entry on hold; no approved baseline | [User journeys](../design/user-journeys.md), [IA](../design/information-architecture.md), [page inventory](../design/page-inventory.md), [design system](../design/design-system.md), [component guidelines](../design/component-guidelines.md), [wireframe requirements](../design/wireframe-requirements.md) and [SR-004](04-design/SR-004.md) |
 | 5 | `docs/planning/`, `docs/stages/05-delivery-plan/` | Draft analysis only — entry on hold; no approved plan | [Roadmap](../planning/roadmap.md), [milestones](../planning/milestones.md), [epics](../planning/epics.md), [user stories](../planning/user-stories.md), [backlog](../planning/backlog.md), [sprint plan](../planning/sprint-plan.md), [DoR](../planning/definition-of-ready.md), [DoD](../planning/definition-of-done.md) and [SR-005](05-delivery-plan/SR-005.md) |
-| 6 | `docs/stages/06-implementation/` | Not started — folder not created | Slice reports and approved implementation records |
+| 6 | `docs/stages/06-implementation/`, `apps/web`, `apps/api`, `packages/shared` | `SLICE-001` approved by APR-006 (one-slice Stage 1–5 waiver); all other slices on hold | [SR-007](06-implementation/SR-007.md) with the scaffold implementation record |
 | 7 | `docs/quality/`, `docs/stages/07-quality/` | Draft analysis only — entry on hold; no test executed | [Risk register](../quality/risk-register.md), [testing strategy](../quality/testing-strategy.md), [security checklist](../quality/security-checklist.md), [payment testing](../quality/payment-testing.md) and [SR-006](07-quality/SR-006.md) |
 | 8 | `docs/stages/08-operations/` | Not started — folder not created | Release record, runbook, rollback plan |
 
@@ -28,10 +28,12 @@ explicit request; it does **not** mark Stage 2 entry or approval. `04-design/` l
 contains only the Rule 10 review report for the requested draft design analysis and
 does **not** mark Stage 4 entry or approval. `05-delivery-plan/` likewise contains only
 the Rule 10 review report for the requested draft planning analysis and does **not**
-mark Stage 5 entry, approve the plan or authorize code. `07-quality/` likewise holds
-only the Rule 10 review report for the requested draft quality analysis; it does **not**
-mark Stage 7 entry, verify a control, accept a risk or authorize testing with live
-credentials.
+mark Stage 5 entry, approve the plan or authorize code. `06-implementation/` holds the
+Rule 10 review and the implementation record for `SLICE-001`, authorized by APR-006 only;
+it does **not** authorize any other slice or business feature.
+`07-quality/` likewise holds only the Rule 10 review report for the requested draft
+quality analysis; it does **not** mark Stage 7 entry, verify a control, accept a risk
+or authorize testing with live credentials.
 
 ## Stage entry procedure
 
