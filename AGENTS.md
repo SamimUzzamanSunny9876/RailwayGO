@@ -1,0 +1,212 @@
+# AGENTS.md — RailwayGO Engineering Rules
+
+This file is the authoritative working agreement for every agent and contributor in
+this repository. It applies repository-wide unless a more specific `AGENTS.md`
+overrides it.
+
+- Status: **Approved** (APR-002, 2026-11-29). The earlier eight-rule baseline was
+  replaced by the ten rules below and recorded in
+  [ADR-0002](docs/decisions/ADR-0002-ten-rule-engineering-baseline.md).
+- Canonical index: [`docs/README.md`](docs/README.md)
+- Current phase: **Stage 1 — Discovery & Requirements (in progress; exit on hold)**
+- Terminology: "phase" and "stage" are synonyms in this repository.
+
+## 1. Non-negotiable engineering rules
+
+1. **Follow documentation-first development.** Written, reviewed and approved
+   documentation precedes design and implementation. Start by reading the
+   [central index](docs/README.md) and the
+   [phase workflow](docs/process/development-workflow.md).
+2. **Execute phases sequentially.** Work in one phase at a time, in the order
+   defined in the [phase workflow](docs/process/development-workflow.md). Record the
+   phase in the [stage report](docs/process/stage-report-template.md).
+3. **Never skip phases without approval.** Skipping, merging or reordering phases
+   requires a recorded approval in the
+   [approval log](docs/process/approval-protocol.md#approval-log) **and** an ADR.
+   The default is no exceptions.
+4. **Ask questions when requirements are ambiguous.** Log the ambiguity in the
+   [open questions register](docs/foundation/open-questions.md), name the phase it
+   blocks, and ask the project owner when the answer changes scope or design.
+5. **Never invent business requirements.** Use only requirements supplied by the
+   project owner. The primary business outcome was supplied during discovery
+   (Q-009: improve passenger access and transparency); nothing beyond owner answers
+   may be fabricated.
+6. **Document assumptions and unresolved decisions.** Every unverified premise goes
+   to the [assumptions register](docs/foundation/assumptions.md); every unresolved
+   choice goes to the [open questions register](docs/foundation/open-questions.md);
+   every technical choice goes into a numbered [ADR](docs/decisions/README.md).
+7. **Maintain documentation consistency.** Use the
+   [glossary](docs/foundation/glossary.md), obey the single-source-of-truth rules in
+   [documentation standards](docs/process/documentation-standards.md), run the
+   [consistency checklist](docs/process/review-checklist.md), and keep the
+   [central documentation index](docs/README.md) current for every document change.
+8. **Never silently overwrite approved decisions.** An approved document or ADR is
+   immutable in substance. Changes require an explicit supersession: a new approval
+   record, an ADR that links to the old decision, and an index update. History is
+   retained, not rewritten.
+9. **Never implement application features or business logic without explicit
+   approval.** This includes source files, schemas, migrations, infrastructure
+   definitions and behaviour-changing configuration. Documentation requested by the
+   owner is permitted. Approval must be explicit, recorded and scoped; silence is not
+   approval (see [approval protocol](docs/process/approval-protocol.md)).
+10. **Review previous deliverables before starting another phase.** Perform the
+    [previous-deliverable review](docs/process/review-checklist.md#a-previous-deliverable-review-required-before-a-new-stage)
+    and record the outcome in the [stage report](docs/process/stage-report-template.md)
+    *before* beginning the next phase. Unreviewed or unapproved prior work blocks entry.
+
+## 2. Phase status
+
+| Phase | Name | Status |
+| ----- | ---- | ------ |
+| 0 | Documentation foundation | **Approved** (APR-002) |
+| 1 | Discovery & requirements | In progress — analysis and candidate workflows documented; exit on hold pending Q-012–Q-029 |
+| 2 | Architecture & technical decisions | Not started |
+| 3 | Contracts & data design | Not started |
+| 4 | UX & interaction design | Not started |
+| 5 | Delivery planning | Not started |
+| 6 | Implementation (approved slices only) | Not started |
+| 7 | Verification & quality | Not started |
+| 8 | Release & operations | Not started |
+
+**No application code or business logic may be written until Stage 5 is approved.**
+Every Stage 6 slice also requires its own explicit approval.
+
+## 3. Documentation structure
+
+The initial `docs/` structure is established and registered in the
+[central index](docs/README.md):
+
+- `docs/process/` — workflow, rules, approval protocol, standards, review checklist,
+  stage report template.
+- `docs/foundation/` — charter, glossary, assumptions, open questions.
+- `docs/product/` — problem statement and discovery analysis (Stage 1).
+- `docs/decisions/` — decision log, ADR template, numbered ADRs.
+- `docs/stages/` — stage workspace index and stage reports; `01-requirements/` is
+  open, later stage folders (`02-architecture/`, …) are created only when their
+  phase begins. Creating a folder does not authorize work in it.
+
+## 4. Owner-supplied project specifications
+
+These are confirmed **constraints supplied by the project owner** on 2026-11-29.
+They are not yet an approved architecture baseline: Stage 2 must record concrete
+structure, framework and integration choices in ADRs.
+
+| Area | Specification |
+| ---- | ------------- |
+| Architecture | Monorepo |
+| Package manager | npm workspaces |
+| Language | TypeScript |
+| Frontend | Next.js |
+| UI library | shadcn/ui |
+| Styling | Tailwind CSS |
+| Backend | Node.js |
+| API | REST |
+| Database | MongoDB |
+| Payment gateway | SSLCommerz |
+| AI development environment | OpenCode |
+| Primary user roles | Admin, Operator, Passenger |
+
+Do not add technologies, integrations or business behaviour beyond this table
+without an owner answer and a recorded decision.
+
+## 5. Repository layout (planned target — not yet created)
+
+The following layout came from earlier guidance. No corresponding directories exist
+as of 2026-11-29, so it remains a **planned target** (A-001, Q-002). Do not create
+these workspaces without an approved Stage 2 decision.
+
+- `apps/web` — Next.js App Router frontend. Source lives in `src/app`.
+- `apps/api` — Node.js REST API. The web framework is **not decided**: Express
+  appeared in earlier unverified guidance and is tracked as A-013 / Q-011.
+- `packages/shared` — pure helpers with no framework dependencies.
+- `packages/contracts` — shared types only; no runtime logic.
+- `packages/config` — shared configuration values.
+- `packages/ui` — reusable React components. Placement of shadcn/ui and Tailwind CSS
+  is a Stage 2 decision.
+
+Dependency direction is apps → packages. A shared package must never depend on an
+app. If a requirement conflicts with this, raise an open question and resolve it in
+an ADR before changing it.
+
+## 6. Conventions for future TypeScript work
+
+These apply only when implementation is explicitly approved.
+
+- Use TypeScript everywhere with the settings from `tsconfig.base.json`.
+- Import internal packages by name (for example `@railwaygo/shared`), never by
+  relative path across workspaces.
+- Add new cross-app data shapes to `packages/contracts` rather than duplicating them.
+- Keep `packages/shared` free of React, Express, Next.js and other framework imports.
+- Shared packages compile to `dist/`; do not edit generated output.
+- Use shadcn/ui components and Tailwind CSS consistently once their workspace
+  placement is approved in Stage 2.
+- Run `npm run typecheck` after changing TypeScript files.
+
+## 7. Known commands (recorded, not verified)
+
+| Action | Command |
+| ------ | ------- |
+| Install | `npm install` |
+| Develop | `npm run dev` |
+| Build | `npm run build` |
+| Type-check | `npm run typecheck` |
+
+No workspace manifests exist yet. Verify these during Stage 5/6 before relying on them.
+
+## 8. Operating protocol for agents
+
+Before **any** work:
+
+1. Read the [central index](docs/README.md).
+2. Identify the phase and check its entry criteria.
+3. Review previous deliverables and record the review (Rule 10).
+4. Check for a scoped approval; stop if implementation is proposed without one
+   (Rules 3 and 9).
+5. Check open questions and assumptions (Rules 4, 5 and 6).
+
+After **any** work:
+
+1. Update the central index and document statuses (Rule 7).
+2. Add or update questions, assumptions and ADRs (Rules 4 and 6).
+3. Never alter an approved decision without a supersession (Rule 8).
+4. Run the [consistency checklist](docs/process/review-checklist.md) (Rule 7).
+5. Produce a [stage report](docs/process/stage-report-template.md) when a phase completes.
+
+## 9. Definitions
+
+- **Approval** — an explicit, recorded decision by the designated approver (project
+  owner); see the [approval protocol](docs/process/approval-protocol.md). Silence is
+  not approval.
+- **Approved decision** — a document or ADR with status `Approved` and an approval
+  record. It may be changed only by supersession (Rule 8).
+- **Business requirement** — a goal, scope item or rule supplied by the project
+  owner. It is never inferred from a product name or technology list.
+- **Feature / business logic** — any user-facing capability, API behaviour, data
+  model, payment flow or rule that changes application behaviour.
+- **Application code** — source files, generated source, migrations, infrastructure
+  definitions or executable configuration under the planned `apps/` and `packages/`
+  workspaces.
+- **Deliverable** — a document or artifact with an ID, status and review date in the
+  [document register](docs/README.md#document-register).
+- **Canonical source** — the single document authoritative for a fact; other
+  documents link to it instead of restating it.
+- **Supersession** — the explicit replacement of an approved decision by a new ADR and
+  approval record, with the original retained for history.
+
+## 10. Status metadata changes (not rule changes)
+
+The ten rules and owner specifications above remain those approved under APR-002.
+The entries below are status/metadata updates recorded under Rule 7, not changes to
+approved decisions:
+
+| Date | Change | Source |
+| ---- | ------ | ------ |
+| 2026-11-29 | Current phase advanced to Stage 1; Q-009 recorded as answered; `docs/product/` registered; Stage 1 folder opened | Owner problem-discovery answers; SR-002 entry review |
+| 2026-11-29 | APR-003 supersedes APR-001; KPI definitions included; Q-010 marked Superseded, Q-015 answered, Q-019–Q-020 added | Owner product-vision answers; ADR-0003 |
+| 2026-11-29 | APR-004 approved D-022 product vision and D-023 product goals as the Stage 1 product-direction baseline | Owner approval answer |
+| 2026-11-29 | Q-016 partially answered (boundary approach only); Q-021–Q-023 added; D-025–D-026 drafted as role analysis | Owner role-analysis answers |
+| 2026-11-29 | Q-024–Q-029 added; `docs/workflows/` registered; D-027–D-031 drafted as candidate workflow analysis | Owner workflow-analysis answers |
+| 2026-11-29 | APR-005 approved D-027–D-031 as candidate workflow analysis only; no workflow, permission or feature approved | Owner approval answer |
+| 2026-11-29 | Q-005 partially answered for Better Auth (`better-auth`) as owner input only; no ADR or architecture approval | Owner authentication answer |
+| 2026-11-29 | Q-024 partially answered (guest + registered account models confirmed); Q-030–Q-034 added; D-032/D-033 drafted as Draft SRS analysis; no requirements baseline approved | Owner SRS scope answers; requirements-engineering analysis |
+| 2026-11-29 | D-034–D-040 drafted as Draft use-case catalogue, traceability and 84 acceptance criteria; no use case, feature, permission or requirements baseline approved | Use-case and acceptance-criteria analysis from approved candidate workflow inputs |
