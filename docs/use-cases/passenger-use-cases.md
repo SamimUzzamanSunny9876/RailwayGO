@@ -33,7 +33,7 @@ Status: `Candidate` — model confirmed, fields and credential policy open (Q-03
 | 2 | Title | Register a registered account |
 | 3 | Actor | Passenger (primary) |
 | 4 | Description | A passenger creates a registered account so future bookings can be associated with an identity. |
-| 5 | Preconditions | Registration is offered; required fields and credential policy are TBD (Q-031); Better Auth is owner input only (A-041). |
+| 5 | Preconditions | Registration is offered; required fields and credential policy are TBD (Q-031); Better Auth is an owner-added stack component (A-041, ADR-0007 Proposed). |
 | 6 | Main success scenario | 1. Passenger selects registration. 2. System presents candidate registration form. 3. Passenger enters candidate details. 4. System validates against rules TBD. 5. System creates candidate account. 6. System presents candidate success state. |
 | 7 | Alternative flows | A1. Passenger chooses guest booking instead (UC-P-03). A2. Passenger abandons registration; no account is created. |
 | 8 | Exception flows | E1. Invalid or missing detail: candidate validation feedback (rules TBD, Q-031). E2. Duplicate identity: candidate conflict state. E3. Service unavailable: candidate failure state. |

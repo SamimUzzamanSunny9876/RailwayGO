@@ -48,8 +48,67 @@ elsewhere.
 | **Hand-off** | A candidate transfer of work or information between roles; not confirmed unless recorded as an owner decision. |
 | **Seat hold** | A candidate temporary seat state before final confirmation; hold duration and confirmation rules are unconfirmed (Q-025). |
 | **Permission (candidate)** | A proposed access right documented for clarification; not a final permission grant (Q-021, Q-029). |
+| **MVP (minimum viable product)** | The proposed first-release scope band defined in [mvp-scope.md](../product/mvp-scope.md#5-proposed-release-bands). A band label only; it does not approve any feature. |
+| **Post-MVP** | The proposed scope band after MVP in [mvp-scope.md](../product/mvp-scope.md#5-proposed-release-bands); not committed and not approved. |
+| **Future Enhancement** | The proposed scope band retained for visibility only; no first-release commitment and no approved roadmap (Q-019). |
+| **MoSCoW** | The prioritization vocabulary used in [feature-prioritization.md](../product/feature-prioritization.md): Must Have, Should Have, Could Have and Won't Have. Proposed labels only. |
+| **Must Have / Should Have / Could Have / Won't Have** | MoSCoW labels in [D-042](../product/feature-prioritization.md#5-moscow-summary). They are proposals awaiting owner approval and never remove an approved requirement. |
+| **In scope / Out of scope** | Proposed release-band membership in [mvp-scope.md](../product/mvp-scope.md#7-in-scope-features-proposed-mvp). "Out of scope" means not in the named band, not deleted from documentation. |
+| **Feature dependency** | A prerequisite, question or decision that must be resolved before a feature can be accepted; canonical register in [D-042 §4](../product/feature-prioritization.md#4-feature-dependencies). |
+| **Technical constraint** | An owner-supplied or governance constraint on implementation; canonical source is [SRS §8](../requirements/srs.md#8-system-constraints). |
+| **Business constraint** | A rule, gap or unresolved business decision that limits scope; canonical source is [SRS §3](../requirements/srs.md#3-business-requirements). |
+| **External integration requirement** | A required interaction with an external system; the confirmed integration is SSLCommerz ([SRS §7](../requirements/srs.md#7-external-integrations)). |
+| **MVP release criteria** | The proposed conditions that must be met before an MVP is accepted; defined in [D-041 §10](../product/mvp-scope.md#10-mvp-release-criteria). |
+| **Architecture baseline** | A set of architecture documents and ADRs explicitly approved in Stage 2; none exists yet. |
+| **Modular monolith** | One deployable backend divided into modules with explicit interfaces; proposed in [ADR-0005](../decisions/ADR-0005-modular-monolith-application-pattern.md). |
+| **Container (architecture)** | A runtime or deployment unit, not necessarily a Docker container; see [container diagram](../architecture/container-diagram.md). |
+| **Backend-for-frontend (BFF)** | A thin server-side layer in the web app that adapts browser requests to the REST API; proposed in [ADR-0006](../decisions/ADR-0006-frontend-architecture.md). |
+| **RBAC** | Role-based access control: decisions from roles, permissions and resource scope; proposed in [ADR-0008](../decisions/ADR-0008-rbac-and-operational-scope.md). |
+| **Operational scope** | The proposed set of resources an Operator may access; dimensions are unresolved (Q-036) and no scope is granted. |
+| **Scope predicate** | A server-side condition applied to queries and mutations so an Operator cannot reach resources outside an assigned scope. |
+| **Idempotency key** | A stable identifier that prevents the same initiation or callback from causing duplicate side effects; proposed in [ADR-0009](../decisions/ADR-0009-sslcommerz-payment-module.md). |
+| **IPN** | Instant Payment Notification: a gateway callback to the backend; untrusted until verified (Q-034). |
+| **Correlation ID** | An identifier propagated across web, API and payment callback logs to connect one request or flow. |
+| **Problem Details** | The proposed structured error-response convention; canonical fields are Stage 3 work. |
+| **Repository pattern** | A module-owned data-access interface that isolates MongoDB details from application logic; proposed in [ADR-0010](../decisions/ADR-0010-mongodb-data-access.md). |
+| **Transaction boundary** | The point where multiple MongoDB document changes are committed together; rules are proposed, not approved. |
+| **Observability** | Structured logs, health signals and metric hooks used to understand runtime behaviour; no provider or target is approved (Q-007, Q-038). |
+| **User journey** | A proposed sequence of steps a role takes to reach an outcome; Stage 4 register in [user journeys](../design/user-journeys.md). |
+| **Information architecture (IA)** | The proposed grouping and labelling of content areas and navigation; see [information architecture](../design/information-architecture.md). |
+| **Page inventory** | The canonical Stage 4 register of screen IDs (`SCR-`) and their status; see [page inventory](../design/page-inventory.md). |
+| **Dashboard** | A role-specific landing layout; passenger, Operator and Admin layouts are proposals, and staff layouts grant no duty (A-051). |
+| **Wireframe** | A low-fidelity, grayscale layout annotation; not visual design or an approved screen. |
+| **High-fidelity design** | A detailed visual design candidate for Figma; candidates are listed in [wireframe requirements](../design/wireframe-requirements.md#8-high-fidelity-figma-candidates), no file is produced. |
+| **Design system** | The proposed token, theme, component-layering and content foundations; see [design system](../design/design-system.md). |
+| **Design token** | A named semantic value (for example `primary`, `border`, `focus`) consumed by shadcn/ui and Tailwind CSS; concrete values are unapproved (Q-004). |
+| **Responsive design** | Layout behaviour across viewport sizes; breakpoints and target sizes are unresolved (Q-040). |
+| **Breakpoint** | The viewport threshold at which a layout changes; no numeric value is asserted (Q-040). |
+| **UI state** | A loading, empty, error, pending or outcome treatment required for a screen; canonical catalogue in [wireframe requirements](../design/wireframe-requirements.md#7-state-catalogue). |
+| **Skeleton** | A loading placeholder that mirrors the final layout; a shadcn/ui pattern proposed for ST-01. |
+| **Toast** | A transient UI confirmation; never the authoritative source of payment or booking state. |
+| **Focus indicator** | A visible token-driven cue showing keyboard focus; required by DS-A-02. |
+| **Figma handoff** | The annotated specification expected with a future high-fidelity design; no Figma file is produced in Stage 4 analysis. |
+| **Product roadmap** | A relative grouping of proposed delivery themes and outcomes; see [roadmap](../planning/roadmap.md). No date is implied. |
+| **Release milestone** | An ordinal dependency checkpoint (M-xx), not a calendar deadline; see [milestones](../planning/milestones.md). |
+| **Epic** | A grouping of related user stories around a role or shared module; canonical register in [epics](../planning/epics.md). |
+| **User story** | A proposed capability statement from a role perspective, linked to requirements and criteria; register in [user stories](../planning/user-stories.md). |
+| **Technical task** | A concrete engineering unit of work with ID, priority, requirements, criteria, dependencies, effort and category; register in [backlog](../planning/backlog.md). |
+| **Subtask** | A first-level breakdown of a task; it inherits the parent's source status and approval needs. |
+| **Backlog** | The ordered register of proposed tasks and subtasks; ordering follows dependencies, not dates. |
+| **Sprint slot** | An ordinal planning label (S-xx) for dependency order; no length, capacity or commitment is assumed (Q-043). |
+| **Sprint goal** | A measurable outcome for a sprint slot, with evidence named in advance; not a date or percentage complete. |
+| **Critical path** | The longest dependency chain of milestones; in this plan M-00 → M-01 → M-02 → M-03 → M-04 → M-05. |
+| **Implementation category** | The discipline label for a task (`SHARED`, `BACKEND`, `FRONTEND`, `INTEGRATION`, `QA`, `DOC`, `GATE`). |
+| **Effort estimate** | A relative T-shirt size (XS–XL) only; no hours, person-days or velocity are implied. |
+| **Definition of Ready (DoR)** | The entry gate for a task or slice; see [DoR](../planning/definition-of-ready.md). |
+| **Definition of Done (DoD)** | The exit gate for a task or slice; see [DoD](../planning/definition-of-done.md). |
+| **Slice approval** | A separate owner approval naming the files/workspaces and criteria for an implementation slice (Q-008). |
+| **Progress tracking** | Status, evidence and dependency reporting by task, sprint goal and milestone without velocity or burn-down. |
 
 ## Change note
 
-Terms for Stage 1 workflow analysis were added on 2026-11-29. No existing term meaning
-was changed.
+Terms for Stage 1 workflow analysis were added on 2026-11-29. Scope-classification
+terms were added on 2026-11-29 for D-041/D-042. Architecture terms were added on
+2026-11-29 for D-043–D-058. Design terms were added on 2026-11-29 for D-059–D-065.
+Planning terms were added on 2026-11-29 for D-066–D-074. No existing term meaning was
+changed.

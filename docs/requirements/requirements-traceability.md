@@ -34,7 +34,7 @@ Source abbreviations used below:
 | -- | -------- | ------ | --------------------- | ---------------- | --------------- |
 | FR-AUTH-001 | Auth & account | **Confirmed scope** | Q-024 answer; A-042 | PW-08 | Q-030 |
 | FR-AUTH-002 | Auth & account | **Confirmed scope (model)** | Q-024 answer; A-042 | PW-01–PW-03 | Q-031 |
-| FR-AUTH-003 | Auth & account | `Candidate` — owner input only | A-041; Q-005 | PW-02, OW-01, AW-01 | Q-005 |
+| FR-AUTH-003 | Auth & account | `Candidate` — owner stack component | A-041; Q-005; ADR-0007 (Proposed) | PW-02, OW-01, AW-01 | Q-005 |
 | FR-AUTH-004 | Auth & account | `Candidate` / `Unresolved` | Q-024 answer | PW-01, PW-08 | Q-032 |
 | FR-AUTH-005 | Auth & account | `Deferred` | Q-024 answer | PW-03 | Q-024, Q-031 |
 | FR-PAX-001 | Passenger | **Confirmed scope** | Q-003; GOALS O-01 | PW-04 | Q-013, Q-033 |

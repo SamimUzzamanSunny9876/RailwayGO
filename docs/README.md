@@ -18,8 +18,12 @@ exist outside this index. Created in Stage 0 on 2026-11-29; Stage 0 approved via
 8. [Workflows](workflows/) — candidate workflows, diagrams and permission matrix (Stage 1).
 9. [Requirements](requirements/) — SRS, traceability and acceptance criteria (Draft; not an approved baseline).
 10. [Use cases](use-cases/) — catalogue, traceability and approval request (Draft; not approved).
-11. [Decisions](decisions/) — ADR index, including the ten-rule supersession.
-12. [Stage workspace](stages/) — stage reports and future stage folders.
+11. [Scope](product/mvp-scope.md) and [prioritization](product/feature-prioritization.md) — proposed MVP boundaries and MoSCoW register (Draft; not approved).
+12. [Architecture](architecture/) — proposed context, containers, modules, payment and security analysis (Draft; not an approved baseline).
+13. [Design](design/) — proposed journeys, IA, screens, design system, components and wireframes (Draft; not an approved baseline).
+14. [Planning](planning/) — proposed roadmap, milestones, epics, stories, backlog and delivery standards (Draft; not an approved plan).
+15. [Decisions](decisions/) — ADR index, including proposed Stage 2 ADRs and the ten-rule supersession.
+16. [Stage workspace](stages/) — stage reports and future stage folders.
 
 ## Stage overview
 
@@ -29,11 +33,11 @@ APR-002 / [ADR-0001](decisions/ADR-0001-documentation-first-workflow.md).
 | Stage | Name | Entry gate | Status | Deliverables location |
 | ----- | ---- | ---------- | ------ | --------------------- |
 | 0 | Documentation foundation | Owner request for engineering rules | **Approved** (APR-002) | This index + `AGENTS.md` + `process/`, `foundation/`, `decisions/`, `stages/00-documentation-foundation/SR-001.md` |
-| 1 | Discovery & requirements | Stage 0 approved; Q-006 answered; Q-009 answered | In progress — analysis, candidate workflows, Draft SRS and Draft use cases documented; exit on hold pending Q-007, Q-012–Q-034 | `product/` + `workflows/` + `requirements/` + `use-cases/` + `stages/01-requirements/SR-002.md` |
-| 2 | Architecture & technical decisions | Stage 1 approved; Q-002, Q-005, Q-011 answered | Not started | `stages/02-architecture/` + ADRs |
+| 1 | Discovery & requirements | Stage 0 approved; Q-006 answered; Q-009 answered | In progress — analysis, candidate workflows, Draft SRS, Draft use cases and proposed scope documented; exit on hold pending Q-007, Q-012–Q-038 | `product/` + `workflows/` + `requirements/` + `use-cases/` + `stages/01-requirements/SR-002.md` |
+| 2 | Architecture & technical decisions | Stage 1 approved; Q-002, Q-005, Q-011 answered | Draft analysis only — entry on hold pending Stage 1 baseline, Q-002, Q-005, Q-011, Q-036–Q-038 | `architecture/` + `decisions/` + `stages/02-architecture/SR-003.md` |
 | 3 | Contracts & data design | Stage 2 ADRs approved | Not started | `stages/03-contracts/` |
-| 4 | UX & interaction design | Stage 3 contracts reviewed; Q-004, Q-007 answered | Not started | `stages/04-design/` |
-| 5 | Delivery planning | Stages 1–4 approved; Q-008 answered | Not started | `stages/05-delivery-plan/` |
+| 4 | UX & interaction design | Stage 3 contracts reviewed; Q-004, Q-007 answered | Draft analysis only — entry on hold pending Stage 3, Q-004, Q-007, Q-039–Q-042 | `design/` + `stages/04-design/SR-004.md` |
+| 5 | Delivery planning | Stages 1–4 approved; Q-008 answered | Draft analysis only — entry on hold pending Stages 1–4 and Q-008 | `planning/` + `stages/05-delivery-plan/SR-005.md` |
 | 6 | Implementation | Stage 5 approved; per-slice approval recorded | Not started | `stages/06-implementation/` + approved workspaces |
 | 7 | Verification & quality | Approved slices complete | Not started | `stages/07-quality/` |
 | 8 | Release & operations | Stage 7 passed | Not started | `stages/08-operations/` |
@@ -52,6 +56,9 @@ Owner decisions:
   goals as the Stage 1 product-direction baseline.
 - [APR-005](process/approval-protocol.md#approval-log) approves the workflow documents
   as candidate analysis only; no workflow, permission or feature is approved.
+- Better Auth (`better-auth`) was added by the owner to the fixed stack on 2026-11-29.
+  This is an owner stack answer, not an architecture approval; [ADR-0007](decisions/ADR-0007-better-auth-integration.md)
+  remains Proposed.
 
 ## Document register
 
@@ -102,16 +109,73 @@ stage.
 | D-038 | [Integration use cases](use-cases/integration-use-cases.md) | 1 | Draft — not approved | Project owner (not yet approved) | 2026-11-29 |
 | D-039 | [Use-case traceability](use-cases/use-case-traceability.md) | 1 | Draft — not approved | Project owner (not yet approved) | 2026-11-29 |
 | D-040 | [Acceptance criteria](requirements/acceptance-criteria.md) | 1 | Draft — not approved | Project owner (not yet approved) | 2026-11-29 |
+| D-041 | [MVP scope](product/mvp-scope.md) | 1 | Draft — proposed scope only; not approved | Project owner (not yet approved) | 2026-11-29 |
+| D-042 | [Feature prioritization](product/feature-prioritization.md) | 1 | Draft — proposed priorities only; not approved | Project owner (not yet approved) | 2026-11-29 |
+| D-043 | [Software architecture](architecture/software-architecture.md) | 2 | Draft — proposed architecture only; not approved | Project owner (not yet approved) | 2026-11-29 |
+| D-044 | [System context](architecture/system-context.md) | 2 | Draft — proposed context only; not approved | Project owner (not yet approved) | 2026-11-29 |
+| D-045 | [Container diagram](architecture/container-diagram.md) | 2 | Draft — proposed containers only; not approved | Project owner (not yet approved) | 2026-11-29 |
+| D-046 | [Module design](architecture/module-design.md) | 2 | Draft — proposed modules and data patterns; not approved | Project owner (not yet approved) | 2026-11-29 |
+| D-047 | [Payment architecture](architecture/payment-architecture.md) | 2 | Draft — proposed payment design only; not approved | Project owner (not yet approved) | 2026-11-29 |
+| D-048 | [Security architecture](architecture/security-architecture.md) | 2 | Draft — proposed controls only; not approved | Project owner (not yet approved) | 2026-11-29 |
+| D-049 | [Architecture decision navigation](architecture/decisions/README.md) | 2 | Draft — navigation aid; canonical ADR log unchanged | Project owner (not yet approved) | 2026-11-29 |
+| D-050 | [Stage 2 report (SR-003)](stages/02-architecture/SR-003.md) | 2 | Draft — entry review Hold; analysis only | Project owner (not yet approved) | 2026-11-29 |
+| D-051 | [ADR-0004 Monorepo workspace boundaries](decisions/ADR-0004-monorepo-workspace-boundaries.md) | 2 | Proposed | Project owner (not yet approved) | 2026-11-29 |
+| D-052 | [ADR-0005 Modular monolith pattern](decisions/ADR-0005-modular-monolith-application-pattern.md) | 2 | Proposed | Project owner (not yet approved) | 2026-11-29 |
+| D-053 | [ADR-0006 Frontend architecture](decisions/ADR-0006-frontend-architecture.md) | 2 | Proposed | Project owner (not yet approved) | 2026-11-29 |
+| D-054 | [ADR-0007 Better Auth integration](decisions/ADR-0007-better-auth-integration.md) | 2 | Proposed | Project owner (not yet approved) | 2026-11-29 |
+| D-055 | [ADR-0008 RBAC and operational scope](decisions/ADR-0008-rbac-and-operational-scope.md) | 2 | Proposed | Project owner (not yet approved) | 2026-11-29 |
+| D-056 | [ADR-0009 SSLCommerz payment module](decisions/ADR-0009-sslcommerz-payment-module.md) | 2 | Proposed | Project owner (not yet approved) | 2026-11-29 |
+| D-057 | [ADR-0010 MongoDB data access](decisions/ADR-0010-mongodb-data-access.md) | 2 | Proposed | Project owner (not yet approved) | 2026-11-29 |
+| D-058 | [ADR-0011 Error handling and observability](decisions/ADR-0011-error-handling-and-observability.md) | 2 | Proposed | Project owner (not yet approved) | 2026-11-29 |
+| D-059 | [User journeys](design/user-journeys.md) | 4 | Draft — proposed journeys only; not approved | Project owner (not yet approved) | 2026-11-29 |
+| D-060 | [Information architecture](design/information-architecture.md) | 4 | Draft — proposed IA/navigation only; not approved | Project owner (not yet approved) | 2026-11-29 |
+| D-061 | [Page inventory](design/page-inventory.md) | 4 | Draft — proposed screens/dashboards only; not approved | Project owner (not yet approved) | 2026-11-29 |
+| D-062 | [Design system](design/design-system.md) | 4 | Draft — proposed foundations only; not approved | Project owner (not yet approved) | 2026-11-29 |
+| D-063 | [Component guidelines](design/component-guidelines.md) | 4 | Draft — shadcn/ui-first guidance only; not approved | Project owner (not yet approved) | 2026-11-29 |
+| D-064 | [Wireframe requirements](design/wireframe-requirements.md) | 4 | Draft — proposed wireframe/state/Figma candidates only; not approved | Project owner (not yet approved) | 2026-11-29 |
+| D-065 | [Stage 4 report (SR-004)](stages/04-design/SR-004.md) | 4 | Draft — entry review Hold; analysis only | Project owner (not yet approved) | 2026-11-29 |
+| D-066 | [Roadmap](planning/roadmap.md) | 5 | Draft — proposed relative roadmap only; not approved | Project owner (not yet approved) | 2026-11-29 |
+| D-067 | [Milestones](planning/milestones.md) | 5 | Draft — proposed undated milestones only; not approved | Project owner (not yet approved) | 2026-11-29 |
+| D-068 | [Epics](planning/epics.md) | 5 | Draft — proposed decomposition only; not approved | Project owner (not yet approved) | 2026-11-29 |
+| D-069 | [User stories](planning/user-stories.md) | 5 | Draft — proposed stories only; not approved | Project owner (not yet approved) | 2026-11-29 |
+| D-070 | [Backlog](planning/backlog.md) | 5 | Draft — proposed tasks/subtasks only; not approved | Project owner (not yet approved) | 2026-11-29 |
+| D-071 | [Sprint plan](planning/sprint-plan.md) | 5 | Draft — ordinal slots only; no dates/capacity | Project owner (not yet approved) | 2026-11-29 |
+| D-072 | [Definition of Ready](planning/definition-of-ready.md) | 5 | Draft — proposed entry gate only; not approved | Project owner (not yet approved) | 2026-11-29 |
+| D-073 | [Definition of Done](planning/definition-of-done.md) | 5 | Draft — proposed exit gate only; not approved | Project owner (not yet approved) | 2026-11-29 |
+| D-074 | [Stage 5 report (SR-005)](stages/05-delivery-plan/SR-005.md) | 5 | Draft — entry review Hold; analysis only | Project owner (not yet approved) | 2026-11-29 |
 
 APR-004 approved D-022 and D-023 as the Stage 1 **product-direction baseline**. It does
 not approve a requirements baseline, implementation or numeric KPI targets. APR-005
 approved D-027–D-031 as **candidate analysis only**; no workflow, permission or feature
 is approved. D-032 and D-033 are Draft SRS analysis: 86 requirements are traced, but
-Q-007 and Q-012–Q-034 remain open. D-034–D-040 add 40 Draft use cases and 84
+Q-007 and Q-012–Q-038 remain open. D-034–D-040 add 40 Draft use cases and 84
 Given-When-Then criteria (most blocked by open questions); they are not an approved
-baseline and approve no feature. Stage 1 exit remains on hold. D-019–D-021 and
-D-025–D-026 also remain Draft. See [SR-002](stages/01-requirements/SR-002.md) and the
-[use-case approval request](use-cases/README.md#5-approval-request).
+baseline and approve no feature. D-041/D-042 propose MVP/Post-MVP/Future Enhancement
+bands and MoSCoW priorities for all three roles plus the SSLCommerz integration; they
+are not an approved baseline and change no existing requirement. Q-035 records the new
+scope-approval question. Stage 1 exit remains on hold. D-019–D-021 and D-025–D-026
+also remain Draft. See [SR-002](stages/01-requirements/SR-002.md), the
+[use-case approval request](use-cases/README.md#5-approval-request) and the
+[scope approval request](product/mvp-scope.md#16-approval-request).
+D-043–D-050 are Draft Stage 2 architecture analysis produced under the owner's explicit
+documentation request while Stage 2 entry remains Hold. ADR-0004–ADR-0011 are Proposed
+and approve no workspace, permission, schema, endpoint or code change. Better Auth is
+confirmed only as an owner-added stack component; its integration ADR is not approved.
+See [SR-003](stages/02-architecture/SR-003.md) and the
+[architecture approval request](architecture/software-architecture.md#17-approval-request-and-blockers).
+D-059–D-065 are Draft Stage 4 design analysis produced under the owner's explicit
+request while Stage 4 entry remains Hold (Stage 3 unstarted; Q-004/Q-007 open).
+shadcn/ui is the primary component library, but no journey, screen, dashboard,
+token, component, Figma file or permission is approved. See
+[SR-004](stages/04-design/SR-004.md) and the
+[design approval request](design/wireframe-requirements.md#10-approval-request).
+D-066–D-074 are Draft Stage 5 planning analysis produced under the owner's explicit
+request while Stage 5 entry remains Hold (Stages 1–4 unapproved; Q-008 open). No date,
+deadline, capacity, velocity, headcount or person-day estimate was invented; effort is
+relative T-shirt sizing and milestones/sprints are ordinal labels only. No roadmap
+item, milestone, epic, story, task, slice, permission or code change is approved. See
+[SR-005](stages/05-delivery-plan/SR-005.md) and the
+[planning approval request](stages/05-delivery-plan/SR-005.md#9-approval-request).
 APR-003 / ADR-0003 superseded APR-001 and restored a KPI section with definitions only.
 
 ## Canonical sources (single source of truth)
@@ -130,6 +194,10 @@ APR-003 / ADR-0003 superseded APR-001 and restored a KPI section with definition
 | Candidate workflows, diagrams and permission matrix (approved analysis; no approved feature) | [Workflows](workflows/) — passenger, operator, admin, diagrams and matrix |
 | Requirements and their sources (Draft; not an approved baseline) | [SRS](requirements/srs.md) and [Requirements traceability](requirements/requirements-traceability.md) |
 | Use cases, acceptance criteria and their traceability (Draft; not approved) | [Use cases](use-cases/) — catalogue and [traceability](use-cases/use-case-traceability.md); [Acceptance criteria](requirements/acceptance-criteria.md) |
+| Proposed product scope, release bands and MoSCoW priorities (Draft; not approved) | [MVP scope](product/mvp-scope.md) and [Feature prioritization](product/feature-prioritization.md) |
+| Proposed architecture, containers, modules, payment and security design (Draft; not an approved baseline) | [Architecture documents](architecture/) — software, context, container, module, payment and security analysis |
+| Proposed UX journeys, IA, screen inventory, design system and wireframe rules (Draft; not an approved baseline) | [Design documents](design/) — journeys, IA, page inventory, design system, component guidelines and wireframe requirements |
+| Proposed roadmap, milestones, epics, stories, tasks and delivery gates (Draft; not an approved plan) | [Planning documents](planning/) — roadmap, milestones, epics, user stories, backlog, sprint plan, DoR and DoD |
 | Technical and process decisions | [Decision log](decisions/README.md) and numbered ADRs |
 | Document statuses and IDs | This index (document register) |
 

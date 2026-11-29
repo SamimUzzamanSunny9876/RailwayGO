@@ -29,7 +29,7 @@ Status: `Candidate` — no Operator duty or access boundary confirmed.
 | 2 | Title | Authenticate to operator area |
 | 3 | Actor | Operator (primary) |
 | 4 | Description | An Operator establishes a candidate authenticated session for candidate operator workflows. |
-| 5 | Preconditions | Candidate Operator account exists; account model and credential policy open (Q-031); Better Auth owner input only (A-041). |
+| 5 | Preconditions | Candidate Operator account exists; account model and credential policy open (Q-031); Better Auth is an owner-added stack component (A-041, ADR-0007 Proposed). |
 | 6 | Main success scenario | 1. Operator selects candidate sign-in. 2. System presents candidate credential prompt. 3. Operator submits credentials. 4. System validates. 5. System establishes candidate operator session. |
 | 7 | Alternative flows | A1. Credential recovery — candidate flow only. A2. Operator abandons sign-in. |
 | 8 | Exception flows | E1. Invalid credentials: candidate failure state. E2. No role assignment: candidate denial state. E3. Service unavailable: candidate error state. |

@@ -12,17 +12,23 @@ Canonical source for where stage deliverables live. Definitions and gates are in
 | Stage | Folder | Status | Contents |
 | ----- | ------ | ------ | -------- |
 | 0 | `docs/process/`, `docs/foundation/`, `docs/decisions/`, `00-documentation-foundation/` | **Approved** (APR-002) | Rules, workflow, approvals, standards, registers, ADRs, [SR-001](00-documentation-foundation/SR-001.md) |
-| 1 | `docs/product/`, `docs/stages/01-requirements/` | In progress — discovery, vision and goals drafted; exit on hold | [Problem statement](../product/problem-statement.md), [Discovery](../product/discovery.md), [Product vision](../product/product-vision.md), [Product goals](../product/product-goals.md), [Stakeholder analysis](../product/stakeholder-analysis.md), [User roles](../product/user-roles.md), candidate workflows in [`workflows/`](../workflows/), [SRS](../requirements/srs.md), [traceability](../requirements/requirements-traceability.md) and [acceptance criteria](../requirements/acceptance-criteria.md) (Draft), [use cases](../use-cases/) and [use-case traceability](../use-cases/use-case-traceability.md) (Draft), [SR-002](01-requirements/SR-002.md); requirements baseline not approved |
-| 2 | `docs/stages/02-architecture/` | Not started — folder not created | Architecture overview, stack decisions, ADRs |
+| 1 | `docs/product/`, `docs/stages/01-requirements/` | In progress — discovery, vision and goals drafted; exit on hold | [Problem statement](../product/problem-statement.md), [Discovery](../product/discovery.md), [Product vision](../product/product-vision.md), [Product goals](../product/product-goals.md), [Stakeholder analysis](../product/stakeholder-analysis.md), [User roles](../product/user-roles.md), candidate workflows in [`workflows/`](../workflows/), [SRS](../requirements/srs.md), [traceability](../requirements/requirements-traceability.md) and [acceptance criteria](../requirements/acceptance-criteria.md) (Draft), [use cases](../use-cases/) and [use-case traceability](../use-cases/use-case-traceability.md) (Draft), proposed [MVP scope](../product/mvp-scope.md) and [prioritization](../product/feature-prioritization.md) (Draft), [SR-002](01-requirements/SR-002.md); requirements baseline not approved |
+| 2 | `docs/architecture/`, `docs/decisions/`, `docs/stages/02-architecture/` | Draft analysis only — entry on hold; no approved baseline | [Software architecture](../architecture/software-architecture.md), [context](../architecture/system-context.md), [containers](../architecture/container-diagram.md), [modules](../architecture/module-design.md), [payments](../architecture/payment-architecture.md), [security](../architecture/security-architecture.md), proposed ADR-0004–ADR-0011 and [SR-003](02-architecture/SR-003.md) |
 | 3 | `docs/stages/03-contracts/` | Not started — folder not created | REST contracts, data model, error catalogue |
-| 4 | `docs/stages/04-design/` | Not started — folder not created | User flows, screen inventory, accessibility checklist |
-| 5 | `docs/stages/05-delivery-plan/` | Not started — folder not created | Delivery plan, slice register, test strategy, risk register |
+| 4 | `docs/design/`, `docs/stages/04-design/` | Draft analysis only — entry on hold; no approved baseline | [User journeys](../design/user-journeys.md), [IA](../design/information-architecture.md), [page inventory](../design/page-inventory.md), [design system](../design/design-system.md), [component guidelines](../design/component-guidelines.md), [wireframe requirements](../design/wireframe-requirements.md) and [SR-004](04-design/SR-004.md) |
+| 5 | `docs/planning/`, `docs/stages/05-delivery-plan/` | Draft analysis only — entry on hold; no approved plan | [Roadmap](../planning/roadmap.md), [milestones](../planning/milestones.md), [epics](../planning/epics.md), [user stories](../planning/user-stories.md), [backlog](../planning/backlog.md), [sprint plan](../planning/sprint-plan.md), [DoR](../planning/definition-of-ready.md), [DoD](../planning/definition-of-done.md) and [SR-005](05-delivery-plan/SR-005.md) |
 | 6 | `docs/stages/06-implementation/` | Not started — folder not created | Slice reports and approved implementation records |
 | 7 | `docs/stages/07-quality/` | Not started — folder not created | Test results, defect register, quality report |
 | 8 | `docs/stages/08-operations/` | Not started — folder not created | Release record, runbook, rollback plan |
 
 Stage folders are created only when their stage begins. Creating a folder does not
-authorize work in it; entry gates and approvals still apply.
+authorize work in it; entry gates and approvals still apply. `02-architecture/` contains
+only the mandatory Rule 10 review report for draft analysis produced at the owner's
+explicit request; it does **not** mark Stage 2 entry or approval. `04-design/` likewise
+contains only the Rule 10 review report for the requested draft design analysis and
+does **not** mark Stage 4 entry or approval. `05-delivery-plan/` likewise contains only
+the Rule 10 review report for the requested draft planning analysis and does **not**
+mark Stage 5 entry, approve the plan or authorize code.
 
 ## Stage entry procedure
 

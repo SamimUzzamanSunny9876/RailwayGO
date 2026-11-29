@@ -50,8 +50,23 @@ requirement or as a basis for implementation.
 | A-038 | All Operator and Admin candidate workflows remain hypotheses; no duty is confirmed. | Owner selected the full candidate lists with "none confirmed", 2026-11-29. | Verified | Unapproved duties would become requirements. | Q-016, Q-029 | Stage 1 |
 | A-039 | Cross-role hand-offs appear only as labelled hypotheses. | Owner chose "Yes, labelled hypotheses only", 2026-11-29. | Verified | Unconfirmed interactions would become final workflows. | Q-022, Q-028 | Stage 1 |
 | A-040 | The role-permission matrix is candidate only and grants no final access right. | Owner confirmed no final permissions or feature scope, 2026-11-29. | Verified | Candidate access rights would be implemented as approved. | Q-021, Q-029 | Stage 1 |
-| A-041 | Better Auth (`better-auth`) is the owner-selected authentication solution; integration placement, configuration and approval remain Stage 2 decisions. | Owner statement "We will use better auth for authentication", clarified 2026-11-29. | Verified | An unapproved architecture baseline or code change could be inferred from owner input. | Q-005 | Stage 2 |
+| A-041 | Better Auth (`better-auth`) is an owner-confirmed stack component; integration placement, configuration and approval remain Stage 2 decisions. | Owner statements "We will use better auth for authentication" and "Add better auth in the stack", 2026-11-29. | Verified | An unapproved architecture baseline or code change could be inferred from owner input. | Q-005, Q-031 | Stage 2 |
 | A-042 | Both guest booking and registered passenger accounts are in first-release scope. | Owner SRS scope answer, 2026-11-29 (Q-024). | Verified | The account model would be wrongly excluded or invented; A-033 is invalidated. | Q-024, Q-030–Q-032 | Stage 1 |
+| A-043 | The workspace layout in ADR-0004 is a design proposal, not an approved workspace structure. | Planned layout from earlier guidance; Q-002 open; no workspaces created. | Unverified | Architecture, contracts and future paths would be wrong. | Q-002, Q-011 | Stage 2 |
+| A-044 | Operator operational scope dimensions are undefined; any scope predicate is structural only and grants no access. | Owner confirmed no boundaries; A-031, A-040. | Verified | An unapproved access boundary would be implemented. | Q-021, Q-036 | Stage 2/3 |
+| A-045 | No deployment target or platform service is confirmed for web, API, MongoDB or secrets. | Q-005 partially answered; owner stack fixed only. | Verified | Deployment and secret-management design would be invented. | Q-037 | Stage 2/8 |
+| A-046 | No observability sink, retention period or alerting standard is confirmed. | Q-007 open; EI-004 non-claim. | Verified | Monitoring claims or retention rules would be invented. | Q-007, Q-038 | Stage 2/7 |
+| A-047 | shadcn/ui is the primary component library; custom components require a no-primitive rationale. | Owner design request, 2026-11-29. | Verified | A second component system would be invented. | Q-004, Q-042 | Stage 4 |
+| A-048 | No brand assets, palette, typeface or tone of voice are confirmed; design tokens are semantic placeholders only. | Q-004 open. | Verified | Brand claims would be fabricated. | Q-004 | Stage 4 |
+| A-049 | Passenger-first responsive priority follows the confirmed smartphone-confident urban audience; breakpoints are proposals. | A-017; Q-040 open. | Verified | An unconfirmed device matrix would be asserted. | Q-040 | Stage 4 |
+| A-050 | No accessibility conformance standard or level is approved; common practice is guidance only. | Q-007 open. | Verified | A compliance claim would be invented. | Q-007 | Stage 4/7 |
+| A-051 | Admin and Operator dashboards are structural candidates only; no duty or permission is granted by the layouts. | A-028, A-031, A-040; Q-016, Q-021. | Verified | Candidate staff screens would imply approved authority. | Q-016, Q-021, Q-029 | Stage 4 |
+| A-052 | This stage produces documentation only; no Figma file, wireframe image, page, component or token value is created. | Rules 3, 9; Stage 5/6 gates. | Verified | Frontend code or assets would be produced without approval. | Q-008 | Stage 4 |
+| A-053 | Planning is capacity-independent; no dates, velocity, headcount or person-days are assumed. | Owner answer 2026-11-29. | Verified | A dated schedule would invent inputs. | Q-043, Q-044 | Stage 5 |
+| A-054 | Effort is expressed as relative T-shirt sizes only. | Owner answer 2026-11-29. | Verified | An hour estimate would imply capacity. | Q-043 | Stage 5 |
+| A-055 | Milestone and sprint numbers are ordinal dependency labels, not calendar commitments. | Owner answer: no dates. | Verified | Ordinal slots would be read as deadlines. | Q-043 | Stage 5 |
+| A-056 | Stage 5 entry requires Stages 1–4 approval and Q-008; this plan is Draft/Hold analysis. | [Workflow](../process/development-workflow.md#stage-5--delivery-planning-implementation-authorization-gate); owner choice. | Verified | Planning would be treated as implementation authorization. | Q-008 | Stage 5 |
+| A-057 | No epic, story, task, subtask, milestone or sprint slot approves a feature, permission or implementation. | Rules 3, 9; APR-005 scope. | Verified | Candidate work would become approved by planning. | Q-029 | Stage 5 |
 
 ## Maintenance rules
 
@@ -77,3 +92,6 @@ explicitly under the procedure approved in APR-002.
 | 2026-11-29 | A-032–A-040 added from workflow-analysis clarification answers | Owner workflow-analysis answers |
 | 2026-11-29 | A-041 added for Better Auth owner input; no architecture approval recorded | Owner authentication answer |
 | 2026-11-29 | A-033 invalidated; A-042 added for confirmed guest + registered account models | Owner SRS scope answer |
+| 2026-11-29 | A-041 updated for Better Auth stack confirmation; A-043–A-046 added for architecture premises | Owner architecture request and D-043–D-058 analysis |
+| 2026-11-29 | A-047–A-052 added for design premises | Owner design request and D-059–D-065 analysis |
+| 2026-11-29 | A-053–A-057 added for planning premises | Owner planning request and D-066–D-074 analysis |

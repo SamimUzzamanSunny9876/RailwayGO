@@ -47,14 +47,14 @@ Status labels used in the workflow tables:
 | ------------- | ----------------- |
 | 1. Actor | Operator. |
 | 2. User goal | Establish a candidate authenticated session for Operator-scoped workflows. |
-| 3. Preconditions | Candidate Operator account exists; identity method is TBD; Better Auth (`better-auth`) is owner input only and its placement is not decided (Q-005). |
+| 3. Preconditions | Candidate Operator account exists; identity method is TBD; Better Auth (`better-auth`) is an owner-added stack component and its placement is not decided (Q-005, ADR-0007 Proposed). |
 | 4. Trigger | Operator selects a candidate sign-in action. |
 | 5. Main workflow | Open sign-in → provide candidate credentials → submit → system validates → candidate session is established → candidate dashboard opens. |
 | 6. Alternative workflow | Hypothesis: password or identity recovery. Hypothesis: provision by Admin candidate account management; not confirmed. |
 | 7. Exception scenarios | Invalid credentials; account disabled; service unavailable; role assignment missing; session rules TBD. |
 | 8. System responses | Candidate success state; candidate failure state; no final permission is granted. |
 | 9. Postconditions | Candidate Operator session exists or no session is created. No duty is authorized by this state. |
-| 10. Related roles and dependencies | Admin candidate user/account management is a hypothesis (Q-016, Q-029). Better Auth is owner input only; placement and configuration await Stage 2 (Q-005). |
+| 10. Related roles and dependencies | Admin candidate user/account management is a hypothesis (Q-016, Q-029). Better Auth is an owner-added stack component; placement and configuration await Stage 2 (Q-005, ADR-0007 Proposed). |
 
 ## OW-02 — Dashboard access
 
@@ -226,7 +226,7 @@ confirmed. They must not be treated as an approved operating model. See
 
 | Question | Effect on these workflows |
 | -------- | ------------------------- |
-| Q-005 | Records Better Auth as owner input only; placement, configuration and approval remain open for OW-01. |
+| Q-005 | Records Better Auth as an owner-added stack component; placement, configuration and approval remain open for OW-01. |
 | Q-013, Q-014 | Block all operational data authority and inventory claims. |
 | Q-015 | Blocks any passenger-facing fare or schedule transparency claim. |
 | Q-016 | Blocks final Admin/Operator duty assignment. |
@@ -234,6 +234,12 @@ confirmed. They must not be treated as an approved operating model. See
 | Q-022, Q-028 | Block cross-role hand-offs. |
 | Q-025 | Blocks seat-state rules used by OW-08. |
 | Q-029 | Blocks promotion of any candidate workflow to an approved requirement. |
+
+## Change note
+
+On 2026-11-29 the Better Auth status was updated from "owner input only" to
+"owner-added stack component" after an explicit owner answer. No workflow step,
+permission or candidate status was changed; APR-005 remains unchanged.
 
 ## Approval record
 

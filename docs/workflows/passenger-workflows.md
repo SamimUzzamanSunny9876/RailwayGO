@@ -68,7 +68,7 @@ seat-hold rule, refund rule, payment method or final permission is assumed. See
 | ------------- | ----------------- |
 | 1. Actor | Passenger. |
 | 2. User goal | Establish a candidate authenticated session for account-scoped actions. |
-| 3. Preconditions | Candidate account exists under Q-024; credential or identity method is TBD; Better Auth (`better-auth`) is owner input only and its placement is not decided (Q-005). |
+| 3. Preconditions | Candidate account exists under Q-024; credential or identity method is TBD; Better Auth (`better-auth`) is an owner-added stack component and its placement is not decided (Q-005, ADR-0007 Proposed). |
 | 4. Trigger | Passenger selects a candidate "sign in" action. |
 | 5. Main workflow | Open sign-in → provide candidate credentials → submit → system validates → candidate session is established → return to candidate starting view. |
 | 6. Alternative workflow | Hypothesis: password or identity recovery path. Hypothesis: continue without authentication if a guest model is later confirmed. |
@@ -294,6 +294,12 @@ seat-hold rule, refund rule, payment method or final permission is assumed. See
 | Q-026 | Blocks cancellation effects and refund tracking. |
 | Q-028 | Blocks all cross-role hand-offs. |
 | Q-029 | Blocks promotion of any candidate workflow to an approved requirement. |
+
+## Change note
+
+On 2026-11-29 the Better Auth status was updated from "owner input only" to
+"owner-added stack component" after an explicit owner answer. No workflow step,
+permission or candidate status was changed; APR-005 remains unchanged.
 
 ## Approval record
 

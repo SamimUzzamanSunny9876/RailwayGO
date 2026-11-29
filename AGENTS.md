@@ -59,11 +59,11 @@ overrides it.
 | Phase | Name | Status |
 | ----- | ---- | ------ |
 | 0 | Documentation foundation | **Approved** (APR-002) |
-| 1 | Discovery & requirements | In progress — analysis and candidate workflows documented; exit on hold pending Q-012–Q-029 |
-| 2 | Architecture & technical decisions | Not started |
+| 1 | Discovery & requirements | In progress — analysis, candidate workflows and proposed scope documented; exit on hold pending Q-007, Q-012–Q-038 |
+| 2 | Architecture & technical decisions | Draft architecture analysis only — entry on hold; no approved baseline |
 | 3 | Contracts & data design | Not started |
-| 4 | UX & interaction design | Not started |
-| 5 | Delivery planning | Not started |
+| 4 | UX & interaction design | Draft design analysis only — entry on hold; no approved baseline |
+| 5 | Delivery planning | Draft planning analysis only — entry on hold; no approved plan |
 | 6 | Implementation (approved slices only) | Not started |
 | 7 | Verification & quality | Not started |
 | 8 | Release & operations | Not started |
@@ -81,9 +81,16 @@ The initial `docs/` structure is established and registered in the
 - `docs/foundation/` — charter, glossary, assumptions, open questions.
 - `docs/product/` — problem statement and discovery analysis (Stage 1).
 - `docs/decisions/` — decision log, ADR template, numbered ADRs.
+- `docs/architecture/` — Draft Stage 2 architecture analysis and ADR navigation aid.
+- `docs/design/` — Draft Stage 4 UX analysis (journeys, IA, screens, design system,
+  components and wireframe requirements).
+- `docs/planning/` — Draft Stage 5 delivery analysis (roadmap, milestones, epics,
+  stories, backlog, sprint framework, DoR and DoD).
 - `docs/stages/` — stage workspace index and stage reports; `01-requirements/` is
   open, later stage folders (`02-architecture/`, …) are created only when their
-  phase begins. Creating a folder does not authorize work in it.
+  phase begins. `02-architecture/`, `04-design/` and `05-delivery-plan/` hold only the
+  Rule 10 review reports for Draft analysis produced at the owner's explicit request.
+  Creating a folder does not authorize work in it.
 
 ## 4. Owner-supplied project specifications
 
@@ -103,6 +110,7 @@ structure, framework and integration choices in ADRs.
 | API | REST |
 | Database | MongoDB |
 | Payment gateway | SSLCommerz |
+| Authentication | Better Auth (`better-auth`) — owner answer 2026-11-29; integration pattern remains a Stage 2 ADR proposal |
 | AI development environment | OpenCode |
 | Primary user roles | Admin, Operator, Passenger |
 
@@ -210,3 +218,7 @@ approved decisions:
 | 2026-11-29 | Q-005 partially answered for Better Auth (`better-auth`) as owner input only; no ADR or architecture approval | Owner authentication answer |
 | 2026-11-29 | Q-024 partially answered (guest + registered account models confirmed); Q-030–Q-034 added; D-032/D-033 drafted as Draft SRS analysis; no requirements baseline approved | Owner SRS scope answers; requirements-engineering analysis |
 | 2026-11-29 | D-034–D-040 drafted as Draft use-case catalogue, traceability and 84 acceptance criteria; no use case, feature, permission or requirements baseline approved | Use-case and acceptance-criteria analysis from approved candidate workflow inputs |
+| 2026-11-29 | D-041/D-042 drafted as proposed MVP scope and MoSCoW prioritization; Q-035 added; no feature, permission or requirements baseline approved | Owner scope-definition request; scope analysis from confirmed inputs only |
+| 2026-11-29 | Better Auth added to owner-supplied stack; D-043–D-058 drafted as Stage 2 architecture analysis with ADR-0004–ADR-0011 Proposed; Q-036–Q-038 added; architecture baseline not approved | Owner architecture request and D-043–D-058 analysis |
+| 2026-11-29 | D-059–D-065 drafted as Stage 4 UX analysis with shadcn/ui as primary component library; Q-039–Q-042 added; design baseline not approved | Owner design request and D-059–D-065 analysis |
+| 2026-11-29 | D-066–D-074 drafted as Stage 5 delivery analysis; relative milestones, T-shirt effort and no capacity/dates per owner answer; Q-043–Q-045 added; delivery plan not approved | Owner planning request and D-066–D-074 analysis |

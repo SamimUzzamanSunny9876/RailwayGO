@@ -83,14 +83,15 @@ duty has been confirmed. No role is declared a superset of another.
 - No assisted booking, escalation queue or delegated transaction is confirmed.
 - No in-product approval authority over stages, slices or releases exists for Admin.
 - No final access-control, authentication or authorisation architecture is approved;
-  Better Auth (`better-auth`) is owner input only and awaits a Stage 2 ADR (Q-005).
+  Better Auth (`better-auth`) is an owner-added stack component and awaits acceptance of
+  the Proposed [ADR-0007](../decisions/ADR-0007-better-auth-integration.md) (Q-005).
 
 ## Unresolved business decisions
 
 | Question | Effect on this matrix |
 | -------- | --------------------- |
 | Q-001 | Keeps project-owner approval outside the in-product Admin role. |
-| Q-005 | Records Better Auth as owner input only; placement, configuration and approval remain open. |
+| Q-005 | Records Better Auth as an owner-added stack component; placement, configuration and approval remain open. |
 | Q-013, Q-014 | Block ownership of operational and inventory data. |
 | Q-015 | Blocks any passenger-facing fare or schedule transparency claim. |
 | Q-016 | Blocks final Admin/Operator duty assignment. |
@@ -101,6 +102,12 @@ duty has been confirmed. No role is declared a superset of another.
 | Q-024 | Blocks the account model. |
 | Q-025 | Blocks seat-state authority. |
 | Q-029 | Blocks promotion of any candidate permission to an approved baseline. |
+
+## Change note
+
+On 2026-11-29 the Better Auth status sentence was updated from "owner input only" to
+"owner-added stack component" after the owner's explicit stack answer. No permission,
+role boundary or candidate status was changed; APR-005 remains unchanged.
 
 ## Approval record
 

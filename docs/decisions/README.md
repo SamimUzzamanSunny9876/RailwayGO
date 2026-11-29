@@ -15,6 +15,14 @@ changed decision is superseded by a new ADR that links to the old one (Rule 8).
 | [ADR-0001](ADR-0001-documentation-first-workflow.md) | Documentation-first workflow and governance baseline | Accepted (eight-rule baseline superseded) | 0 | ADR-0002 (rule set only) | APR-002 |
 | [ADR-0002](ADR-0002-ten-rule-engineering-baseline.md) | Ten-rule engineering baseline replaces the eight-rule set | Accepted | 0 | — | APR-002 |
 | [ADR-0003](ADR-0003-success-metrics-included.md) | Include measurable success metrics in product documents | Accepted | 1 | — | APR-003 (supersedes APR-001) |
+| [ADR-0004](ADR-0004-monorepo-workspace-boundaries.md) | Monorepo workspace boundaries and dependency direction | Proposed | 2 | — | pending |
+| [ADR-0005](ADR-0005-modular-monolith-application-pattern.md) | Modular monolith REST API pattern | Proposed | 2 | — | pending |
+| [ADR-0006](ADR-0006-frontend-architecture.md) | Next.js frontend and thin BFF boundary | Proposed | 2 | — | pending |
+| [ADR-0007](ADR-0007-better-auth-integration.md) | Better Auth as authentication stack component | Proposed | 2 | — | pending |
+| [ADR-0008](ADR-0008-rbac-and-operational-scope.md) | RBAC and operational scope enforcement | Proposed | 2 | — | pending |
+| [ADR-0009](ADR-0009-sslcommerz-payment-module.md) | Dedicated SSLCommerz payment module | Proposed | 2 | — | pending |
+| [ADR-0010](ADR-0010-mongodb-data-access.md) | MongoDB data access and transaction strategy | Proposed | 2 | — | pending |
+| [ADR-0011](ADR-0011-error-handling-and-observability.md) | Error handling and observability model | Proposed | 2 | — | pending |
 
 ## Status vocabulary
 

@@ -46,7 +46,7 @@ Status labels used in the workflow tables:
 | ------------- | ----------------- |
 | 1. Actor | Admin. |
 | 2. User goal | Establish a candidate authenticated session for Admin-scoped workflows. |
-| 3. Preconditions | Candidate Admin account exists; identity method is TBD; Better Auth (`better-auth`) is owner input only and its placement is not decided (Q-005). |
+| 3. Preconditions | Candidate Admin account exists; identity method is TBD; Better Auth (`better-auth`) is an owner-added stack component and its placement is not decided (Q-005, ADR-0007 Proposed). |
 | 4. Trigger | Admin selects a candidate sign-in action. |
 | 5. Main workflow | Open sign-in → provide candidate credentials → submit → system validates → candidate Admin session is established → candidate dashboard opens. |
 | 6. Alternative workflow | Hypothesis: password or identity recovery. Hypothesis: account provisioned by project owner outside the product; not an in-product workflow. |
@@ -211,7 +211,7 @@ treated as an approved operating model. See
 | Question | Effect on these workflows |
 | -------- | ------------------------- |
 | Q-001 | Confirms approval authority outside the product; prevents conflating Admin with project owner. |
-| Q-005 | Records Better Auth as owner input only; placement, configuration and approval remain open for AW-01. |
+| Q-005 | Records Better Auth as an owner-added stack component; placement, configuration and approval remain open for AW-01. |
 | Q-007 | Blocks privacy, consent and audit rules for account management. |
 | Q-013, Q-014 | Block operational data claims in AW-08. |
 | Q-016 | Blocks final Admin duty assignment and governance/transaction boundary. |
@@ -220,6 +220,12 @@ treated as an approved operating model. See
 | Q-021, Q-022, Q-028 | Block access boundaries and cross-role hand-offs. |
 | Q-024 | Blocks account model assumptions. |
 | Q-029 | Blocks promotion of any candidate workflow to an approved requirement. |
+
+## Change note
+
+On 2026-11-29 the Better Auth status was updated from "owner input only" to
+"owner-added stack component" after an explicit owner answer. No workflow step,
+permission or candidate status was changed; APR-005 remains unchanged.
 
 ## Approval record
 
