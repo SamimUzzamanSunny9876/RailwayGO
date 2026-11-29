@@ -22,8 +22,9 @@ exist outside this index. Created in Stage 0 on 2026-11-29; Stage 0 approved via
 12. [Architecture](architecture/) — proposed context, containers, modules, payment and security analysis (Draft; not an approved baseline).
 13. [Design](design/) — proposed journeys, IA, screens, design system, components and wireframes (Draft; not an approved baseline).
 14. [Planning](planning/) — proposed roadmap, milestones, epics, stories, backlog and delivery standards (Draft; not an approved plan).
-15. [Decisions](decisions/) — ADR index, including proposed Stage 2 ADRs and the ten-rule supersession.
-16. [Stage workspace](stages/) — stage reports and future stage folders.
+15. [Quality](quality/) — proposed risk register, testing strategy, security checklist and payment testing (Draft; no test executed).
+16. [Decisions](decisions/) — ADR index, including proposed Stage 2 ADRs and the ten-rule supersession.
+17. [Stage workspace](stages/) — stage reports and future stage folders.
 
 ## Stage overview
 
@@ -39,7 +40,7 @@ APR-002 / [ADR-0001](decisions/ADR-0001-documentation-first-workflow.md).
 | 4 | UX & interaction design | Stage 3 contracts reviewed; Q-004, Q-007 answered | Draft analysis only — entry on hold pending Stage 3, Q-004, Q-007, Q-039–Q-042 | `design/` + `stages/04-design/SR-004.md` |
 | 5 | Delivery planning | Stages 1–4 approved; Q-008 answered | Draft analysis only — entry on hold pending Stages 1–4 and Q-008 | `planning/` + `stages/05-delivery-plan/SR-005.md` |
 | 6 | Implementation | Stage 5 approved; per-slice approval recorded | Not started | `stages/06-implementation/` + approved workspaces |
-| 7 | Verification & quality | Approved slices complete | Not started | `stages/07-quality/` |
+| 7 | Verification & quality | Approved slices complete | Draft analysis only — entry on hold pending approved Stage 6 slices | `quality/` + `stages/07-quality/SR-006.md` |
 | 8 | Release & operations | Stage 7 passed | Not started | `stages/08-operations/` |
 
 Owner decisions:
@@ -143,6 +144,11 @@ stage.
 | D-072 | [Definition of Ready](planning/definition-of-ready.md) | 5 | Draft — proposed entry gate only; not approved | Project owner (not yet approved) | 2026-11-29 |
 | D-073 | [Definition of Done](planning/definition-of-done.md) | 5 | Draft — proposed exit gate only; not approved | Project owner (not yet approved) | 2026-11-29 |
 | D-074 | [Stage 5 report (SR-005)](stages/05-delivery-plan/SR-005.md) | 5 | Draft — entry review Hold; analysis only | Project owner (not yet approved) | 2026-11-29 |
+| D-075 | [Risk register](quality/risk-register.md) | 7 | Draft — preliminary R-001–R-040 only; no risk accepted | Project owner (not yet approved) | 2026-11-29 |
+| D-076 | [Testing strategy](quality/testing-strategy.md) | 7 | Draft — proposed eight-category framework only; no test executed | Project owner (not yet approved) | 2026-11-29 |
+| D-077 | [Security checklist](quality/security-checklist.md) | 7 | Draft — CHK-001–CHK-040 unverified | Project owner (not yet approved) | 2026-11-29 |
+| D-078 | [Payment testing](quality/payment-testing.md) | 7 | Draft — PT-001–PT-022; sandbox/mocked only | Project owner (not yet approved) | 2026-11-29 |
+| D-079 | [Stage 7 report (SR-006)](stages/07-quality/SR-006.md) | 7 | Draft — entry review Hold; analysis only | Project owner (not yet approved) | 2026-11-29 |
 
 APR-004 approved D-022 and D-023 as the Stage 1 **product-direction baseline**. It does
 not approve a requirements baseline, implementation or numeric KPI targets. APR-005
@@ -176,6 +182,13 @@ relative T-shirt sizing and milestones/sprints are ordinal labels only. No roadm
 item, milestone, epic, story, task, slice, permission or code change is approved. See
 [SR-005](stages/05-delivery-plan/SR-005.md) and the
 [planning approval request](stages/05-delivery-plan/SR-005.md#9-approval-request).
+D-075–D-079 are Draft Stage 7 quality analysis produced at the owner's explicit request
+while Stage 7 entry remains Hold (no approved Stage 6 slice). Risk ratings are
+qualitative; no test was executed, no control verified and no risk accepted. No real
+payment credential or production data is used in development or automated tests;
+sandbox and mocked gateway paths are proposed only. See
+[SR-006](stages/07-quality/SR-006.md) and the
+[quality approval request](stages/07-quality/SR-006.md#9-approval-request).
 APR-003 / ADR-0003 superseded APR-001 and restored a KPI section with definitions only.
 
 ## Canonical sources (single source of truth)
@@ -198,6 +211,7 @@ APR-003 / ADR-0003 superseded APR-001 and restored a KPI section with definition
 | Proposed architecture, containers, modules, payment and security design (Draft; not an approved baseline) | [Architecture documents](architecture/) — software, context, container, module, payment and security analysis |
 | Proposed UX journeys, IA, screen inventory, design system and wireframe rules (Draft; not an approved baseline) | [Design documents](design/) — journeys, IA, page inventory, design system, component guidelines and wireframe requirements |
 | Proposed roadmap, milestones, epics, stories, tasks and delivery gates (Draft; not an approved plan) | [Planning documents](planning/) — roadmap, milestones, epics, user stories, backlog, sprint plan, DoR and DoD |
+| Proposed risks, test strategy, security controls and payment test cases (Draft; no test executed) | [Quality documents](quality/) — risk register, testing strategy, security checklist and payment testing |
 | Technical and process decisions | [Decision log](decisions/README.md) and numbered ADRs |
 | Document statuses and IDs | This index (document register) |
 

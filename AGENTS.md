@@ -65,7 +65,7 @@ overrides it.
 | 4 | UX & interaction design | Draft design analysis only — entry on hold; no approved baseline |
 | 5 | Delivery planning | Draft planning analysis only — entry on hold; no approved plan |
 | 6 | Implementation (approved slices only) | Not started |
-| 7 | Verification & quality | Not started |
+| 7 | Verification & quality | Draft quality analysis only — entry on hold; no test executed |
 | 8 | Release & operations | Not started |
 
 **No application code or business logic may be written until Stage 5 is approved.**
@@ -86,11 +86,13 @@ The initial `docs/` structure is established and registered in the
   components and wireframe requirements).
 - `docs/planning/` — Draft Stage 5 delivery analysis (roadmap, milestones, epics,
   stories, backlog, sprint framework, DoR and DoD).
+- `docs/quality/` — Draft Stage 7 quality analysis (risk register, testing strategy,
+  security checklist and payment testing); no test executed.
 - `docs/stages/` — stage workspace index and stage reports; `01-requirements/` is
   open, later stage folders (`02-architecture/`, …) are created only when their
-  phase begins. `02-architecture/`, `04-design/` and `05-delivery-plan/` hold only the
-  Rule 10 review reports for Draft analysis produced at the owner's explicit request.
-  Creating a folder does not authorize work in it.
+  phase begins. `02-architecture/`, `04-design/`, `05-delivery-plan/` and
+  `07-quality/` hold only the Rule 10 review reports for Draft analysis produced at
+  the owner's explicit request. Creating a folder does not authorize work in it.
 
 ## 4. Owner-supplied project specifications
 
@@ -222,3 +224,4 @@ approved decisions:
 | 2026-11-29 | Better Auth added to owner-supplied stack; D-043–D-058 drafted as Stage 2 architecture analysis with ADR-0004–ADR-0011 Proposed; Q-036–Q-038 added; architecture baseline not approved | Owner architecture request and D-043–D-058 analysis |
 | 2026-11-29 | D-059–D-065 drafted as Stage 4 UX analysis with shadcn/ui as primary component library; Q-039–Q-042 added; design baseline not approved | Owner design request and D-059–D-065 analysis |
 | 2026-11-29 | D-066–D-074 drafted as Stage 5 delivery analysis; relative milestones, T-shirt effort and no capacity/dates per owner answer; Q-043–Q-045 added; delivery plan not approved | Owner planning request and D-066–D-074 analysis |
+| 2026-11-29 | D-075–D-079 drafted as Stage 7 quality analysis; no test executed, no risk accepted and no real payment credential used; Q-046–Q-047 added; quality stage not entered | Owner quality/risk request and D-075–D-079 analysis |

@@ -114,7 +114,7 @@ named question or ADR is resolved.
    affected slice is proposed.
 3. A risk whose source is `Blocked` by `Q-xxx` remains open even if a test passes; the
    test can only verify the candidate alternative.
-4. [Security testing](testing-strategy.md#7-security-testing) and
+4. [Security testing](testing-strategy.md#9-security-testing) and
    [payment testing](payment-testing.md) provide the planned verification evidence for
    rows above. No result exists today.
 5. Risk status is reported in the active stage report using the

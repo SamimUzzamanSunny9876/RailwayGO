@@ -67,6 +67,12 @@ requirement or as a basis for implementation.
 | A-055 | Milestone and sprint numbers are ordinal dependency labels, not calendar commitments. | Owner answer: no dates. | Verified | Ordinal slots would be read as deadlines. | Q-043 | Stage 5 |
 | A-056 | Stage 5 entry requires Stages 1–4 approval and Q-008; this plan is Draft/Hold analysis. | [Workflow](../process/development-workflow.md#stage-5--delivery-planning-implementation-authorization-gate); owner choice. | Verified | Planning would be treated as implementation authorization. | Q-008 | Stage 5 |
 | A-057 | No epic, story, task, subtask, milestone or sprint slot approves a feature, permission or implementation. | Rules 3, 9; APR-005 scope. | Verified | Candidate work would become approved by planning. | Q-029 | Stage 5 |
+| A-058 | Real payment credentials are never used in development or automated tests. | Owner instruction 2026-11-29. | Verified | Live charges or credential exposure. | Q-047 | Stage 7 |
+| A-059 | No security/accessibility compliance standard, performance target or availability objective is assumed. | Q-007 open; no target supplied. | Verified | An invented quality gate would become a de facto requirement. | Q-007, Q-046 | Stage 7 |
+| A-060 | Test strategy is provider-agnostic; no environment or test-data source is claimed. | Q-044 open. | Verified | A provider would be adopted without approval. | Q-044 | Stage 7 |
+| A-061 | Sandbox credentials are test-only, owner-supplied and distinct from real credentials. | Owner instruction; Q-047 open. | Verified | Sandbox use would be mistaken for production authority. | Q-047 | Stage 7 |
+| A-062 | Risk probability and severity are qualitative exposure ratings, not measured frequencies or accepted risk appetite. | No incident data exists. | Verified | Ratings would be read as measured service levels. | Q-001 | Stage 7 |
+| A-063 | This stage produces documentation only; no test result, credential, environment, application artefact or release decision is created. | Rules 3, 9; Stage 7 gate. | Verified | Draft analysis would be treated as verification evidence. | Q-008 | Stage 7 |
 
 ## Maintenance rules
 
@@ -95,3 +101,4 @@ explicitly under the procedure approved in APR-002.
 | 2026-11-29 | A-041 updated for Better Auth stack confirmation; A-043–A-046 added for architecture premises | Owner architecture request and D-043–D-058 analysis |
 | 2026-11-29 | A-047–A-052 added for design premises | Owner design request and D-059–D-065 analysis |
 | 2026-11-29 | A-053–A-057 added for planning premises | Owner planning request and D-066–D-074 analysis |
+| 2026-11-29 | A-058–A-063 added for quality premises | Owner quality/risk request and D-075–D-079 analysis |

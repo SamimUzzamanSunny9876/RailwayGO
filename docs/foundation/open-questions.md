@@ -56,6 +56,8 @@ blocking stage prevents entry to that stage unless explicitly waived under the
 | Q-043 | What versioning, release-naming and date conventions apply once scheduling inputs exist? | Required before ordinal milestones and sprint slots can become a dated schedule. | 5, 8 | No date, version or release name is assumed; effort is relative T-shirt sizing. | Open | Raised during planning drafting, 2026-11-29. |
 | Q-044 | Which test environments, test data sources and verification providers are available? | Required to convert planned verification into executable evidence. | 5, 7 | Test strategy is provider-agnostic; no environment or data source claimed. | Open | Raised during planning drafting, 2026-11-29. |
 | Q-045 | Who is designated to review code, and what review threshold applies? | Required for DoD-07 and code review requirements CR-01–CR-08. | 5, 6 | Reviewer not named; project owner remains the approver under Q-001. | Open | Raised during planning drafting, 2026-11-29. |
+| Q-046 | What latency, error and availability thresholds must a performance test verify? | Required to convert observed performance into a pass/fail result. | 7, 8 | No numeric target, service level or error budget is assumed. | Open | Raised during quality drafting, 2026-11-29. |
+| Q-047 | What sandbox credential custody, storage and rotation rules apply for SSLCommerz tests? | Required for safe sandbox use; real payment credentials are prohibited in development and automated tests. | 7 | No credential value, provider or rotation rule is assumed. | Open | Raised during quality drafting, 2026-11-29. |
 
 ## Question handling procedure
 
@@ -86,3 +88,4 @@ than silently replacing prior content.
 | 2026-11-29 | Q-005 updated for Better Auth as stack component; Q-036–Q-038 raised during architecture drafting | Owner architecture request and D-043–D-058 analysis |
 | 2026-11-29 | Q-039–Q-042 raised during design drafting | Owner design request and D-059–D-065 analysis |
 | 2026-11-29 | Q-043–Q-045 raised during planning drafting | Owner planning request and D-066–D-074 analysis |
+| 2026-11-29 | Q-046–Q-047 raised during quality drafting | Owner quality/risk request and D-075–D-079 analysis |

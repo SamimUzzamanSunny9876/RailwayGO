@@ -104,11 +104,24 @@ elsewhere.
 | **Definition of Done (DoD)** | The exit gate for a task or slice; see [DoD](../planning/definition-of-done.md). |
 | **Slice approval** | A separate owner approval naming the files/workspaces and criteria for an implementation slice (Q-008). |
 | **Progress tracking** | Status, evidence and dependency reporting by task, sprint goal and milestone without velocity or burn-down. |
+| **Risk** | A preliminary condition that could affect booking, payment, access, data or availability outcomes; canonical register in [risk register](../quality/risk-register.md). |
+| **Probability (risk)** | A qualitative exposure rating (`Unlikely`, `Possible`, `Likely`), not a measured frequency. |
+| **Impact (risk)** | A qualitative consequence rating (`Minor`, `Major`, `Critical`). |
+| **Severity (risk)** | The result of combining probability and impact; no numeric score or accepted appetite is implied. |
+| **Mitigation** | A proposed action to reduce the likelihood or effect of a risk; it is not approved until recorded. |
+| **Contingency** | A proposed response if a risk is realized; it does not authorize a production action. |
+| **Test strategy** | The planned framework for verification across approved slices; see [testing strategy](../quality/testing-strategy.md). No execution is implied. |
+| **Test level** | A category of verification (unit, integration, API, end-to-end, database, security, performance or accessibility). |
+| **SSLCommerz sandbox** | A labelled test environment using owner-supplied test credentials only; never real payment credentials. |
+| **Mocked gateway** | A deterministic test double used by default for automated payment tests; it does not define SSLCommerz behaviour. |
+| **Idempotency key** | A candidate correlation value intended to prevent duplicate initiation or callback effects; exact rule remains under Q-034. |
+| **Duplicate IPN** | A repeated or concurrent gateway notification that must not apply a second state change. |
+| **Defect severity** | A qualitative handling class (`Blocker`, `High`, `Medium`, `Low`) used in the [testing strategy](../quality/testing-strategy.md#12-defect-management-and-exit-criteria). |
 
 ## Change note
 
 Terms for Stage 1 workflow analysis were added on 2026-11-29. Scope-classification
 terms were added on 2026-11-29 for D-041/D-042. Architecture terms were added on
 2026-11-29 for D-043–D-058. Design terms were added on 2026-11-29 for D-059–D-065.
-Planning terms were added on 2026-11-29 for D-066–D-074. No existing term meaning was
-changed.
+Planning terms were added on 2026-11-29 for D-066–D-074. Quality, risk and payment-test
+terms were added on 2026-11-29 for D-075–D-079. No existing term meaning was changed.

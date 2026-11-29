@@ -30,7 +30,13 @@ and SSLCommerz payments. OpenCode is the AI development environment.
   and Q-008. The roadmap, milestones, epics, stories and backlog are relative and
   capacity-independent; no dates, deadlines, team capacity or velocity were invented.
   See [SR-005](docs/stages/05-delivery-plan/SR-005.md).
-- Stages 6–8: not started.
+- Stage 6 — Implementation: not started; no approved slice exists.
+- Stage 7 — Verification & Quality: draft risk, testing, security and payment analysis
+  only; entry on hold pending approved Stage 6 slices. No test was executed, no risk
+  accepted and no credential used. Real payment credentials are prohibited in
+  development and automated tests; SSLCommerz sandbox and mocked gateway paths are
+  proposed only. See [SR-006](docs/stages/07-quality/SR-006.md).
+- Stage 8 — Release & operations: not started.
 - Application code and business logic: none. No implementation may begin before
   Stage 5 approval and a Stage 6 slice approval.
 
@@ -45,6 +51,7 @@ and SSLCommerz payments. OpenCode is the AI development environment.
 - `docs/architecture/` — software, context, container, module, payment and security design (Draft; not an approved baseline).
 - `docs/design/` — user journeys, information architecture, page inventory, design system, component guidelines and wireframe requirements (Draft; not an approved baseline).
 - `docs/planning/` — roadmap, milestones, epics, user stories, backlog, sprint plan, Definition of Ready and Definition of Done (Draft; not an approved plan).
+- `docs/quality/` — risk register, testing strategy, security checklist and payment testing (Draft; no test executed or credential used).
 - `docs/decisions/` — ADRs, including the ten-rule supersession (ADR-0002), the KPI supersession (ADR-0003) and proposed Stage 2 ADR-0004–ADR-0011.
 - `docs/stages/` — stage reports and future stage folders.
 
