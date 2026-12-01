@@ -66,10 +66,10 @@ elsewhere.
 | **RBAC** | Role-based access control: decisions from roles, permissions and resource scope; proposed in [ADR-0008](../decisions/ADR-0008-rbac-and-operational-scope.md). |
 | **Operational scope** | The proposed set of resources an Operator may access; dimensions are unresolved (Q-036) and no scope is granted. |
 | **Scope predicate** | A server-side condition applied to queries and mutations so an Operator cannot reach resources outside an assigned scope. |
-| **Idempotency key** | A stable identifier that prevents the same initiation or callback from causing duplicate side effects; proposed in [ADR-0009](../decisions/ADR-0009-sslcommerz-payment-module.md). |
+| **Idempotency key** | A stable identifier that prevents the same initiation or callback from causing duplicate side effects; proposed in [ADR-0009](../decisions/ADR-0009-sslcommerz-payment-module.md); exact rule remains under Q-034. |
 | **IPN** | Instant Payment Notification: a gateway callback to the backend; untrusted until verified (Q-034). |
 | **Correlation ID** | An identifier propagated across web, API and payment callback logs to connect one request or flow. |
-| **Problem Details** | The proposed structured error-response convention; canonical fields are Stage 3 work. |
+| **Problem Details** | The proposed structured error-response convention; candidate fields are in [API specification](../api/api-specification.md#42-error-envelope-proposed) and [OpenAPI](../api/openapi.yaml), not an approved error catalogue. |
 | **Repository pattern** | A module-owned data-access interface that isolates MongoDB details from application logic; proposed in [ADR-0010](../decisions/ADR-0010-mongodb-data-access.md). |
 | **Transaction boundary** | The point where multiple MongoDB document changes are committed together; rules are proposed, not approved. |
 | **Observability** | Structured logs, health signals and metric hooks used to understand runtime behaviour; no provider or target is approved (Q-007, Q-038). |
@@ -117,9 +117,17 @@ elsewhere.
 | **Test level** | A category of verification (unit, integration, API, end-to-end, database, security, performance or accessibility). |
 | **SSLCommerz sandbox** | A labelled test environment using owner-supplied test credentials only; never real payment credentials. |
 | **Mocked gateway** | A deterministic test double used by default for automated payment tests; it does not define SSLCommerz behaviour. |
-| **Idempotency key** | A candidate correlation value intended to prevent duplicate initiation or callback effects; exact rule remains under Q-034. |
+| **Schema validation** | Proposed MongoDB `$jsonSchema` constraints for candidate collections; no schema is approved (D-084). |
 | **Duplicate IPN** | A repeated or concurrent gateway notification that must not apply a second state change. |
 | **Defect severity** | A qualitative handling class (`Blocker`, `High`, `Medium`, `Low`) used in the [testing strategy](../quality/testing-strategy.md#12-defect-management-and-exit-criteria). |
+| **MongoDB aggregate** | A candidate cluster of related documents owned by one module; see [data model](../database/data-model.md). No schema is approved. |
+| **Embedded snapshot** | A bounded immutable copy of selected facts stored inside a booking to preserve history; not an authoritative master record. |
+| **Read model** | A query-oriented projection that may be rebuilt from an approved source; no official inventory source is assumed (Q-014). |
+| **ER diagram** | A logical view of document entities and references; it does not assert relational foreign keys. |
+| **OpenAPI document** | A machine-readable REST contract draft ([openapi.yaml](../api/openapi.yaml)); it is not an approved contract. |
+| **Conditional update** | A write guarded by expected state or version so a stale or concurrent request cannot silently overwrite state. |
+| **Unique index** | A MongoDB index proposed as an integrity control for references, idempotency keys or gateway references; creation is not approved. |
+| **Draft data/API analysis** | Stage 3 preparatory documentation produced at the owner's request; it does not approve a schema, endpoint, permission or implementation. |
 
 ## Change note
 
@@ -128,5 +136,6 @@ terms were added on 2026-11-29 for D-041/D-042. Architecture terms were added on
 2026-11-29 for D-043–D-058. Design terms were added on 2026-11-29 for D-059–D-065.
 Planning terms were added on 2026-11-29 for D-066–D-074. Quality, risk and payment-test
 terms were added on 2026-11-29 for D-075–D-079. Approval-documentation terms were added
-on 2026-11-29 for D-080/D-081. `One-slice waiver` was added for APR-006. No existing
-term meaning was changed.
+on 2026-11-29 for D-080/D-081. `One-slice waiver` was added for APR-006. Data/API terms
+were added on 2026-12-01 for D-082–D-091, and the duplicate `Idempotency key` entry was
+consolidated. No other existing term meaning was changed.

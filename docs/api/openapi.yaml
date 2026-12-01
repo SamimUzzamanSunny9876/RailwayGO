@@ -1,0 +1,642 @@
+openapi: 3.1.0
+info:
+  title: RailwayGO Draft API
+  version: 0.1.0-draft
+  description: |
+    DRAFT - NOT AN APPROVED CONTRACT. D-087, Stage 3 preparatory analysis.
+
+    This OpenAPI document is derived from approved product direction (APR-004),
+    approved candidate workflow analysis (APR-005), Draft SRS/use cases/acceptance
+    criteria (D-032-D-040), proposed MVP scope (D-041/D-042), Draft architecture
+    (D-043-D-048, ADR-0004-ADR-0011 Proposed), and Draft data model (D-082-D-085).
+
+    No endpoint, schema, permission, status transition, or payment behavior is
+    approved for implementation. Stage 1 baseline, Stage 2 architecture baseline,
+    and Stage 3 contract approval are missing. Blocking questions include Q-005,
+    Q-013, Q-014, Q-017, Q-021, Q-025, Q-026, Q-027, Q-030, Q-031, Q-032, Q-033,
+    Q-034, Q-036, and Q-038.
+
+    Security and payment rules:
+    - Never trust frontend/browser redirects as proof of payment.
+    - SSLCommerz callbacks/IPN are untrusted until server-side verification.
+    - Real payment credentials are prohibited in development and automated tests;
+      use SSLCommerz sandbox or mocked gateway only when approved.
+servers:
+  - url: https://api.railwaygo.example/api/v1
+    description: Draft placeholder server; no deployment target approved (Q-037).
+tags:
+  - name: Health
+    description: Draft health and metadata endpoints.
+  - name: Auth
+    description: Candidate authentication/profile endpoints (blocked by Q-005/Q-031).
+  - name: Journeys
+    description: Confirmed capability, Draft contract (blocked by Q-013/Q-014/Q-025/Q-033).
+  - name: Bookings
+    description: Confirmed capability, Draft contract (blocked by Q-021/Q-025/Q-026/Q-027/Q-030/Q-031/Q-033).
+  - name: Payments
+    description: Confirmed SSLCommerz gateway capability; internal behavior Draft/blocked (Q-017/Q-027/Q-034).
+  - name: Webhooks
+    description: Untrusted callback surfaces; server-side verification mandatory.
+security:
+  - {}
+paths:
+  /health:
+    get:
+      tags: [Health]
+      summary: Health check (Draft)
+      operationId: getHealth
+      responses:
+        '200':
+          description: Service health response.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+  /journeys:
+    get:
+      tags: [Journeys]
+      summary: Search journeys (Confirmed capability, Draft contract)
+      operationId: searchJourneys
+      parameters:
+        - $ref: '#/components/parameters/Origin'
+        - $ref: '#/components/parameters/Destination'
+        - $ref: '#/components/parameters/DepartureDate'
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: Journey search results.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/JourneySearchResponse'
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+        '500': { $ref: '#/components/responses/InternalError' }
+  /journeys/{journeyId}/seats:
+    get:
+      tags: [Journeys]
+      summary: Get seat availability map (Confirmed capability, Draft contract)
+      operationId: getJourneySeats
+      parameters:
+        - $ref: '#/components/parameters/JourneyId'
+      responses:
+        '200':
+          description: Seat map.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SeatMapResponse'
+        '404': { $ref: '#/components/responses/NotFound' }
+        '500': { $ref: '#/components/responses/InternalError' }
+  /bookings:
+    post:
+      tags: [Bookings]
+      summary: Create booking (Confirmed capability, Draft contract)
+      operationId: createBooking
+      description: |
+        Draft authorization: registered passenger session or an approved guest mechanism.
+        Guest rules are blocked by Q-030; client-supplied role or ownership claims are ignored.
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+        - $ref: '#/components/parameters/CorrelationId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateBookingRequest'
+      responses:
+        '201':
+          description: Booking created.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Booking'
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+        '500': { $ref: '#/components/responses/InternalError' }
+  /bookings/{bookingId}:
+    get:
+      tags: [Bookings]
+      summary: Get booking (Confirmed capability, Draft contract)
+      operationId: getBooking
+      description: |
+        Draft authorization: owner session or approved guest mechanism (Q-021, Q-030).
+        Missing or unauthorized access returns an opaque 404/403 per approved rule.
+      parameters:
+        - $ref: '#/components/parameters/BookingId'
+        - $ref: '#/components/parameters/CorrelationId'
+      responses:
+        '200':
+          description: Booking detail.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Booking'
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '500': { $ref: '#/components/responses/InternalError' }
+  /bookings/{bookingId}/cancel:
+    post:
+      tags: [Bookings]
+      summary: Cancel booking (Confirmed capability, Draft contract)
+      operationId: cancelBooking
+      description: |
+        Draft authorization: owner session or approved guest mechanism (Q-021, Q-030).
+        Cancellation effects remain blocked by Q-026.
+      parameters:
+        - $ref: '#/components/parameters/BookingId'
+        - $ref: '#/components/parameters/IdempotencyKey'
+        - $ref: '#/components/parameters/CorrelationId'
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CancelBookingRequest'
+      responses:
+        '200':
+          description: Cancellation request accepted or applied per approved rule (TBD Q-026).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Booking'
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+        '500': { $ref: '#/components/responses/InternalError' }
+  /payments/sslcommerz/initiate:
+    post:
+      tags: [Payments]
+      summary: Initiate SSLCommerz payment (Confirmed gateway capability, Draft contract)
+      description: |
+        Creates an internal payment transaction before calling SSLCommerz.
+        Authorization is the booking owner or an approved guest mechanism (Q-021, Q-030).
+        The returned redirect URL is for user navigation only and is never proof
+        of payment. Server-side verification/IPN reconciliation is required.
+      operationId: initiateSslcommerzPayment
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+        - $ref: '#/components/parameters/CorrelationId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PaymentInitiateRequest'
+      responses:
+        '201':
+          description: Payment initiation created.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaymentInitiateResponse'
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+        '502': { $ref: '#/components/responses/BadGateway' }
+        '500': { $ref: '#/components/responses/InternalError' }
+  /payments/{paymentTransactionId}:
+    get:
+      tags: [Payments]
+      summary: Get payment transaction status (Draft candidate)
+      operationId: getPaymentTransaction
+      description: |
+        Draft authorization: booking owner or approved guest mechanism (Q-021, Q-030).
+        Response is redacted; browser-returned payment claims are never authoritative.
+      parameters:
+        - $ref: '#/components/parameters/PaymentTransactionId'
+        - $ref: '#/components/parameters/CorrelationId'
+      responses:
+        '200':
+          description: Redacted payment transaction status.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaymentTransaction'
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '500': { $ref: '#/components/responses/InternalError' }
+  /payments/sslcommerz/ipn:
+    post:
+      tags: [Webhooks]
+      summary: SSLCommerz IPN callback (Draft candidate)
+      description: |
+        Public callback endpoint. Payload is untrusted until server-side
+        verification with SSLCommerz. Handler must be idempotent and must not
+        apply duplicate state transitions. Browser return is never proof of payment.
+      operationId: handleSslcommerzIpn
+      parameters:
+        - $ref: '#/components/parameters/CorrelationId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SslcommerzIpnRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/SslcommerzIpnRequest'
+      responses:
+        '200':
+          description: IPN received; verification/dedupe result recorded.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IpnAcknowledgement'
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+        '500': { $ref: '#/components/responses/InternalError' }
+  /payments/sslcommerz/success:
+    post:
+      tags: [Webhooks]
+      summary: Browser success return (untrusted, Draft candidate)
+      description: Untrusted browser signal. Do not confirm booking until server-side verification succeeds.
+      operationId: handleSslcommerzSuccessReturn
+      requestBody:
+        required: false
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/BrowserReturnRequest'
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BrowserReturnRequest'
+      responses:
+        '202':
+          description: Return received; client should poll verified booking/payment status.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BrowserReturnAcknowledgement'
+  /payments/sslcommerz/fail:
+    post:
+      tags: [Webhooks]
+      summary: Browser fail return (untrusted, Draft candidate)
+      description: Untrusted browser signal. Do not finalize failure without server-side verification/reconciliation rules.
+      operationId: handleSslcommerzFailReturn
+      requestBody:
+        required: false
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/BrowserReturnRequest'
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BrowserReturnRequest'
+      responses:
+        '202':
+          description: Return received; client should poll verified booking/payment status.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BrowserReturnAcknowledgement'
+  /payments/sslcommerz/cancel:
+    post:
+      tags: [Webhooks]
+      summary: Browser cancel return (untrusted, Draft candidate)
+      description: Untrusted browser signal. Do not finalize cancellation outcome without server-side verification/reconciliation rules.
+      operationId: handleSslcommerzCancelReturn
+      requestBody:
+        required: false
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/BrowserReturnRequest'
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BrowserReturnRequest'
+      responses:
+        '202':
+          description: Return received; client should poll verified booking/payment status.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BrowserReturnAcknowledgement'
+components:
+  securitySchemes:
+    betterAuthSession:
+      type: apiKey
+      in: cookie
+      name: better-auth.session_token
+      description: Draft placeholder. Better Auth integration and session transport are blocked by Q-005/Q-031/ADR-0007.
+  parameters:
+    JourneyId:
+      name: journeyId
+      in: path
+      required: true
+      schema: { type: string }
+    BookingId:
+      name: bookingId
+      in: path
+      required: true
+      schema: { type: string }
+    PaymentTransactionId:
+      name: paymentTransactionId
+      in: path
+      required: true
+      schema: { type: string }
+    Origin:
+      name: origin
+      in: query
+      required: false
+      schema: { type: string }
+      description: Draft; criteria blocked by Q-013/Q-033.
+    Destination:
+      name: destination
+      in: query
+      required: false
+      schema: { type: string }
+      description: Draft; criteria blocked by Q-013/Q-033.
+    DepartureDate:
+      name: departureDate
+      in: query
+      required: false
+      schema: { type: string, format: date }
+      description: Draft; criteria blocked by Q-013/Q-033.
+    Cursor:
+      name: cursor
+      in: query
+      required: false
+      schema: { type: string }
+    Limit:
+      name: limit
+      in: query
+      required: false
+      schema: { type: integer, minimum: 1, maximum: 100, default: 20 }
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: false
+      schema: { type: string, minLength: 8, maxLength: 128 }
+      description: Required for approved side-effecting operations; exact scope blocked by Q-034.
+    CorrelationId:
+      name: X-Correlation-Id
+      in: header
+      required: false
+      schema: { type: string }
+  responses:
+    BadRequest:
+      description: Malformed request.
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/ProblemDetails' }
+    Unauthorized:
+      description: Authentication required or invalid.
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/ProblemDetails' }
+    Forbidden:
+      description: Authenticated but not authorized.
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/ProblemDetails' }
+    NotFound:
+      description: Resource not found or intentionally opaque.
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/ProblemDetails' }
+    Conflict:
+      description: State conflict, duplicate/idempotency conflict, or seat conflict.
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/ProblemDetails' }
+    Unprocessable:
+      description: Semantic validation failure.
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/ProblemDetails' }
+    BadGateway:
+      description: Upstream gateway failure.
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/ProblemDetails' }
+    InternalError:
+      description: Unexpected server error.
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/ProblemDetails' }
+  schemas:
+    HealthResponse:
+      type: object
+      additionalProperties: false
+      required: [status, time]
+      properties:
+        status: { type: string, enum: [ok] }
+        time: { type: string, format: date-time }
+    ProblemDetails:
+      type: object
+      additionalProperties: true
+      required: [type, title, status, code, correlationId]
+      properties:
+        type: { type: string, format: uri }
+        title: { type: string }
+        status: { type: integer }
+        code: { type: string }
+        detail: { type: string }
+        correlationId: { type: string }
+        issues:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required: [path, message, code]
+            properties:
+              path: { type: string }
+              message: { type: string }
+              code: { type: string }
+    JourneySummary:
+      type: object
+      additionalProperties: true
+      required: [journeyId]
+      properties:
+        journeyId: { type: string }
+        origin: { type: string }
+        destination: { type: string }
+        departureAt: { type: string, format: date-time }
+        arrivalAt: { type: string, format: date-time, nullable: true }
+        availabilitySummary:
+          type: object
+          additionalProperties: true
+    JourneySearchResponse:
+      type: object
+      additionalProperties: false
+      required: [items]
+      properties:
+        items:
+          type: array
+          items: { $ref: '#/components/schemas/JourneySummary' }
+        nextCursor: { type: string, nullable: true }
+    Seat:
+      type: object
+      additionalProperties: true
+      required: [seatId, state]
+      properties:
+        seatId: { type: string }
+        label: { type: string }
+        state:
+          type: string
+          description: Candidate state vocabulary blocked by Q-025.
+          enum: [available, selected, held, booked, blocked, unknown]
+    SeatMapResponse:
+      type: object
+      additionalProperties: false
+      required: [journeyId, seats, asOf]
+      properties:
+        journeyId: { type: string }
+        seats:
+          type: array
+          items: { $ref: '#/components/schemas/Seat' }
+        asOf: { type: string, format: date-time }
+    PassengerSnapshot:
+      type: object
+      additionalProperties: true
+      description: Required fields blocked by Q-030/Q-031.
+      properties:
+        name: { type: string }
+        email: { type: string }
+        phone: { type: string }
+    CreateBookingRequest:
+      type: object
+      additionalProperties: false
+      required: [bookingType, journeyId, seatIds, passenger]
+      properties:
+        bookingType:
+          type: string
+          enum: [guest, registered]
+        journeyId: { type: string }
+        seatIds:
+          type: array
+          minItems: 1
+          items: { type: string }
+        passenger: { $ref: '#/components/schemas/PassengerSnapshot' }
+        contact:
+          type: object
+          additionalProperties: true
+    CancelBookingRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        reason: { type: string }
+    Booking:
+      type: object
+      additionalProperties: true
+      required: [bookingId, bookingReference, status]
+      properties:
+        bookingId: { type: string }
+        bookingReference: { type: string }
+        bookingType: { type: string, enum: [guest, registered] }
+        status:
+          type: string
+          description: Candidate status vocabulary blocked by Q-025/Q-026/Q-027.
+          enum: [draft, pending_payment, confirmed, cancelled, expired, failed, unknown]
+        journeySnapshot: { type: object, additionalProperties: true }
+        seatSnapshot:
+          type: array
+          items: { type: object, additionalProperties: true }
+        passengerSnapshot: { $ref: '#/components/schemas/PassengerSnapshot' }
+        paymentSummary:
+          type: object
+          additionalProperties: true
+          nullable: true
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+    PaymentInitiateRequest:
+      type: object
+      additionalProperties: false
+      required: [bookingId, returnUrls]
+      properties:
+        bookingId: { type: string }
+        idempotencyKey: { type: string }
+        returnUrls:
+          type: object
+          additionalProperties: false
+          required: [success, fail, cancel]
+          properties:
+            success: { type: string, format: uri }
+            fail: { type: string, format: uri }
+            cancel: { type: string, format: uri }
+    PaymentInitiateResponse:
+      type: object
+      additionalProperties: false
+      required: [paymentTransactionId, bookingId, gateway, outcome, verificationStatus, redirectUrl, correlationId]
+      properties:
+        paymentTransactionId: { type: string }
+        bookingId: { type: string }
+        gateway: { type: string, enum: [sslcommerz] }
+        outcome:
+          type: string
+          enum: [initiated, pending, success, failed, cancelled, expired, unknown]
+        verificationStatus:
+          type: string
+          enum: [not_verified, verified, failed]
+        redirectUrl: { type: string, format: uri }
+        correlationId: { type: string }
+    PaymentTransaction:
+      type: object
+      additionalProperties: true
+      required: [paymentTransactionId, bookingId, gateway, outcome, verificationStatus]
+      properties:
+        paymentTransactionId: { type: string }
+        bookingId: { type: string }
+        gateway: { type: string, enum: [sslcommerz] }
+        gatewayTransactionRef: { type: string, nullable: true }
+        outcome:
+          type: string
+          enum: [initiated, pending, success, failed, cancelled, expired, unknown]
+        verificationStatus:
+          type: string
+          enum: [not_verified, verified, failed]
+        verifiedAt: { type: string, format: date-time, nullable: true }
+        updatedAt: { type: string, format: date-time }
+    SslcommerzIpnRequest:
+      type: object
+      additionalProperties: true
+      description: |
+        Draft placeholder. Exact SSLCommerz IPN fields are blocked by Q-034.
+        Treat every field as untrusted until server-side verification succeeds.
+      properties:
+        tran_id: { type: string }
+        val_id: { type: string }
+        status: { type: string }
+        amount: { type: string }
+        currency: { type: string }
+    IpnAcknowledgement:
+      type: object
+      additionalProperties: false
+      required: [received, deduplicated, verificationStatus, correlationId]
+      properties:
+        received: { type: boolean }
+        deduplicated: { type: boolean }
+        verificationStatus:
+          type: string
+          enum: [not_verified, verified, failed, duplicate]
+        correlationId: { type: string }
+    BrowserReturnRequest:
+      type: object
+      additionalProperties: true
+      description: Untrusted browser redirect payload; never proof of payment.
+    BrowserReturnAcknowledgement:
+      type: object
+      additionalProperties: false
+      required: [received, verificationStatus, nextAction]
+      properties:
+        received: { type: boolean }
+        verificationStatus:
+          type: string
+          enum: [not_verified]
+        nextAction:
+          type: string
+          enum: [poll_booking_status]
+        correlationId: { type: string }

@@ -23,7 +23,7 @@ and SSLCommerz payments. OpenCode is the AI development environment.
   `SLICE-001` only (APR-006), naming Express and the minimal scaffold layout; ADR-0004
   and ADR-0005 remain Proposed except for the clauses partially superseded by ADR-0012.
   See [SR-003](docs/stages/02-architecture/SR-003.md).
-- Stage 3 — Contracts & data design: not started.
+- Stage 3 — Contracts & data design: draft analysis only; entry on hold pending an approved Stage 2 baseline and unresolved data/API questions. A proposed MongoDB model, collection/indexing direction, REST specification and OpenAPI companion are in [docs/database/](docs/database/) and [docs/api/](docs/api/). ADR-0013–ADR-0015 are Proposed only; no schema, endpoint, permission or payment state transition is approved. See [SR-008](docs/stages/03-contracts/SR-008.md).
 - Stage 4 — UX & Interaction Design: draft analysis only; entry on hold pending Stage 3
   and Q-004/Q-007 (plus Q-039–Q-042). shadcn/ui is the primary component library; no
   screen, dashboard, token, Figma file or permission is approved. See
@@ -56,6 +56,8 @@ and SSLCommerz payments. OpenCode is the AI development environment.
 - `docs/architecture/` — software, context, container, module, payment and security design (Draft; not an approved baseline).
 - `docs/design/` — user journeys, information architecture, page inventory, design system, component guidelines and wireframe requirements (Draft; not an approved baseline).
 - `docs/planning/` — roadmap, milestones, epics, user stories, backlog, sprint plan, Definition of Ready and Definition of Done (Draft; not an approved plan).
+- `docs/database/` — data model, ER diagram, collection design and indexing strategy (Draft; no approved schema).
+- `docs/api/` — REST specification and OpenAPI document (Draft; no approved contract).
 - `docs/quality/` — risk register, testing strategy, security checklist and payment testing (Draft; no test executed or credential used).
 - `docs/decisions/` — ADRs, including the ten-rule supersession (ADR-0002), the KPI supersession (ADR-0003) and proposed Stage 2 ADR-0004–ADR-0011.
 - `docs/stages/` — stage reports and future stage folders.

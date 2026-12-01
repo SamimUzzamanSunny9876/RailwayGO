@@ -61,7 +61,7 @@ overrides it.
 | 0 | Documentation foundation | **Approved** (APR-002) |
 | 1 | Discovery & requirements | In progress — analysis, candidate workflows and proposed scope documented; exit on hold pending Q-007, Q-012–Q-038 |
 | 2 | Architecture & technical decisions | Draft architecture analysis only — entry on hold; ADR-0012 accepted for `SLICE-001` only (APR-006) |
-| 3 | Contracts & data design | Not started |
+| 3 | Contracts & data design | Draft database/API analysis only — entry on hold; no approved contracts or schema; ADR-0013–ADR-0015 Proposed |
 | 4 | UX & interaction design | Draft design analysis only — entry on hold; no approved baseline |
 | 5 | Delivery planning | Draft planning analysis only — entry on hold; no approved plan |
 | 6 | Implementation (approved slices only) | `SLICE-001` scaffold approved by APR-006 (one-slice Stage 1–5 waiver); all other slices on hold |
@@ -86,14 +86,18 @@ The initial `docs/` structure is established and registered in the
   components and wireframe requirements).
 - `docs/planning/` — Draft Stage 5 delivery analysis (roadmap, milestones, epics,
   stories, backlog, sprint framework, DoR and DoD).
+- `docs/database/` — Draft Stage 3 data model, ER diagram, collection design and
+  indexing strategy; no approved schema.
+- `docs/api/` — Draft Stage 3 REST specification and OpenAPI companion; no approved
+  contract.
 - `docs/quality/` — Draft Stage 7 quality analysis (risk register, testing strategy,
   security checklist and payment testing); no test executed.
 - `docs/stages/` — stage workspace index and stage reports; `01-requirements/` is
   open, later stage folders (`02-architecture/`, …) are created only when their
-  phase begins. `02-architecture/`, `04-design/`, `05-delivery-plan/`,
-  `06-implementation/` and `07-quality/` hold only the Rule 10 review reports for
-  Draft analysis produced at the owner's explicit request. Creating a folder does not
-  authorize work in it.
+  phase begins. `02-architecture/`, `03-contracts/`, `04-design/`,
+  `05-delivery-plan/`, `06-implementation/` and `07-quality/` hold only the Rule 10
+  review reports for Draft analysis produced at the owner's explicit request. Creating
+  a folder does not authorize work in it.
 
 ## 4. Owner-supplied project specifications
 
@@ -236,3 +240,4 @@ approved decisions:
 | 2026-11-29 | D-075–D-079 drafted as Stage 7 quality analysis; no test executed, no risk accepted and no real payment credential used; Q-046–Q-047 added; quality stage not entered | Owner quality/risk request and D-075–D-079 analysis |
 | 2026-11-29 | D-080/D-081 drafted as Stage 6 approval documentation; Q-002 partially answered and Q-011 answered as owner input (Express); no ADR accepted and no implementation created | Owner scaffolding request and D-080–D-081 analysis |
 | 2026-11-29 | APR-006 accepted ADR-0012 and approved `SLICE-001` with a one-slice Stage 1–5 waiver; Q-002, Q-008 and Q-011 answered for this scaffold only; status metadata updated under Rule 7 | Owner approval answer and APR-006 |
+| 2026-12-01 | D-082–D-091 drafted as Stage 3 preparatory database/API analysis; `docs/database/` and `docs/api/` registered; ADR-0013–ADR-0015 Proposed; Stage 3 entry remains Hold and no schema, endpoint, permission or implementation approved | Owner documentation request and SR-008 entry review |

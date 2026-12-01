@@ -4,8 +4,8 @@
   "private": true,
   "description": "RailwayGo initial monorepo scaffold (SLICE-001)",
   "workspaces": [
-    "apps/web",
-    "apps/api",
+    "web",
+    "api",
     "packages/shared"
   ],
   "scripts": {

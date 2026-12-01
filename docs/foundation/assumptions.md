@@ -75,6 +75,10 @@ requirement or as a basis for implementation.
 | A-063 | This stage produces documentation only; no test result, credential, environment, application artefact or release decision is created. | Rules 3, 9; Stage 7 gate. | Verified | Draft analysis would be treated as verification evidence. | Q-008 | Stage 7 |
 | A-064 | The approved initial scaffold contains only `apps/web`, `apps/api` and `packages/shared`; the broader package set in ADR-0004 is deferred. | Owner request; [ADR-0012](../decisions/ADR-0012-initial-monorepo-scaffolding.md) Accepted under APR-006. | Verified | Creating `contracts`, `config` or `ui` now would exceed the approved scope. | Q-002 | Stage 2/6 |
 | A-065 | `.github/workflows/` is a placeholder folder only; no CI provider, job, secret or deployment behavior is approved. | Owner request; [SLICE-001](../stages/06-implementation/SR-007.md#5-proposed-slice-slice-001) scope. | Verified | A CI workflow would introduce unapproved infrastructure. | Q-037 | Stage 6 |
+| A-066 | MongoDB collections, fields and indexes in D-082–D-085 are documentation candidates, not an approved schema. | Rules 3/9; Stage 3 entry Hold. | Verified | Draft documents would be mistaken for an approved data model. | Q-013, Q-014, Q-025 | Stage 3 |
+| A-067 | REST paths, schemas and error codes in D-086/D-087 are candidate contracts, not approved endpoints. | Rules 3/9; Stage 3 entry Hold. | Verified | Draft routes would be treated as implementation authorization. | Q-005, Q-021, Q-034 | Stage 3 |
+| A-068 | Exact SSLCommerz verification endpoint, callback fields and retry semantics are unresolved; Draft documents assert only structural server-verification and idempotency controls. | [Payment architecture](../architecture/payment-architecture.md#5-server-side-verification); Q-034. | Unverified | An invented gateway contract would become a de facto approved integration. | Q-017, Q-027, Q-034 | Stage 3 |
+| A-069 | No deployment topology, retention period, TTL policy or performance target is implied by Draft index and event designs. | A-046, A-059; Q-037/Q-038/Q-046. | Verified | Index or event choices would imply an approved capacity or retention rule. | Q-007, Q-037, Q-038, Q-046 | Stage 3 |
 
 ## Maintenance rules
 
@@ -106,3 +110,4 @@ explicitly under the procedure approved in APR-002.
 | 2026-11-29 | A-058–A-063 added for quality premises | Owner quality/risk request and D-075–D-079 analysis |
 | 2026-11-29 | A-013 updated for Express owner input; A-064–A-065 added for scaffold premises | Owner scaffolding request and D-080–D-081 analysis |
 | 2026-11-29 | A-001, A-009, A-013 and A-064 resolved for `SLICE-001` only by APR-006 | Owner approval answer and APR-006 |
+| 2026-12-01 | A-066–A-069 added for Stage 3 data/API premises; idempotency key definition consolidated in the glossary | Owner documentation request and D-082–D-091 analysis |

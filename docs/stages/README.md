@@ -14,7 +14,7 @@ Canonical source for where stage deliverables live. Definitions and gates are in
 | 0 | `docs/process/`, `docs/foundation/`, `docs/decisions/`, `00-documentation-foundation/` | **Approved** (APR-002) | Rules, workflow, approvals, standards, registers, ADRs, [SR-001](00-documentation-foundation/SR-001.md) |
 | 1 | `docs/product/`, `docs/stages/01-requirements/` | In progress — discovery, vision and goals drafted; exit on hold | [Problem statement](../product/problem-statement.md), [Discovery](../product/discovery.md), [Product vision](../product/product-vision.md), [Product goals](../product/product-goals.md), [Stakeholder analysis](../product/stakeholder-analysis.md), [User roles](../product/user-roles.md), candidate workflows in [`workflows/`](../workflows/), [SRS](../requirements/srs.md), [traceability](../requirements/requirements-traceability.md) and [acceptance criteria](../requirements/acceptance-criteria.md) (Draft), [use cases](../use-cases/) and [use-case traceability](../use-cases/use-case-traceability.md) (Draft), proposed [MVP scope](../product/mvp-scope.md) and [prioritization](../product/feature-prioritization.md) (Draft), [SR-002](01-requirements/SR-002.md); requirements baseline not approved |
 | 2 | `docs/architecture/`, `docs/decisions/`, `docs/stages/02-architecture/` | Draft analysis only — entry on hold; no approved baseline | [Software architecture](../architecture/software-architecture.md), [context](../architecture/system-context.md), [containers](../architecture/container-diagram.md), [modules](../architecture/module-design.md), [payments](../architecture/payment-architecture.md), [security](../architecture/security-architecture.md), proposed ADR-0004–ADR-0011 and [SR-003](02-architecture/SR-003.md) |
-| 3 | `docs/stages/03-contracts/` | Not started — folder not created | REST contracts, data model, error catalogue |
+| 3 | `docs/database/`, `docs/api/`, `docs/stages/03-contracts/` | Draft analysis only — entry on hold; no approved contracts or schema | [Data model](../database/data-model.md), [ER diagram](../database/er-diagram.md), [collection design](../database/collection-design.md), [indexing strategy](../database/indexing-strategy.md), [API specification](../api/api-specification.md), [OpenAPI document](../api/openapi.yaml), proposed ADR-0013–ADR-0015 and [SR-008](03-contracts/SR-008.md) |
 | 4 | `docs/design/`, `docs/stages/04-design/` | Draft analysis only — entry on hold; no approved baseline | [User journeys](../design/user-journeys.md), [IA](../design/information-architecture.md), [page inventory](../design/page-inventory.md), [design system](../design/design-system.md), [component guidelines](../design/component-guidelines.md), [wireframe requirements](../design/wireframe-requirements.md) and [SR-004](04-design/SR-004.md) |
 | 5 | `docs/planning/`, `docs/stages/05-delivery-plan/` | Draft analysis only — entry on hold; no approved plan | [Roadmap](../planning/roadmap.md), [milestones](../planning/milestones.md), [epics](../planning/epics.md), [user stories](../planning/user-stories.md), [backlog](../planning/backlog.md), [sprint plan](../planning/sprint-plan.md), [DoR](../planning/definition-of-ready.md), [DoD](../planning/definition-of-done.md) and [SR-005](05-delivery-plan/SR-005.md) |
 | 6 | `docs/stages/06-implementation/`, `apps/web`, `apps/api`, `packages/shared` | `SLICE-001` approved by APR-006 (one-slice Stage 1–5 waiver); all other slices on hold | [SR-007](06-implementation/SR-007.md) with the scaffold implementation record |
@@ -31,9 +31,11 @@ the Rule 10 review report for the requested draft planning analysis and does **n
 mark Stage 5 entry, approve the plan or authorize code. `06-implementation/` holds the
 Rule 10 review and the implementation record for `SLICE-001`, authorized by APR-006 only;
 it does **not** authorize any other slice or business feature.
-`07-quality/` likewise holds only the Rule 10 review report for the requested draft
-quality analysis; it does **not** mark Stage 7 entry, verify a control, accept a risk
-or authorize testing with live credentials.
+`03-contracts/` likewise holds only the Rule 10 review report for the requested draft
+data/API analysis; it does **not** mark Stage 3 entry, approve a schema, endpoint or
+ADR, or authorize implementation. `07-quality/` likewise holds only the Rule 10 review
+report for the requested draft quality analysis; it does **not** mark Stage 7 entry,
+verify a control, accept a risk or authorize testing with live credentials.
 
 ## Stage entry procedure
 

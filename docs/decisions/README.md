@@ -24,6 +24,9 @@ changed decision is superseded by a new ADR that links to the old one (Rule 8).
 | [ADR-0010](ADR-0010-mongodb-data-access.md) | MongoDB data access and transaction strategy | Proposed | 2 | — | pending |
 | [ADR-0011](ADR-0011-error-handling-and-observability.md) | Error handling and observability model | Proposed | 2 | — | pending |
 | [ADR-0012](ADR-0012-initial-monorepo-scaffolding.md) | Initial monorepo scaffolding and Express framework input | Accepted (`SLICE-001` scope only) | 2 / 6 | ADR-0004 / ADR-0005 (partial) | APR-006 |
+| [ADR-0013](ADR-0013-mongodb-aggregate-and-indexing-direction.md) | MongoDB aggregate and indexing direction | Proposed | 3 | — | pending |
+| [ADR-0014](ADR-0014-rest-api-contract-conventions.md) | REST API contract conventions | Proposed | 3 | — | pending |
+| [ADR-0015](ADR-0015-sslcommerz-callback-verification-and-idempotency.md) | SSLCommerz callback verification and idempotency | Proposed | 3 | — | pending |
 
 ## Status vocabulary
 
