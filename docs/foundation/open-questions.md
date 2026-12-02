@@ -2,7 +2,7 @@
 
 Status: **Approved** (D-011, Stage 0, APR-002).
 Canonical index: [docs/README.md](../README.md)
-Last reviewed: 2026-11-29
+Last reviewed: 2026-12-02
 
 Canonical source for unanswered questions. A question with status `Open` and a
 blocking stage prevents entry to that stage unless explicitly waived under the
@@ -58,6 +58,7 @@ blocking stage prevents entry to that stage unless explicitly waived under the
 | Q-045 | Who is designated to review code, and what review threshold applies? | Required for DoD-07 and code review requirements CR-01–CR-08. | 5, 6 | Reviewer not named; project owner remains the approver under Q-001. | Open | Raised during planning drafting, 2026-11-29. |
 | Q-046 | What latency, error and availability thresholds must a performance test verify? | Required to convert observed performance into a pass/fail result. | 7, 8 | No numeric target, service level or error budget is assumed. | Open | Raised during quality drafting, 2026-11-29. |
 | Q-047 | What sandbox credential custody, storage and rotation rules apply for SSLCommerz tests? | Required for safe sandbox use; real payment credentials are prohibited in development and automated tests. | 7 | No credential value, provider or rotation rule is assumed. | Open | Raised during quality drafting, 2026-11-29. |
+| Q-048 | What train master details should RailwayGO store (for example train number/name/type, operator, route, coaches/classes and schedule), and what is their authoritative source? | Determines whether a `trains` collection can be modelled beyond a blocked candidate; affects Stage 3 contracts and any later implementation slice. | 1, 3, 6 | No train collection or train detail fields are added; the existing exclusion remains under Q-013/Q-014 and A-018. | Open | Raised 2026-12-02 from the owner request to add train details. |
 
 ## Question handling procedure
 
@@ -91,3 +92,4 @@ than silently replacing prior content.
 | 2026-11-29 | Q-046–Q-047 raised during quality drafting | Owner quality/risk request and D-075–D-079 analysis |
 | 2026-11-29 | Q-002 partially answered; Q-011 answered as owner input; no ADR acceptance or slice approval | Owner scaffolding request and D-080–D-081 analysis |
 | 2026-11-29 | Q-002, Q-008 and Q-011 answered for `SLICE-001` only by APR-006; Stage 1–5 waiver recorded for that slice | Owner approval answer and APR-006 |
+| 2026-12-02 | Q-048 raised for train master details and source; no train collection added pending owner answer | Owner request to add train details |

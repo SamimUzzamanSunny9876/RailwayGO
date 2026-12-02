@@ -2,7 +2,7 @@
 
 Status: **Draft** (D-085, Stage 3 preparatory analysis). Proposed MongoDB indexing strategy only; not an approved schema, migration or performance commitment.
 Canonical index: [docs/README.md](../README.md)
-Last reviewed: 2026-12-01
+Last reviewed: 2026-12-02
 
 ## 1. Purpose and status
 
@@ -27,9 +27,13 @@ This document proposes indexes for the Draft RailwayGO MongoDB model. Indexes ar
 | IDX-S-01 | `sessions` | `{ userId: 1, expiresAt: 1 }` | Compound | Session lookup/cleanup | Perf | Q-031 |
 | IDX-S-02 | `sessions` | `{ expiresAt: 1 }` TTL optional | TTL | Expiry cleanup | Ops/perf | Session policy, Q-038 |
 | IDX-P-01 | `passengerProfiles` | `{ userId: 1 }` unique | Unique | One profile per registered user | Correctness | Q-031 |
+| IDX-T-01 | `trains` | `{ trainKey: 1 }` unique sparse | Unique sparse | Candidate train lookup | Correctness | Q-048 identity/source |
+| IDX-T-02 | `trains` | `{ trainNumber: 1 }` unique sparse | Unique sparse | Candidate operator-facing lookup | Correctness/perf | Q-048 field/format |
+| IDX-T-03 | `trains` | `{ status: 1, updatedAt: -1 }` | Compound | Candidate admin/operator list | Perf | Q-048 status/permission |
 | IDX-J-01 | `journeys` | `{ journeyKey: 1 }` unique | Unique | Journey lookup/read model | Correctness | Q-013/Q-033 |
 | IDX-J-02 | `journeys` | `{ origin: 1, destination: 1, departureAt: 1 }` | Compound | Search candidate | Perf | Q-013/Q-033; field shape TBD |
 | IDX-J-03 | `journeys` | `{ departureAt: 1 }` | Single | Date-window search candidate | Perf | Q-013/Q-033 |
+| IDX-J-04 | `journeys` | `{ trainRef: 1, departureAt: 1 }` sparse | Compound | Candidate journey-by-train lookup | Perf | Q-048/Q-013 train reference |
 | IDX-SI-01 | `seatInventory` | `{ journeyId: 1, seatId: 1 }` unique | Unique compound | Seat state authority | Correctness | Q-025 |
 | IDX-SI-02 | `seatInventory` | `{ journeyId: 1, state: 1 }` | Compound | Availability/seat map | Perf | Q-025 state vocabulary |
 | IDX-SI-03 | `seatInventory` | `{ selectionRef.bookingId: 1 }` sparse | Sparse | Release/inspect selected seats | Perf | Q-025 |
@@ -70,6 +74,7 @@ The following indexes are integrity controls, not optional optimizations:
 | Query | Expected shape | Assumption |
 | ----- | -------------- | ---------- |
 | Search journeys | origin, destination, date, passenger count? | Blocked by Q-013/Q-033; no fields confirmed. |
+| Look up train details | by `trainKey`/`trainNumber` | Candidate only; fields and authoritative source blocked by Q-048/Q-013/Q-014. |
 | Load seat map | by `journeyId` | Candidate; seat identity blocked by Q-025. |
 | Passenger booking history | by `userId`, newest first | Registered model only; boundary Q-021. |
 | Guest booking lookup | by booking reference + approved secret/field | Blocked by Q-030. |

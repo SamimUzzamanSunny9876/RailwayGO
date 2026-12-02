@@ -2,7 +2,7 @@
 
 Status: **Draft** (D-082, Stage 3 preparatory analysis). Proposed MongoDB data model only; not an approved schema, contract, migration or implementation authorization.
 Canonical index: [docs/README.md](../README.md)
-Last reviewed: 2026-12-01
+Last reviewed: 2026-12-02
 
 ## 1. Purpose and status
 
@@ -23,7 +23,10 @@ Stage 1 has no approved requirements baseline, Stage 2 has no accepted architect
 | [ADR-0010](../decisions/ADR-0010-mongodb-data-access.md) | Repository/session/transaction strategy | Proposed; not accepted |
 | [Risk register](../quality/risk-register.md) D-075 | R-012–R-028, R-033 data/payment risks | Preliminary; no risk accepted |
 
-No field, status, fare, schedule, seat-hold, refund, permission or gateway contract is invented. Where a rule is unresolved, the model records the blocker and uses a candidate placeholder.
+No operational value, authoritative source, status, fare, schedule, seat-hold,
+refund, permission or gateway contract is invented. Candidate field names are
+placeholders only; where a rule is unresolved, the model records the blocker instead
+of a default.
 
 ## 3. Modelling principles
 
@@ -37,6 +40,7 @@ No field, status, fare, schedule, seat-hold, refund, permission or gateway contr
 | DM-06 | Any booking/payment/seat state transition that must be consistent uses a MongoDB transaction/session at an explicit boundary, with conditional updates and unique indexes. | ADR-0010, D-046 TR-01–TR-06 |
 | DM-07 | Store only fields confirmed by Stage 3 contracts; sensitive data is redacted from logs/audit payloads. | Q-030/Q-031, NFR-SEC-002, D-048 |
 | DM-08 | No schema is approved until Stage 3 contracts and owner answers resolve blocking questions. | Rule 3/9, SC-001 |
+| DM-09 | Train identity and details are a blocked candidate master model, not an authoritative source; no train fact is asserted without Q-048/Q-013/Q-014 answers. | Owner request 2026-12-02; Q-048 |
 
 ## 4. Proposed aggregate map
 
@@ -45,6 +49,7 @@ No field, status, fare, schedule, seat-hold, refund, permission or gateway contr
 | `users` | Identity | Better Auth principal and role linkage | Better Auth stack component confirmed; schema/integration blocked by Q-005/Q-031 |
 | `sessions` | Identity | Better Auth session records | Candidate; cookie/session policy blocked by Q-005/Q-031 |
 | `passengerProfiles` | Passenger | Registered passenger profile snapshot/reference | Registered model confirmed (Q-024, A-042); fields blocked by Q-031 |
+| `trains` | Reference data (candidate) | Candidate train detail/master model added on owner request | Candidate only; train fields and authoritative source blocked by Q-048/Q-013/Q-014 |
 | `journeys` | Search & availability | Journey search/read model | Search capability confirmed; criteria/source blocked by Q-013/Q-014/Q-033 |
 | `seatInventory` | Search & availability / Booking | Seat state and selected-seat visibility | Seat availability/selection confirmed (Q-015); source/state/hold blocked by Q-014/Q-025 |
 | `bookings` | Booking | Booking aggregate, passenger snapshot, seat snapshot, lifecycle | Booking capability confirmed; fields/transitions blocked by Q-026/Q-027/Q-030/Q-033 |
@@ -55,7 +60,10 @@ No field, status, fare, schedule, seat-hold, refund, permission or gateway contr
 | `operationalScopes` | Access control | Operator scope assignment records | Candidate only; dimensions/authority blocked by Q-016/Q-021/Q-036 |
 | `adminSettings` | Operations / Admin | Candidate platform configuration | Candidate; no Admin duty confirmed (Q-016/Q-029) |
 
-Collections not listed (trains, stations, routes, coaches, fares, notifications, refunds as first-class records) are **not assumed**. They may be introduced only after owner answers/approvals, especially Q-013/Q-014/Q-018/Q-026.
+Collections not listed (stations, routes, coaches, fares, notifications, refunds as
+first-class records) are **not assumed**. `trains` appears only as a blocked candidate
+(§5.12); it is not an approved master collection. Other collections may be introduced
+only after owner answers/approvals, especially Q-013/Q-014/Q-018/Q-026/Q-048.
 
 ## 5. Entity catalogue
 
@@ -110,16 +118,19 @@ Field types use MongoDB/BSON-oriented notation. `TBD` means owner/Stage 3 decisi
 | ----- | ---- | -------- | ----- |
 | `_id` | ObjectId | Yes |  |
 | `journeyKey` | string | Yes | Stable candidate key derived from approved source; format TBD. |
+| `trainRef` | ObjectId/ref/string/null | TBD | Candidate link to `trains`; no train identity or source confirmed (Q-048/Q-013). |
 | `origin` | string/object | TBD | Search criteria blocked by Q-013/Q-033. |
 | `destination` | string/object | TBD | Blocked by Q-013/Q-033. |
 | `departureAt` | date | TBD | Schedule scope blocked by Q-013. |
 | `arrivalAt` | date/null | TBD |  |
-| `serviceMeta` | object | TBD | Train/operator/class/zone fields are not assumed. |
+| `serviceMeta` | object | TBD | Train/operator/class/zone fields are not assumed; see candidate `trains` (§5.12). |
 | `availabilitySummary` | object | TBD | Read-model projection; no official source claim. |
 | `source` | object | TBD | Source/provenance metadata; official integration not confirmed (Q-014). |
 | `createdAt`, `updatedAt` | date | Yes |  |
 
-**Validation:** no route/schedule/fare claim is stored as authoritative without owner confirmation (SC-006).
+**Validation:** no route/schedule/fare claim is stored as authoritative without owner
+confirmation (SC-006). If `trainRef` is added, it is a candidate reference only and
+must not be treated as authoritative without Q-048.
 
 ### 5.5 `seatInventory` (candidate)
 
@@ -235,6 +246,31 @@ Field types use MongoDB/BSON-oriented notation. `TBD` means owner/Stage 3 decisi
 
 No Operator scope is granted by this model. Any query using this collection must deny by default (OS-01–OS-07).
 
+### 5.12 `trains` (candidate, blocked)
+
+Added on 2026-12-02 in response to the owner's request to add train details. This is
+**not** an approved master-data model, schema or implementation. Every field below is
+a candidate placeholder pending owner answers; no operational value is asserted.
+
+| Field | Type | Required | Notes |
+| ----- | ---- | -------- | ----- |
+| `_id` | ObjectId | Yes |  |
+| `trainKey` | string | TBD | Candidate stable key; format and authority blocked by Q-048. |
+| `trainNumber` | string/null | TBD | Owner must confirm existence/format/source (Q-048). |
+| `trainName` | string/null | TBD | Owner must confirm naming rules/source (Q-048). |
+| `operatorName` | string/null | TBD | Operator scope/source blocked by Q-013/Q-048. |
+| `routeSummary` | object/null | TBD | Stations/zones/routes not confirmed (Q-013). |
+| `classConfig` | array<object>/null | TBD | Coach/class structure not confirmed (Q-013). |
+| `scheduleSummary` | object/null | TBD | Schedule scope/frequency not confirmed (Q-013). |
+| `status` | string | TBD | Vocabulary/authority blocked by Q-048. |
+| `source` | object | TBD | `{ sourceType, sourceRef, isOfficial:false }` candidate; official source not confirmed (Q-014/A-019). |
+| `createdAt`, `updatedAt` | date | Yes |  |
+
+**Validation intent:** `trainKey`/identity uniqueness, allowed field set and status
+vocabulary require Stage 3 answers and approval. `source.isOfficial` must not be true
+without owner-confirmed integration. No route, class, schedule, fare or reservation
+claim may be stored as authoritative.
+
 ## 6. Relationships and cardinality
 
 | Relationship | Cardinality | Model | Rationale |
@@ -247,6 +283,7 @@ No Operator scope is granted by this model. Any query using this collection must
 | `paymentTransactions` → `paymentEvents` | 1:N | Reference | Append-only event history; no large unbounded embed in transaction root. |
 | `bookings` → journey/seat/passenger snapshots | 1:1 / 1:N embedded snapshot | Embed snapshot | Preserves historical booking record even if read models change. |
 | `users/operators` → `operationalScopes` | 1:0..N | Reference | Candidate only; blocked by Q-036. |
+| `trains` → `journeys` | 1:0..N | Candidate reference | Candidate only; train identity/source blocked by Q-048/Q-013/Q-014. |
 
 ## 7. Data integrity rules
 

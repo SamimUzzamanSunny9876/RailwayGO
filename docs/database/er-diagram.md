@@ -2,7 +2,7 @@
 
 Status: **Draft** (D-083, Stage 3 preparatory analysis). Proposed entity-relationship view only; not an approved schema or implementation authorization.
 Canonical index: [docs/README.md](../README.md)
-Last reviewed: 2026-12-01
+Last reviewed: 2026-12-02
 
 ## 1. Purpose and status
 
@@ -20,6 +20,7 @@ erDiagram
     USERS ||--o{ OPERATIONAL_SCOPES : "operator assigned"
     USERS ||--o{ AUDIT_LOGS : "actor"
 
+    TRAINS ||--o{ JOURNEYS : "candidate reference"
     JOURNEYS ||--o{ SEAT_INVENTORY : "contains"
     JOURNEYS ||--o{ BOOKINGS : "snapshot source"
 
@@ -58,9 +59,21 @@ erDiagram
         date updatedAt
     }
 
+    TRAINS {
+        objectId _id PK
+        string trainKey "candidate Q-048"
+        string trainNumber "TBD Q-048"
+        string trainName "TBD Q-048"
+        object routeSummary "TBD Q-013/Q-048"
+        object classConfig "TBD Q-013/Q-048"
+        object scheduleSummary "TBD Q-013/Q-048"
+        object source "not official Q-014"
+    }
+
     JOURNEYS {
         objectId _id PK
         string journeyKey "candidate"
+        objectId trainRef FK "TBD Q-048"
         string origin "TBD Q-013/Q-033"
         string destination "TBD Q-013/Q-033"
         date departureAt "TBD Q-013"
@@ -154,6 +167,7 @@ erDiagram
 | User to Session | One principal may have many sessions. | Better Auth schema may own details if ADR-0007 accepted. |
 | User to PassengerProfile | Registered passenger may have one profile. | Guest has no profile requirement; Q-024/Q-031/Q-032. |
 | User to Booking | Registered booking references `userId`; guest booking has `userId=null`. | Guest retrieval/ownership blocked by Q-030/Q-032. |
+| Train to Journey | One candidate train record may be referenced by many journey read-model records. | Candidate only; train identity/details/source blocked by Q-048/Q-013/Q-014. |
 | Journey to SeatInventory | One journey read model has many seat state records. | No official inventory source confirmed (Q-014). |
 | Booking to SeatInventory | Booking stores selected seat snapshot; seat inventory stores current candidate state. | Double-booking prevention requires conditional updates (Q-025). |
 | Booking to PaymentTransaction | One booking may have multiple payment attempts/records. | Latest authoritative outcome must be derived from verified records only. |
@@ -164,7 +178,8 @@ erDiagram
 
 | Entity | Status | Why excluded from approved model |
 | ------ | ------ | -------------------------------- |
-| Train / Station / Route / Coach / Fare master tables | Candidate/deferred | No operator, route, zone, class, schedule or fare authority confirmed (Q-013, Q-014, Q-015). |
+| Train master data | Candidate only (blocked) | `TRAINS` is a Draft candidate added at owner request; no train details, operator, route, zone, class, schedule or authoritative source confirmed (Q-013, Q-014, Q-048). |
+| Station / Route / Coach / Fare master tables | Candidate/deferred | No route, zone, class, schedule or fare authority confirmed (Q-013, Q-014, Q-015). |
 | Refund | Deferred/unresolved | Refund support/effects not confirmed (Q-026). |
 | Notification | Deferred | No provider/trigger confirmed (Q-018). |
 | Ticket artifact | Deferred | Digital ticket not confirmed (Q-018). |

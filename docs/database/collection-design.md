@@ -2,7 +2,7 @@
 
 Status: **Draft** (D-084, Stage 3 preparatory analysis). Proposed MongoDB collection structures only; not an approved schema, migration or implementation authorization.
 Canonical index: [docs/README.md](../README.md)
-Last reviewed: 2026-12-01
+Last reviewed: 2026-12-02
 
 ## 1. Purpose and status
 
@@ -93,7 +93,52 @@ This document details candidate MongoDB collection structures, validation intent
 - Unique `userId`.
 - All personal fields blocked by Q-031; no unnecessary PII.
 
-### 3.4 `journeys`
+### 3.4 `trains` (candidate, blocked)
+
+**Owner:** Reference data / operations (candidate). **Purpose:** blocked train master/detail model requested by the project owner. No train fact or source is confirmed.
+
+```json
+{
+  "_id": "ObjectId",
+  "trainKey": "string|TBD Q-048",
+  "trainNumber": "string|null/TBD Q-048",
+  "trainName": "string|null/TBD Q-048",
+  "operatorName": "string|null/TBD Q-013/Q-048",
+  "routeSummary": {
+    "origin": "TBD Q-013",
+    "destination": "TBD Q-013",
+    "stops": ["TBD Q-013"]
+  },
+  "classConfig": [
+    {
+      "className": "TBD Q-013",
+      "coachLabel": "TBD Q-013",
+      "seatLayout": "TBD Q-013/Q-048"
+    }
+  ],
+  "scheduleSummary": {
+    "daysOfWeek": ["TBD Q-013"],
+    "departureAt": "TBD Q-013",
+    "arrivalAt": "TBD Q-013"
+  },
+  "status": "active|inactive|TBD Q-048",
+  "source": {
+    "sourceType": "manual|imported|TBD Q-014",
+    "sourceRef": "string|null",
+    "isOfficial": false
+  },
+  "createdAt": "Date",
+  "updatedAt": "Date"
+}
+```
+
+**Validation intent:**
+- Required: `_id`, `createdAt`, `updatedAt`. All other fields remain TBD until Q-048/Q-013/Q-014 are answered.
+- Candidate unique keys such as `trainKey` or `trainNumber` require owner-confirmed identity rules.
+- `source.isOfficial` must not be true without owner-confirmed integration (Q-014/A-019).
+- No route/class/schedule/fare/reservation authority is asserted.
+
+### 3.5 `journeys`
 
 **Owner:** Search & availability. **Purpose:** search/read model, not authoritative inventory.
 
@@ -101,6 +146,7 @@ This document details candidate MongoDB collection structures, validation intent
 {
   "_id": "ObjectId",
   "journeyKey": "string",
+  "trainRef": "ObjectId|string|null/TBD Q-048",
   "origin": "string|object|TBD",
   "destination": "string|object|TBD",
   "departureAt": "Date|TBD",
@@ -129,7 +175,7 @@ This document details candidate MongoDB collection structures, validation intent
 - `source.isOfficial` must not be true without owner-confirmed integration (Q-014/A-019).
 - Search criteria fields blocked by Q-013/Q-033.
 
-### 3.5 `seatInventory`
+### 3.6 `seatInventory`
 
 **Owner:** Search & availability / Booking. **Purpose:** current candidate seat state.
 
@@ -157,7 +203,7 @@ This document details candidate MongoDB collection structures, validation intent
 - Conditional updates require expected `version` and allowed prior `state`.
 - `expiresAt` only meaningful if hold rule approved (Q-025).
 
-### 3.6 `bookings`
+### 3.7 `bookings`
 
 **Owner:** Booking. **Purpose:** booking aggregate and lifecycle.
 
@@ -209,7 +255,7 @@ This document details candidate MongoDB collection structures, validation intent
 - Status transitions enforced by application state machine; no direct arbitrary status write.
 - Snapshot fields are immutable after confirmation except approved correction workflow.
 
-### 3.7 `paymentTransactions`
+### 3.8 `paymentTransactions`
 
 **Owner:** Payments. **Purpose:** gateway transaction record and verified outcome.
 
@@ -246,7 +292,7 @@ This document details candidate MongoDB collection structures, validation intent
 - `verification.status='verified'` only set by server-side verification path.
 - Amount/currency blocked by Q-017/Q-034.
 
-### 3.8 `paymentEvents`
+### 3.9 `paymentEvents`
 
 **Owner:** Payments. **Purpose:** append-only gateway/callback/verification events.
 
@@ -272,7 +318,7 @@ This document details candidate MongoDB collection structures, validation intent
 - Insert-only; no updates except tightly controlled administrative repair with audit trail (not default).
 - `redactedPayload` must exclude secrets, signatures, raw credentials and unnecessary PII.
 
-### 3.9 `idempotencyKeys`
+### 3.10 `idempotencyKeys`
 
 **Owner:** Payments/Platform. **Purpose:** deduplicate create/initiate/callback operations.
 
@@ -296,7 +342,7 @@ This document details candidate MongoDB collection structures, validation intent
 - Unique compound `(scope, key)`.
 - TTL optional and blocked by Q-038.
 
-### 3.10 `auditLogs`
+### 3.11 `auditLogs`
 
 **Owner:** Access control / Observability. **Purpose:** security and governance audit trail.
 
@@ -322,7 +368,7 @@ This document details candidate MongoDB collection structures, validation intent
 - Append-only.
 - Redaction mandatory before write.
 
-### 3.11 `operationalScopes` (blocked candidate)
+### 3.12 `operationalScopes` (blocked candidate)
 
 **Owner:** Access control. **Purpose:** Operator scope assignment.
 

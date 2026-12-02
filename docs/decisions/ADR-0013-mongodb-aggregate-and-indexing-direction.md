@@ -18,7 +18,7 @@ relationships or indexes. The Draft [data model](../database/data-model.md),
 and [indexing strategy](../database/indexing-strategy.md) propose those details while
 Stage 1 and Stage 2 baselines remain unapproved. Operational sources, seat states,
 booking transitions, payment outcome rules, ownership and retention remain unresolved
-under Q-013, Q-014, Q-025, Q-026, Q-027, Q-030–Q-034, Q-037 and Q-038.
+under Q-013, Q-014, Q-025, Q-026, Q-027, Q-030–Q-034, Q-037, Q-038 and Q-048.
 
 ## Options considered
 
@@ -36,8 +36,10 @@ Propose module-owned MongoDB aggregates with bounded immutable snapshots embedde
 unique indexes for seat contention, booking references, idempotency keys and gateway
 transaction references. Schema validation and indexes are intent only until Stage 3
 contracts and approvals exist. Search/availability records remain rebuildable read
-models; no official inventory source or performance target is asserted. This ADR records
-Draft design direction and approves no collection, field, index, migration or code.
+models; no official inventory source or performance target is asserted. On 2026-12-02,
+the owner requested train details; `trains` is recorded only as a blocked candidate
+master/read model pending Q-048/Q-013/Q-014. This ADR records Draft design direction and
+approves no collection, field, index, migration or code.
 
 ## Consequences
 
@@ -56,13 +58,13 @@ Draft design direction and approves no collection, field, index, migration or co
 
 ### Follow-up actions
 
-- [ ] Resolve Q-013, Q-014, Q-025, Q-026, Q-027, Q-030–Q-034, Q-037 and Q-038.
+- [ ] Resolve Q-013, Q-014, Q-025, Q-026, Q-027, Q-030–Q-034, Q-037, Q-038 and Q-048.
 - [ ] Approve Stage 1 requirements, Stage 2 architecture and Stage 3 contracts before implementation.
 - [ ] Record an approval in the [approval log](../process/approval-protocol.md#approval-log) if these choices are accepted.
 
 ## References
 
-- Questions: [Q-013, Q-014, Q-025, Q-026, Q-027, Q-030–Q-034, Q-037, Q-038](../foundation/open-questions.md)
+- Questions: [Q-013, Q-014, Q-025, Q-026, Q-027, Q-030–Q-034, Q-037, Q-038, Q-048](../foundation/open-questions.md)
 - Assumptions: [A-066, A-069](../foundation/assumptions.md)
 - Related ADRs: [ADR-0009](ADR-0009-sslcommerz-payment-module.md),
   [ADR-0010](ADR-0010-mongodb-data-access.md),

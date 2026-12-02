@@ -36,7 +36,7 @@ APR-002 / [ADR-0001](decisions/ADR-0001-documentation-first-workflow.md).
 | Stage | Name | Entry gate | Status | Deliverables location |
 | ----- | ---- | ---------- | ------ | --------------------- |
 | 0 | Documentation foundation | Owner request for engineering rules | **Approved** (APR-002) | This index + `AGENTS.md` + `process/`, `foundation/`, `decisions/`, `stages/00-documentation-foundation/SR-001.md` |
-| 1 | Discovery & requirements | Stage 0 approved; Q-006 answered; Q-009 answered | In progress — analysis, candidate workflows, Draft SRS, Draft use cases and proposed scope documented; exit on hold pending Q-007, Q-012–Q-038 | `product/` + `workflows/` + `requirements/` + `use-cases/` + `stages/01-requirements/SR-002.md` |
+| 1 | Discovery & requirements | Stage 0 approved; Q-006 answered; Q-009 answered | In progress — analysis, candidate workflows, Draft SRS, Draft use cases and proposed scope documented; exit on hold pending Q-007, Q-012–Q-038 and Q-048 | `product/` + `workflows/` + `requirements/` + `use-cases/` + `stages/01-requirements/SR-002.md` |
 | 2 | Architecture & technical decisions | Stage 1 approved; Q-002, Q-005, Q-011 answered | Draft analysis only — entry on hold pending Stage 1 baseline, Q-005 and Q-036–Q-038; ADR-0012 accepted for `SLICE-001` only (APR-006) | `architecture/` + `decisions/` + `stages/02-architecture/SR-003.md` |
 | 3 | Contracts & data design | Stage 2 ADRs approved | Draft preparatory analysis only — entry on hold; no approved contracts or schema; ADR-0013–ADR-0015 Proposed | `database/` + `api/` + `stages/03-contracts/SR-008.md` |
 | 4 | UX & interaction design | Stage 3 contracts reviewed; Q-004, Q-007 answered | Draft analysis only — entry on hold pending Stage 3, Q-004, Q-007, Q-039–Q-042 | `design/` + `stages/04-design/SR-004.md` |
@@ -82,7 +82,7 @@ stage.
 | D-008 | [Project charter](foundation/project-charter.md) | 0 | Approved (APR-002) | Project owner | 2026-11-29 |
 | D-009 | [Glossary](foundation/glossary.md) | 0 | Approved (APR-002) | Project owner | 2026-12-01 |
 | D-010 | [Assumptions register](foundation/assumptions.md) | 0 | Approved (APR-002) | Project owner | 2026-12-01 |
-| D-011 | [Open questions](foundation/open-questions.md) | 0 | Approved (APR-002) | Project owner | 2026-11-29 |
+| D-011 | [Open questions](foundation/open-questions.md) | 0 | Approved (APR-002) | Project owner | 2026-12-02 |
 | D-012 | [Decision log](decisions/README.md) | 0 | Approved (APR-002) | Project owner | 2026-12-01 |
 | D-013 | [ADR template](decisions/ADR-template.md) | 0 | Template (approved for use, APR-002) | Project owner | 2026-11-29 |
 | D-014 | [ADR-0001 Documentation-first workflow](decisions/ADR-0001-documentation-first-workflow.md) | 0 | Accepted (rule set superseded by ADR-0002) | Project owner | 2026-11-29 |
@@ -153,16 +153,16 @@ stage.
 | D-079 | [Stage 7 report (SR-006)](stages/07-quality/SR-006.md) | 7 | Draft — entry review Hold; analysis only | Project owner (not yet approved) | 2026-11-29 |
 | D-080 | [ADR-0012](decisions/ADR-0012-initial-monorepo-scaffolding.md) | 2 / 6 | Accepted for `SLICE-001` only — Express and minimal layout | APR-006 | 2026-11-29 |
 | D-081 | [Stage 6 report (SR-007)](stages/06-implementation/SR-007.md) | 6 | Approved — `SLICE-001` authorized by APR-006; implementation record in §13 | APR-006 | 2026-11-29 |
-| D-082 | [Data model](database/data-model.md) | 3 | Draft — proposed aggregates, relationships, integrity and transaction boundaries; no schema approved | Project owner (not yet approved) | 2026-12-01 |
-| D-083 | [ER diagram](database/er-diagram.md) | 3 | Draft — logical document relationships; no approved schema | Project owner (not yet approved) | 2026-12-01 |
-| D-084 | [Collection design](database/collection-design.md) | 3 | Draft — candidate documents and validation intent; no migration approved | Project owner (not yet approved) | 2026-12-01 |
-| D-085 | [Indexing strategy](database/indexing-strategy.md) | 3 | Draft — correctness-first candidate indexes; no performance target | Project owner (not yet approved) | 2026-12-01 |
+| D-082 | [Data model](database/data-model.md) | 3 | Draft — proposed aggregates, relationships, integrity and transaction boundaries; no schema approved | Project owner (not yet approved) | 2026-12-02 |
+| D-083 | [ER diagram](database/er-diagram.md) | 3 | Draft — logical document relationships; no approved schema | Project owner (not yet approved) | 2026-12-02 |
+| D-084 | [Collection design](database/collection-design.md) | 3 | Draft — candidate documents and validation intent; no migration approved | Project owner (not yet approved) | 2026-12-02 |
+| D-085 | [Indexing strategy](database/indexing-strategy.md) | 3 | Draft — correctness-first candidate indexes; no performance target | Project owner (not yet approved) | 2026-12-02 |
 | D-086 | [API specification](api/api-specification.md) | 3 | Draft — proposed endpoints, schemas, errors, auth/authz, versioning and payment lifecycle | Project owner (not yet approved) | 2026-12-01 |
 | D-087 | [OpenAPI document](api/openapi.yaml) | 3 | Draft — OpenAPI 3.1 companion; not an approved contract | Project owner (not yet approved) | 2026-12-01 |
-| D-088 | [ADR-0013](decisions/ADR-0013-mongodb-aggregate-and-indexing-direction.md) | 3 | Proposed — MongoDB aggregate and indexing direction; no approval record | Project owner (not yet approved) | 2026-12-01 |
+| D-088 | [ADR-0013](decisions/ADR-0013-mongodb-aggregate-and-indexing-direction.md) | 3 | Proposed — MongoDB aggregate and indexing direction; no approval record | Project owner (not yet approved) | 2026-12-02 |
 | D-089 | [ADR-0014](decisions/ADR-0014-rest-api-contract-conventions.md) | 3 | Proposed — REST API contract conventions; no approval record | Project owner (not yet approved) | 2026-12-01 |
 | D-090 | [ADR-0015](decisions/ADR-0015-sslcommerz-callback-verification-and-idempotency.md) | 3 | Proposed — callback verification and idempotency direction; no approval record | Project owner (not yet approved) | 2026-12-01 |
-| D-091 | [Stage 3 report (SR-008)](stages/03-contracts/SR-008.md) | 3 | Draft — entry review Hold; analysis only | Project owner (not yet approved) | 2026-12-01 |
+| D-091 | [Stage 3 report (SR-008)](stages/03-contracts/SR-008.md) | 3 | Draft — entry review Hold; analysis only | Project owner (not yet approved) | 2026-12-02 |
 
 APR-004 approved D-022 and D-023 as the Stage 1 **product-direction baseline**. It does
 not approve a requirements baseline, implementation or numeric KPI targets. APR-005

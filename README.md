@@ -17,7 +17,7 @@ and SSLCommerz payments. OpenCode is the AI development environment.
   [docs/product/](docs/product/), [docs/workflows/](docs/workflows/),
   [docs/requirements/](docs/requirements/), [docs/use-cases/](docs/use-cases/) and
   [SR-002](docs/stages/01-requirements/SR-002.md); exit is on hold pending Q-007,
-  Q-012–Q-038 and an approved requirements baseline.
+  Q-012–Q-038, Q-048 and an approved requirements baseline.
 - Stage 2 — Architecture & Technical Decisions: draft analysis only; entry on hold
   pending the Stage 1 baseline, Q-005 and Q-036–Q-038. ADR-0012 is Accepted for
   `SLICE-001` only (APR-006), naming Express and the minimal scaffold layout; ADR-0004
