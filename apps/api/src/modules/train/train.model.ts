@@ -1,3 +1,4 @@
+import { db } from "../../config/db.ts";
 
 
 
@@ -9,7 +10,7 @@ export interface ITrainSource {
 
 export interface ITrain {
 
-
+  _id: string;
   trainKey: string;
   trainNumber: string | null;
   trainName: string | null;
@@ -25,3 +26,5 @@ export interface ITrain {
   createdAt: string;
   updatedAt: string;
 }
+
+export const trainCollection = db.collection<ITrain>("trains")

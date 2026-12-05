@@ -4,7 +4,7 @@ import trainService from "./train.service.ts";
 
 const getAllTrains =  async (req:Request, res: Response) =>{
     const trains = await trainService.loadAllTrains()
-    res.send({message: trains})
+    res.send(trains)
 }
 
 export default {
