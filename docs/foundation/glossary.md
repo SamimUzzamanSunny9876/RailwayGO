@@ -2,7 +2,7 @@
 
 Status: **Approved** (D-009, Stage 0, APR-002).
 Canonical index: [docs/README.md](../README.md)
-Last reviewed: 2026-11-29
+Last reviewed: 2026-12-05
 
 This is the canonical source for term meanings. Add a term here before using it
 elsewhere.
@@ -128,6 +128,7 @@ elsewhere.
 | **Conditional update** | A write guarded by expected state or version so a stale or concurrent request cannot silently overwrite state. |
 | **Unique index** | A MongoDB index proposed as an integrity control for references, idempotency keys or gateway references; creation is not approved. |
 | **Draft data/API analysis** | Stage 3 preparatory documentation produced at the owner's request; it does not approve a schema, endpoint, permission or implementation. |
+| **Design prompt** | A reusable, copyable instruction for Draft design exploration or handoff; it is guidance only and does not approve a screen, asset, permission or implementation (D-092). |
 
 ## Change note
 
@@ -138,4 +139,5 @@ Planning terms were added on 2026-11-29 for D-066–D-074. Quality, risk and pay
 terms were added on 2026-11-29 for D-075–D-079. Approval-documentation terms were added
 on 2026-11-29 for D-080/D-081. `One-slice waiver` was added for APR-006. Data/API terms
 were added on 2026-12-01 for D-082–D-091, and the duplicate `Idempotency key` entry was
-consolidated. No other existing term meaning was changed.
+consolidated. The `Design prompt` term was added on 2026-12-05 for D-092. No other
+existing term meaning was changed.

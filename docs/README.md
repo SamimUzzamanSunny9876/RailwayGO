@@ -20,7 +20,7 @@ exist outside this index. Created in Stage 0 on 2026-11-29; Stage 0 approved via
 10. [Use cases](use-cases/) — catalogue, traceability and approval request (Draft; not approved).
 11. [Scope](product/mvp-scope.md) and [prioritization](product/feature-prioritization.md) — proposed MVP boundaries and MoSCoW register (Draft; not approved).
 12. [Architecture](architecture/) — proposed context, containers, modules, payment and security analysis (Draft; not an approved baseline).
-13. [Design](design/) — proposed journeys, IA, screens, design system, components and wireframes (Draft; not an approved baseline).
+13. [Design](design/) — proposed journeys, IA, screens, design system, components, wireframes and design prompts (Draft; not an approved baseline).
 14. [Database](database/) — proposed MongoDB model, ER view, collection design and indexing strategy (Draft; not an approved schema).
 15. [API](api/) — proposed REST specification and OpenAPI companion (Draft; not an approved contract).
 16. [Planning](planning/) — proposed roadmap, milestones, epics, stories, backlog and delivery standards (Draft; not an approved plan).
@@ -80,7 +80,7 @@ stage.
 | D-006 | [Review checklist](process/review-checklist.md) | 0 | Approved (APR-002) | Project owner | 2026-11-29 |
 | D-007 | [Stage report template](process/stage-report-template.md) | 0 | Template (approved for use, APR-002) | Project owner | 2026-11-29 |
 | D-008 | [Project charter](foundation/project-charter.md) | 0 | Approved (APR-002) | Project owner | 2026-11-29 |
-| D-009 | [Glossary](foundation/glossary.md) | 0 | Approved (APR-002) | Project owner | 2026-12-01 |
+| D-009 | [Glossary](foundation/glossary.md) | 0 | Approved (APR-002) | Project owner | 2026-12-05 |
 | D-010 | [Assumptions register](foundation/assumptions.md) | 0 | Approved (APR-002) | Project owner | 2026-12-01 |
 | D-011 | [Open questions](foundation/open-questions.md) | 0 | Approved (APR-002) | Project owner | 2026-12-02 |
 | D-012 | [Decision log](decisions/README.md) | 0 | Approved (APR-002) | Project owner | 2026-12-01 |
@@ -135,8 +135,8 @@ stage.
 | D-061 | [Page inventory](design/page-inventory.md) | 4 | Draft — proposed screens/dashboards only; not approved | Project owner (not yet approved) | 2026-11-29 |
 | D-062 | [Design system](design/design-system.md) | 4 | Draft — proposed foundations only; not approved | Project owner (not yet approved) | 2026-11-29 |
 | D-063 | [Component guidelines](design/component-guidelines.md) | 4 | Draft — shadcn/ui-first guidance only; not approved | Project owner (not yet approved) | 2026-11-29 |
-| D-064 | [Wireframe requirements](design/wireframe-requirements.md) | 4 | Draft — proposed wireframe/state/Figma candidates only; not approved | Project owner (not yet approved) | 2026-11-29 |
-| D-065 | [Stage 4 report (SR-004)](stages/04-design/SR-004.md) | 4 | Draft — entry review Hold; analysis only | Project owner (not yet approved) | 2026-11-29 |
+| D-064 | [Wireframe requirements](design/wireframe-requirements.md) | 4 | Draft — proposed wireframe/state/Figma candidates only; not approved | Project owner (not yet approved) | 2026-12-05 |
+| D-065 | [Stage 4 report (SR-004)](stages/04-design/SR-004.md) | 4 | Draft — entry review Hold; analysis only | Project owner (not yet approved) | 2026-12-05 |
 | D-066 | [Roadmap](planning/roadmap.md) | 5 | Draft — proposed relative roadmap only; not approved | Project owner (not yet approved) | 2026-11-29 |
 | D-067 | [Milestones](planning/milestones.md) | 5 | Draft — proposed undated milestones only; not approved | Project owner (not yet approved) | 2026-11-29 |
 | D-068 | [Epics](planning/epics.md) | 5 | Draft — proposed decomposition only; not approved | Project owner (not yet approved) | 2026-11-29 |
@@ -163,6 +163,7 @@ stage.
 | D-089 | [ADR-0014](decisions/ADR-0014-rest-api-contract-conventions.md) | 3 | Proposed — REST API contract conventions; no approval record | Project owner (not yet approved) | 2026-12-01 |
 | D-090 | [ADR-0015](decisions/ADR-0015-sslcommerz-callback-verification-and-idempotency.md) | 3 | Proposed — callback verification and idempotency direction; no approval record | Project owner (not yet approved) | 2026-12-01 |
 | D-091 | [Stage 3 report (SR-008)](stages/03-contracts/SR-008.md) | 3 | Draft — entry review Hold; analysis only | Project owner (not yet approved) | 2026-12-02 |
+| D-092 | [Design prompts](design/design-prompts.md) | 4 | Draft — copyable design prompts only; no screen, asset or code approved | Project owner (not yet approved) | 2026-12-05 |
 
 APR-004 approved D-022 and D-023 as the Stage 1 **product-direction baseline**. It does
 not approve a requirements baseline, implementation or numeric KPI targets. APR-005

@@ -3,7 +3,7 @@
 Status: **Draft** (D-064, Stage 4 — UX & Interaction Design). Proposed layout and
 state requirements only. No wireframe, Figma file, route or component is produced.
 Canonical index: [docs/README.md](../README.md)
-Last reviewed: 2026-11-29
+Last reviewed: 2026-12-05
 
 ## 1. Purpose and status
 
@@ -146,6 +146,10 @@ Figma handoff requirements, once approved: annotated states from the
 [responsive requirements](#4-responsive-design-requirements), and explicit
 `Candidate` labels on unapproved staff screens. No Figma file, link or screen image is
 created here.
+
+Reusable copyable prompts for future design exploration are in
+[design prompts](design-prompts.md); they remain Draft guidance and do not authorize a
+Figma file, screen or implementation.
 
 ## 9. Representative low-fidelity structure (JY-01)
 

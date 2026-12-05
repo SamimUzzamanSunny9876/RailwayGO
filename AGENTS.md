@@ -242,3 +242,4 @@ approved decisions:
 | 2026-11-29 | APR-006 accepted ADR-0012 and approved `SLICE-001` with a one-slice Stage 1–5 waiver; Q-002, Q-008 and Q-011 answered for this scaffold only; status metadata updated under Rule 7 | Owner approval answer and APR-006 |
 | 2026-12-01 | D-082–D-091 drafted as Stage 3 preparatory database/API analysis; `docs/database/` and `docs/api/` registered; ADR-0013–ADR-0015 Proposed; Stage 3 entry remains Hold and no schema, endpoint, permission or implementation approved | Owner documentation request and SR-008 entry review |
 | 2026-12-02 | Q-048 raised for train master details and source; train collection remains excluded until the owner answers; Stage 1 and Stage 3 blocker lists updated | Owner request to add train details |
+| 2026-12-05 | D-092 design prompt pack added to `docs/design/`; prompts are Draft guidance only and authorize no screen, asset or implementation | Owner request to add design prompts |
