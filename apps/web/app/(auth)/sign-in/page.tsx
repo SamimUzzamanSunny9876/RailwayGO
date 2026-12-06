@@ -5,6 +5,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { AnimatePresence, motion } from "motion/react"
+import { toast } from "sonner"
 import {
   AlertCircleIcon,
   ArrowRightIcon,
@@ -50,7 +51,9 @@ export default function SignInPage() {
     setError(null)
 
     if (!email.trim() || !password) {
-      setError("Please enter your email and password.")
+      const msg = "Please enter your email and password."
+      setError(msg)
+      toast.error(msg)
       return
     }
 
@@ -63,11 +66,16 @@ export default function SignInPage() {
     })
 
     if (signInError) {
-      setError(signInError.message ?? "Invalid email or password.")
+      const msg = signInError.message ?? "Invalid email or password."
+      setError(msg)
+      toast.error("Sign-in failed", { description: msg })
       setIsSubmitting(false)
       return
     }
 
+    toast.success("Welcome back", {
+      description: "Signed in successfully. Redirecting to your dashboard...",
+    })
     router.push("/dashboard")
   }
 
@@ -79,7 +87,9 @@ export default function SignInPage() {
     })
 
     if (socialError) {
-      setError(socialError.message ?? "Could not sign in with Google.")
+      const msg = socialError.message ?? "Could not sign in with Google."
+      setError(msg)
+      toast.error("Google sign-in failed", { description: msg })
     }
   }
 
