@@ -169,9 +169,13 @@ export function Navbar() {
             </Button>
 
             <div className="hidden items-center gap-2 sm:flex">
+              <Link href="/sign-in">
               <Button variant="ghost" size="sm" className="rounded-md">
                 Sign in
               </Button>
+              </Link>
+
+              <Link href="/sign-up">
               <Button
                 size="sm"
                 className="group relative overflow-hidden rounded-md shadow-xs transition-transform hover:scale-[1.02] active:scale-[0.97]"
@@ -186,6 +190,7 @@ export function Navbar() {
                   aria-hidden="true"
                 />
               </Button>
+              </Link>
             </div>
 
             {/* Mobile Drawer */}

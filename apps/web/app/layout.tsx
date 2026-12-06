@@ -4,6 +4,7 @@ import { IBM_Plex_Mono, IBM_Plex_Sans, Noto_Sans_Bengali } from "next/font/googl
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { cn } from "@/lib/utils"
+import { Toaster } from "@/components/ui/sonner"
 
 const plexSans = IBM_Plex_Sans({
   subsets: ["latin"],
@@ -65,6 +66,7 @@ export default function RootLayout({
             Skip to content
           </a>
           {children}
+          <Toaster position="top-right" richColors closeButton />
         </ThemeProvider>
       </body>
     </html>
