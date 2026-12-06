@@ -1,7 +1,8 @@
 "use client"
 
 import * as React from "react"
-import Image from "next/image"
+import Image, { type StaticImageData } from "next/image"
+import { ArrowUpRightIcon, SparklesIcon } from "lucide-react"
 import {
   MotionConfig,
   motion,
@@ -12,23 +13,51 @@ import {
   type Variants,
 } from "motion/react"
 
-import { SearchCard } from "@/components/home/search-card"
+import { SearchCard, type PresetRoute } from "@/components/home/search-card"
 import { cn } from "@/lib/utils"
 
+import heroRail from "@/assets/images/hero-rail.png"
 import tileBridge from "@/assets/images/tile-bridge.png"
+import tileSignal from "@/assets/images/tile-signal.jpeg"
+import tileStation from "@/assets/images/tile-station.jpeg"
 import tileTracks from "@/assets/images/tile-tracks.png"
+import tileTunnel from "@/assets/images/tile-tunnel.jpeg"
 import tileWindow from "@/assets/images/tile-window.png"
 
-const journeySteps = ["Search", "Select", "Confirm"] as const
+const journeySteps = [
+  { num: "01", label: "Search" },
+  { num: "02", label: "Select" },
+  { num: "03", label: "Confirm" },
+] as const
 
-const ribbonTiles = [tileTracks, tileWindow, tileBridge]
+const popularRoutes = [
+  { label: "Dhaka → Chattogram", origin: "dhaka", destination: "chattogram" },
+  { label: "Dhaka → Sylhet", origin: "dhaka", destination: "sylhet" },
+  { label: "Dhaka → Cox's Bazar", origin: "dhaka", destination: "coxs-bazar" },
+  { label: "Dhaka → Rajshahi", origin: "dhaka", destination: "rajshahi" },
+] as const
+
+const ribbonTiles: { src: StaticImageData; title: string; tag: string }[] = [
+  { src: tileStation, title: "Night Platform", tag: "01" },
+  { src: tileBridge, title: "River Crossing", tag: "02" },
+  { src: tileSignal, title: "Signal Line", tag: "03" },
+  { src: tileTunnel, title: "Hill Tunnel", tag: "04" },
+  { src: tileWindow, title: "Cabin View", tag: "05" },
+  { src: heroRail, title: "Horizon Line", tag: "06" },
+  { src: tileTracks, title: "Mainline", tag: "07" },
+]
 
 const container: Variants = {
   hidden: {},
   show: {
-    transition: { staggerChildren: 0.07, delayChildren: 0.06 },
+    transition: { staggerChildren: 0.07, delayChildren: 0.05 },
   },
 }
+
+const createRouteId = () =>{
+  return Date.now() ;
+}
+
 
 const rise: Variants = {
   hidden: { opacity: 0, y: 20 },
@@ -45,24 +74,24 @@ const cardRise: Variants = {
     opacity: 1,
     y: 0,
     scale: 1,
-    transition: { delay: 0.16, duration: 0.7, ease: [0.22, 1, 0.36, 1] },
+    transition: { delay: 0.14, duration: 0.7, ease: [0.22, 1, 0.36, 1] },
   },
 }
 
 function LiveBadge({ reduce }: { reduce: boolean }) {
   return (
-    <div className="inline-flex items-center gap-2.5 rounded-full border border-border/80 bg-card/70 py-1.5 pr-3.5 pl-2.5 shadow-sm backdrop-blur">
+    <div className="inline-flex items-center gap-2.5 rounded-full border border-border/80 bg-card/75 py-1.5 pr-3.5 pl-2.5 shadow-sm backdrop-blur-md">
       <span className="relative flex size-2 items-center justify-center">
         {reduce ? null : (
           <motion.span
             className="absolute inline-flex size-2 rounded-full bg-primary"
-            animate={{ scale: [1, 2.3], opacity: [0.5, 0] }}
-            transition={{ duration: 2.6, repeat: Infinity, ease: "easeOut" }}
+            animate={{ scale: [1, 2.4], opacity: [0.55, 0] }}
+            transition={{ duration: 2.4, repeat: Infinity, ease: "easeOut" }}
           />
         )}
         <span className="relative inline-flex size-2 rounded-full bg-primary" />
       </span>
-      <span className="font-mono text-[0.68rem] font-medium tracking-[0.16em] text-foreground/80 uppercase">
+      <span className="font-mono text-[0.68rem] font-medium tracking-[0.16em] text-foreground/85 uppercase">
         Intercity rail booking
       </span>
     </div>
@@ -71,14 +100,19 @@ function LiveBadge({ reduce }: { reduce: boolean }) {
 
 function JourneySpine({ reduce }: { reduce: boolean }) {
   return (
-    <div className="inline-flex w-full max-w-md items-center rounded-md border border-border/70 bg-card/60 px-4 py-3 backdrop-blur-sm">
+    <div className="inline-flex w-full max-w-md items-center rounded-lg border border-border/75 bg-card/65 px-4 py-3 shadow-xs backdrop-blur-md">
       {journeySteps.map((step, index) => (
-        <React.Fragment key={step}>
+        <React.Fragment key={step.label}>
           <span className="flex shrink-0 items-center gap-2">
             <motion.span
-              className="relative flex size-2.5 items-center justify-center rounded-full border border-primary/40 bg-card"
+              className={cn(
+                "relative flex size-5 items-center justify-center rounded-full border font-mono text-[0.6rem] font-semibold",
+                index === 0
+                  ? "border-primary/50 bg-primary/15 text-primary"
+                  : "border-border/80 bg-background/70 text-muted-foreground"
+              )}
               variants={{
-                hidden: { scale: 0.4, opacity: 0 },
+                hidden: { scale: 0.5, opacity: 0 },
                 show: {
                   scale: 1,
                   opacity: 1,
@@ -86,15 +120,17 @@ function JourneySpine({ reduce }: { reduce: boolean }) {
                 },
               }}
             >
-              <span
-                className={cn(
-                  "size-1 rounded-full",
-                  index === 0 ? "bg-primary" : "bg-primary/45"
-                )}
-              />
+              {step.num}
             </motion.span>
-            <span className="font-mono text-[0.7rem] tracking-[0.01em] text-muted-foreground">
-              {step}
+            <span
+              className={cn(
+                "font-mono text-[0.72rem] tracking-[0.02em]",
+                index === 0
+                  ? "font-medium text-foreground"
+                  : "text-muted-foreground"
+              )}
+            >
+              {step.label}
             </span>
           </span>
           {index < journeySteps.length - 1 ? (
@@ -111,10 +147,10 @@ function JourneySpine({ reduce }: { reduce: boolean }) {
               />
               {reduce ? null : (
                 <motion.span
-                  className="absolute top-1/2 size-1 -translate-y-1/2 rounded-full bg-primary shadow-[0_0_8px_var(--primary)]"
+                  className="absolute top-1/2 size-1.5 -translate-y-1/2 rounded-full bg-primary shadow-[0_0_10px_var(--primary)]"
                   animate={{ left: ["4%", "96%"], opacity: [0, 1, 1, 0] }}
                   transition={{
-                    duration: 3.6,
+                    duration: 3.4,
                     repeat: Infinity,
                     ease: "linear",
                     repeatDelay: 0.4,
@@ -134,42 +170,50 @@ function PhotoRibbon() {
   const tiles = [...ribbonTiles, ...ribbonTiles]
 
   return (
-    <div className="relative mt-14 overflow-hidden border-y border-border/60 bg-muted/30 py-3">
+    <div className="relative mt-10 overflow-hidden border-y border-border/60 bg-muted/25 py-4 sm:mt-14">
       <div
-        className="pointer-events-none absolute inset-y-0 left-0 z-10 w-20 bg-gradient-to-r from-background to-transparent"
+        className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-background via-background/80 to-transparent sm:w-28"
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute inset-y-0 right-0 z-10 w-20 bg-gradient-to-l from-background to-transparent"
+        className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-background via-background/80 to-transparent sm:w-28"
         aria-hidden="true"
       />
 
       <motion.div
-        className="flex w-max gap-3"
+        className="flex w-max gap-3.5"
         animate={reduce ? undefined : { x: ["0%", "-50%"] }}
         transition={
           reduce
             ? undefined
-            : { duration: 46, ease: "linear", repeat: Infinity }
+            : { duration: 58, ease: "linear", repeat: Infinity }
         }
       >
-        {tiles.map((src, index) => (
+        {tiles.map((tile, index) => (
           <div
-            key={index}
-            className="group/tile relative h-28 w-44 shrink-0 overflow-hidden rounded-lg border border-border/60 sm:h-32 sm:w-52"
+            key={`${tile.tag}-${index}`}
+            className="group/tile relative h-32 w-52 shrink-0 overflow-hidden rounded-xl border border-border/70 bg-card shadow-sm transition-colors duration-300 hover:border-primary/50 sm:h-36 sm:w-60"
           >
             <Image
-              src={src}
-              alt=""
+              src={tile.src}
+              alt={tile.title}
               fill
-              sizes="220px"
+              sizes="(min-width: 640px) 240px, 208px"
               placeholder="blur"
-              className="object-cover transition-transform duration-700 group-hover/tile:scale-105"
+              className="object-cover transition-transform duration-700 ease-out group-hover/tile:scale-105"
             />
             <div
-              className="absolute inset-0 bg-gradient-to-t from-background/55 via-background/5 to-transparent"
+              className="absolute inset-0 bg-gradient-to-t from-background/85 via-background/15 to-transparent"
               aria-hidden="true"
             />
+            <div className="absolute inset-x-0 bottom-0 flex items-center justify-between px-3 pb-2.5">
+              <span className="text-xs font-medium tracking-tight text-foreground/90">
+                {tile.title}
+              </span>
+              <span className="rounded-full border border-border/60 bg-background/65 px-1.5 py-0.5 font-mono text-[0.6rem] text-muted-foreground backdrop-blur-sm">
+                {tile.tag}
+              </span>
+            </div>
           </div>
         ))}
       </motion.div>
@@ -191,8 +235,8 @@ function HeroBackdrop({
     >
       <div className="transit-grid absolute inset-0 opacity-60 dark:opacity-40" />
       <motion.div style={{ y: glowY }} className="absolute inset-0">
-        <div className="absolute -top-40 right-[-8%] size-[34rem] rounded-full bg-primary/10 blur-[100px] dark:bg-primary/15" />
-        <div className="absolute top-24 left-[-12%] size-[26rem] rounded-full bg-primary/5 blur-[90px] dark:bg-primary/10" />
+        <div className="absolute -top-44 right-[-6%] size-[36rem] rounded-full bg-primary/12 blur-[110px] dark:bg-primary/18" />
+        <div className="absolute top-28 left-[-10%] size-[28rem] rounded-full bg-primary/8 blur-[95px] dark:bg-primary/12" />
       </motion.div>
 
       <motion.svg
@@ -253,12 +297,20 @@ function HeroBackdrop({
 export function HeroSection() {
   const sectionRef = React.useRef<HTMLElement>(null)
   const reduce = useReducedMotion() ?? false
+  const [presetRoute, setPresetRoute] = React.useState<PresetRoute | undefined>(
+    undefined
+  )
+
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ["start start", "end start"],
   })
   const railY = useTransform(scrollYProgress, [0, 1], [0, -64])
   const glowY = useTransform(scrollYProgress, [0, 1], [0, 84])
+
+  function handleQuickRoute(origin: string, destination: string) {
+    setPresetRoute({ origin, destination, id: createRouteId() })
+  }
 
   return (
     <MotionConfig reducedMotion="user">
@@ -270,8 +322,8 @@ export function HeroSection() {
       >
         <HeroBackdrop glowY={glowY} railY={railY} />
 
-        <div className="mx-auto w-full max-w-7xl px-5 pt-10 pb-16 sm:px-8 sm:pt-14 lg:pt-20 lg:pb-24">
-          <div className="grid items-center gap-12 lg:grid-cols-[1.02fr_0.98fr] lg:gap-14 xl:gap-20">
+        <div className="mx-auto w-full max-w-7xl px-5 pt-10 pb-14 sm:px-8 sm:pt-14 lg:pt-20 lg:pb-20">
+          <div className="grid items-center gap-12 lg:grid-cols-[1.04fr_0.96fr] lg:gap-14 xl:gap-20">
             <motion.div
               variants={container}
               initial="hidden"
@@ -285,23 +337,61 @@ export function HeroSection() {
               <motion.h1
                 id="hero-title"
                 variants={rise}
-                className="mt-5 text-[clamp(2.35rem,7vw,4.5rem)] leading-[1.02] font-semibold tracking-[-0.035em] text-balance text-foreground"
+                className="mt-5 text-[clamp(2.35rem,6.5vw,4.4rem)] leading-[1.03] font-semibold tracking-[-0.035em] text-balance text-foreground"
               >
-                The whole railway, on one clear line
+                The whole railway,{" "}
+                <span className="bg-gradient-to-r from-primary via-primary/85 to-foreground bg-clip-text text-transparent">
+                  on one clear line
+                </span>
                 <span className="text-primary">.</span>
               </motion.h1>
 
               <motion.p
                 variants={rise}
-                className="mt-6 max-w-[46ch] text-base leading-relaxed text-muted-foreground sm:text-[1.0625rem]"
+                className="mt-5 max-w-[46ch] text-base leading-relaxed text-muted-foreground sm:text-[1.0625rem]"
               >
-                Search schedules, compare options and book your journey in a few
-                clear steps. Everything you need stays in one place, from
+                Search schedules, compare classes, and book your journey in a
+                few clear steps. Everything you need stays in one place, from
                 platform to platform.
               </motion.p>
 
-              <motion.div id="journey" variants={rise} className="mt-8">
+              <motion.div id="journey" variants={rise} className="mt-7">
                 <JourneySpine reduce={reduce} />
+              </motion.div>
+
+              <motion.div variants={rise} className="mt-6">
+                <div className="flex items-center gap-1.5 font-mono text-[0.65rem] font-medium tracking-[0.16em] text-muted-foreground uppercase">
+                  <SparklesIcon className="size-3 text-primary" aria-hidden="true" />
+                  Popular corridors
+                </div>
+                <div className="mt-2.5 flex flex-wrap gap-2">
+                  {popularRoutes.map((route) => {
+                    const isActive =
+                      presetRoute?.origin === route.origin &&
+                      presetRoute?.destination === route.destination
+                    return (
+                      <button
+                        key={route.label}
+                        type="button"
+                        onClick={() =>
+                          handleQuickRoute(route.origin, route.destination)
+                        }
+                        className={cn(
+                          "group inline-flex items-center gap-1 rounded-full border px-3 py-1.5 text-xs font-medium transition-all",
+                          isActive
+                            ? "border-primary/60 bg-primary/12 text-foreground shadow-xs"
+                            : "border-border/75 bg-card/60 text-muted-foreground hover:border-primary/40 hover:bg-card hover:text-foreground"
+                        )}
+                      >
+                        {route.label}
+                        <ArrowUpRightIcon
+                          className="size-3 text-primary/70 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-primary"
+                          aria-hidden="true"
+                        />
+                      </button>
+                    )
+                  })}
+                </div>
               </motion.div>
             </motion.div>
 
@@ -313,9 +403,9 @@ export function HeroSection() {
             >
               <div
                 aria-hidden="true"
-                className="absolute -inset-x-3 -top-4 bottom-6 -z-10 rounded-[1.75rem] bg-gradient-to-br from-primary/12 via-transparent to-primary/5 blur-xl"
+                className="absolute -inset-x-4 -top-5 bottom-4 -z-10 rounded-[2rem] bg-gradient-to-br from-primary/18 via-primary/5 to-transparent blur-2xl"
               />
-              <SearchCard />
+              <SearchCard presetRoute={presetRoute} />
             </motion.div>
           </div>
         </div>
@@ -324,7 +414,7 @@ export function HeroSection() {
 
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-t from-background to-transparent"
+          className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-32 bg-gradient-to-t from-background to-transparent"
         />
       </section>
     </MotionConfig>

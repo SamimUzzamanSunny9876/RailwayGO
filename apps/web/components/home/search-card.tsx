@@ -27,7 +27,13 @@ import {
 } from "../ui/select"
 import { cn } from "../../lib/utils"
 
-import cardBanner from "../../assets/images/hero-rail.png"
+import cardBanner from "../../assets/images/hero-viaduct.jpeg"
+
+export interface PresetRoute {
+  origin: string
+  destination: string
+  id: number
+}
 
 const stations = [
   { value: "dhaka", label: "Dhaka" },
@@ -76,15 +82,26 @@ function FieldLabel({
   )
 }
 
-export function SearchCard() {
-  const [origin, setOrigin] = React.useState("")
-  const [destination, setDestination] = React.useState("")
+export function SearchCard({ presetRoute }: { presetRoute?: PresetRoute }) {
+  const [origin, setOrigin] = React.useState(presetRoute?.origin ?? "")
+  const [destination, setDestination] = React.useState(
+    presetRoute?.destination ?? ""
+  )
   const [date, setDate] = React.useState<Date | undefined>(undefined)
   const [passengers, setPassengers] = React.useState("1")
   const [travelClass, setTravelClass] = React.useState("any")
   const [swapTurns, setSwapTurns] = React.useState(0)
   const [status, setStatus] = React.useState("")
+  const [prevPreset, setPrevPreset] = React.useState(presetRoute)
 
+  if (presetRoute !== prevPreset) {
+    setPrevPreset(presetRoute)
+    if (presetRoute) {
+      setOrigin(presetRoute.origin)
+      setDestination(presetRoute.destination)
+      setStatus("")
+    }
+  }
   function swapStations() {
     setOrigin(destination)
     setDestination(origin)
@@ -110,34 +127,40 @@ export function SearchCard() {
   return (
     <Card
       id="search"
-      className="relative scroll-mt-24 gap-0 overflow-hidden rounded-lg border border-border/80 bg-card p-0 py-0 shadow-[0_36px_80px_-48px_rgba(4,40,30,0.6)] ring-0 dark:shadow-black/50"
+      className="group/card relative scroll-mt-24 gap-0 overflow-hidden rounded-xl border border-border/80 bg-card p-0 py-0 shadow-[0_36px_80px_-44px_rgba(4,40,30,0.65)] ring-0 dark:shadow-black/60"
     >
-      <div className="relative h-28 overflow-hidden sm:h-32">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 z-20 h-px bg-gradient-to-r from-transparent via-primary/60 to-transparent"
+      />
+
+      <div className="relative h-36 overflow-hidden sm:h-40">
         <Image
           src={cardBanner}
-          alt=""
+          alt="Express train crossing a moonlit viaduct"
           fill
+          priority
           sizes="(min-width: 1024px) 560px, 100vw"
           placeholder="blur"
-          className="object-cover object-[60%_64%]"
+          className="object-cover object-center transition-transform duration-1000 ease-out group-hover/card:scale-[1.03]"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-card via-card/50 to-card/5"
+          className="absolute inset-0 bg-gradient-to-t from-card via-card/45 to-black/15"
         />
-        <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 px-5 pb-2.5">
-          <span className="inline-flex items-center gap-2 font-mono text-[0.68rem] font-medium tracking-[0.18em] text-foreground/85 uppercase">
+        <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 px-5 pb-3 sm:px-6">
+          <span className="inline-flex items-center gap-2 font-mono text-[0.68rem] font-medium tracking-[0.18em] text-foreground/90 uppercase">
             <TicketIcon className="size-3.5 text-primary" aria-hidden="true" />
             Find a train
           </span>
-          <span className="rounded-full border border-border/70 bg-background/70 px-2.5 py-0.5 font-mono text-[0.62rem] font-medium tracking-[0.14em] text-muted-foreground uppercase backdrop-blur">
+          <span className="rounded-full border border-border/70 bg-background/75 px-2.5 py-0.5 font-mono text-[0.62rem] font-medium tracking-[0.14em] text-muted-foreground uppercase backdrop-blur-md">
             One way
           </span>
         </div>
       </div>
 
       <form onSubmit={handleSubmit} className="p-5 sm:p-6">
-        <div className="relative rounded-md border border-input bg-background transition-[border-color,box-shadow] focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50 dark:bg-input/30">
+        <div className="relative rounded-lg border border-input bg-background transition-[border-color,box-shadow] focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50 dark:bg-input/30">
           <div className="grid sm:grid-cols-2">
             <div className="border-b border-dashed border-border/80 px-3.5 pt-2.5 pb-2 sm:border-r sm:border-b-0">
               <FieldLabel htmlFor="origin">From</FieldLabel>
@@ -163,7 +186,7 @@ export function SearchCard() {
               </Select>
             </div>
 
-            <div className="px-3.5 pt-2.5 pb-2">
+            <div className="px-3.5 pt-2.5 pb-2 sm:pl-6">
               <FieldLabel htmlFor="destination">To</FieldLabel>
               <Select
                 items={stations}
@@ -217,7 +240,7 @@ export function SearchCard() {
                 <button
                   type="button"
                   id="travel-date"
-                  className="flex h-11 w-full items-center justify-between gap-2 rounded-md border border-input bg-background px-3 text-left text-sm text-foreground transition-colors outline-none hover:border-primary/40 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 dark:bg-input/30"
+                  className="flex h-11 w-full items-center justify-between gap-2 rounded-lg border border-input bg-background px-3 text-left text-sm text-foreground transition-colors outline-none hover:border-primary/40 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 dark:bg-input/30"
                 />
               }
             >
@@ -258,7 +281,7 @@ export function SearchCard() {
               <SelectTrigger
                 id="passengers"
                 aria-label="Passengers"
-                className="h-11 w-full rounded-md px-3 text-sm"
+                className="h-11 w-full rounded-lg px-3 text-sm"
               >
                 <SelectValue />
               </SelectTrigger>
@@ -282,7 +305,7 @@ export function SearchCard() {
               <SelectTrigger
                 id="class"
                 aria-label="Travel class"
-                className="h-11 w-full rounded-md px-3 text-sm"
+                className="h-11 w-full rounded-lg px-3 text-sm"
               >
                 <SelectValue />
               </SelectTrigger>
@@ -300,7 +323,7 @@ export function SearchCard() {
         <Button
           type="submit"
           size="lg"
-          className="group relative mt-4 h-11 w-full overflow-hidden rounded-md text-sm font-semibold shadow-sm transition-transform active:translate-y-px"
+          className="group relative mt-4 h-11 w-full overflow-hidden rounded-lg text-sm font-semibold shadow-sm transition-transform active:translate-y-px"
         >
           <span
             aria-hidden="true"
