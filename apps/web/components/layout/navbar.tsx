@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import Link from "next/link"
+import { useRouter } from "next/navigation"
 import {
   AnimatePresence,
   MotionConfig,
@@ -11,14 +12,23 @@ import {
 } from "motion/react"
 import {
   ArrowRightIcon,
+  ChevronDownIcon,
+  Loader2Icon,
+  LogOutIcon,
   MenuIcon,
   MoonIcon,
   SunIcon,
   TrainFrontIcon,
+  UserIcon,
 } from "lucide-react"
 import { useTheme } from "next-themes"
+import { toast } from "sonner"
 
+import { authClient } from "../../lib/auth-client"
+import { cn } from "../../lib/utils"
 import { Button } from "../ui/button"
+import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover"
+import { Separator } from "../ui/separator"
 import {
   Sheet,
   SheetContent,
@@ -26,7 +36,6 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "../ui/sheet"
-import { cn } from "../../lib/utils"
 
 const navLinks = [
   { href: "#search", label: "Search" },
@@ -45,22 +54,96 @@ function useMounted() {
   )
 }
 
+function getInitials(name?: string | null) {
+  if (!name) return "U"
+  return name
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase() ?? "")
+    .join("")
+}
+
+function UserAvatar({
+  name,
+  image,
+  className,
+}: {
+  name?: string | null
+  image?: string | null
+  className?: string
+}) {
+  if (image) {
+    return (
+      <img
+        src={image}
+        alt={name ?? "User avatar"}
+        className={cn(
+          "size-7 shrink-0 rounded-full border border-border/80 object-cover",
+          className
+        )}
+      />
+    )
+  }
+
+  return (
+    <span
+      aria-hidden="true"
+      className={cn(
+        "flex size-7 shrink-0 items-center justify-center rounded-full bg-primary/15 font-mono text-xs font-semibold text-primary ring-1 ring-primary/25",
+        className
+      )}
+    >
+      {getInitials(name)}
+    </span>
+  )
+}
+
 export function Navbar() {
+  const router = useRouter()
   const { scrollY } = useScroll()
   const { resolvedTheme, setTheme } = useTheme()
   const mounted = useMounted()
+  const { data: session, isPending: isSessionPending } = authClient.useSession()
+
   const [scrolled, setScrolled] = React.useState(false)
   const [hoveredPath, setHoveredPath] = React.useState<string | null>(null)
   const [mobileOpen, setMobileOpen] = React.useState(false)
+  const [menuOpen, setMenuOpen] = React.useState(false)
+  const [isSigningOut, setIsSigningOut] = React.useState(false)
 
   useMotionValueEvent(scrollY, "change", (latest) => {
     setScrolled(latest > 16)
   })
 
   const isDark = resolvedTheme === "dark"
+  const user = session?.user
 
   function toggleTheme() {
     setTheme(isDark ? "light" : "dark")
+  }
+
+  async function handleSignOut() {
+    setIsSigningOut(true)
+    await authClient.signOut({
+      fetchOptions: {
+        onSuccess: () => {
+          setMenuOpen(false)
+          setMobileOpen(false)
+          toast.success("Signed out", {
+            description: "You have been signed out of RailwayGO.",
+          })
+          router.push("/sign-in")
+          router.refresh()
+        },
+        onError: (ctx) => {
+          toast.error("Sign-out failed", {
+            description: ctx.error.message ?? "Please try again.",
+          })
+          setIsSigningOut(false)
+        },
+      },
+    })
   }
 
   return (
@@ -168,29 +251,112 @@ export function Navbar() {
               )}
             </Button>
 
+            {/* Auth State (Desktop) */}
             <div className="hidden items-center gap-2 sm:flex">
-              <Link href="/sign-in">
-              <Button variant="ghost" size="sm" className="rounded-md">
-                Sign in
-              </Button>
-              </Link>
+              {isSessionPending ? (
+                <div
+                  aria-hidden="true"
+                  className="h-9 w-28 animate-pulse rounded-md bg-muted/70"
+                />
+              ) : user ? (
+                <Popover open={menuOpen} onOpenChange={setMenuOpen}>
+                  <PopoverTrigger
+                    render={
+                      <button
+                        type="button"
+                        aria-label="Open account menu"
+                        className="flex h-9 items-center gap-2 rounded-full border border-border/70 bg-background/80 pr-2.5 pl-1 text-sm font-medium text-foreground transition-colors hover:border-primary/40 hover:bg-muted/60 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+                      />
+                    }
+                  >
+                    <UserAvatar name={user.name} image={user.image} />
+                    <span className="max-w-[120px] truncate text-xs font-medium">
+                      {user.name}
+                    </span>
+                    <ChevronDownIcon
+                      className={cn(
+                        "size-3.5 text-muted-foreground transition-transform duration-200",
+                        menuOpen && "rotate-180"
+                      )}
+                      aria-hidden="true"
+                    />
+                  </PopoverTrigger>
 
-              <Link href="/sign-up">
-              <Button
-                size="sm"
-                className="group relative overflow-hidden rounded-md shadow-xs transition-transform hover:scale-[1.02] active:scale-[0.97]"
-              >
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-primary-foreground/25 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full"
-                />
-                Get started
-                <ArrowRightIcon
-                  className="ml-1 size-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
-                  aria-hidden="true"
-                />
-              </Button>
-              </Link>
+                  <PopoverContent
+                    align="end"
+                    sideOffset={8}
+                    className="w-64 rounded-xl border border-border/80 bg-card p-2 shadow-xl"
+                  >
+                    <div className="flex items-center gap-3 rounded-lg px-2.5 py-2">
+                      <UserAvatar
+                        name={user.name}
+                        image={user.image}
+                        className="size-9"
+                      />
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate text-sm font-semibold text-foreground">
+                          {user.name}
+                        </p>
+                        <p className="truncate font-mono text-[0.7rem] text-muted-foreground">
+                          {user.email}
+                        </p>
+                      </div>
+                    </div>
+
+                    <Separator className="my-1.5 bg-border/70" />
+
+                    <div className="flex flex-col gap-1">
+                      <Link
+                        href="/profile"
+                        onClick={() => setMenuOpen(false)}
+                        className="flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm font-medium text-foreground transition-colors hover:bg-muted"
+                      >
+                        <UserIcon className="size-4 text-muted-foreground" />
+                        Profile
+                      </Link>
+
+                      <button
+                        type="button"
+                        disabled={isSigningOut}
+                        onClick={handleSignOut}
+                        className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-sm font-medium text-destructive transition-colors hover:bg-destructive/10 disabled:opacity-60"
+                      >
+                        {isSigningOut ? (
+                          <Loader2Icon className="size-4 animate-spin" />
+                        ) : (
+                          <LogOutIcon className="size-4" />
+                        )}
+                        {isSigningOut ? "Signing out..." : "Sign out"}
+                      </button>
+                    </div>
+                  </PopoverContent>
+                </Popover>
+              ) : (
+                <>
+                  <Link href="/sign-in">
+                    <Button variant="ghost" size="sm" className="rounded-md">
+                      Sign in
+                    </Button>
+                  </Link>
+
+                  <Link href="/sign-up">
+                    <Button
+                      size="sm"
+                      className="group relative overflow-hidden rounded-md shadow-xs transition-transform hover:scale-[1.02] active:scale-[0.97]"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-primary-foreground/25 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full"
+                      />
+                      Get started
+                      <ArrowRightIcon
+                        className="ml-1 size-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
+                        aria-hidden="true"
+                      />
+                    </Button>
+                  </Link>
+                </>
+              )}
             </div>
 
             {/* Mobile Drawer */}
@@ -217,7 +383,25 @@ export function Navbar() {
                   </SheetTitle>
                 </SheetHeader>
 
-                <div className="mt-6 flex flex-col gap-1">
+                {user && (
+                  <div className="mt-4 flex items-center gap-3 rounded-lg border border-border/70 bg-muted/40 p-3">
+                    <UserAvatar
+                      name={user.name}
+                      image={user.image}
+                      className="size-9"
+                    />
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate text-sm font-semibold text-foreground">
+                        {user.name}
+                      </p>
+                      <p className="truncate font-mono text-[0.7rem] text-muted-foreground">
+                        {user.email}
+                      </p>
+                    </div>
+                  </div>
+                )}
+
+                <div className="mt-5 flex flex-col gap-1">
                   {navLinks.map((link, idx) => (
                     <motion.div
                       key={link.href}
@@ -257,20 +441,55 @@ export function Navbar() {
                   </Button>
                 </div>
 
-                <div className="mt-4 flex flex-col gap-2 border-t border-border/70 pt-6">
-                  <Button
-                    variant="outline"
-                    className="w-full rounded-md"
-                    onClick={() => setMobileOpen(false)}
-                  >
-                    Sign in
-                  </Button>
-                  <Button
-                    className="w-full rounded-md"
-                    onClick={() => setMobileOpen(false)}
-                  >
-                    Get started
-                  </Button>
+                <div className="mt-4 flex flex-col gap-2 border-t border-border/70 pt-5">
+                  {user ? (
+                    <>
+                      <Link
+                        href="/profile"
+                        onClick={() => setMobileOpen(false)}
+                        className="w-full"
+                      >
+                        <Button variant="outline" className="w-full rounded-md">
+                          <UserIcon className="size-4" />
+                          Profile
+                        </Button>
+                      </Link>
+                      <Button
+                        variant="destructive"
+                        disabled={isSigningOut}
+                        onClick={handleSignOut}
+                        className="w-full rounded-md"
+                      >
+                        {isSigningOut ? (
+                          <Loader2Icon className="size-4 animate-spin" />
+                        ) : (
+                          <LogOutIcon className="size-4" />
+                        )}
+                        {isSigningOut ? "Signing out..." : "Sign out"}
+                      </Button>
+                    </>
+                  ) : (
+                    <>
+                      <Link
+                        href="/sign-in"
+                        onClick={() => setMobileOpen(false)}
+                        className="w-full"
+                      >
+                        <Button variant="outline" className="w-full rounded-md">
+                          Sign in
+                        </Button>
+                      </Link>
+                      <Link
+                        href="/sign-up"
+                        onClick={() => setMobileOpen(false)}
+                        className="w-full"
+                      >
+                        <Button className="w-full rounded-md">
+                          Get started
+                        </Button>
+                      </Link>
+                    </>
+                  )}
                 </div>
               </SheetContent>
             </Sheet>
