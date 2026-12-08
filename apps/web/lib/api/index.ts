@@ -33,8 +33,46 @@ export async function apiFetch<T>(
   return (await response.json()) as T
 }
 
-export async function fetchTrains<T = unknown[]>(): Promise<T> {
+export interface TrainRecord {
+  _id: string
+  trainKey: string
+  trainNumber: string | null
+  trainName: string | null
+  operatorName: string | null
+  routeSummary: Record<string, unknown> | null
+  classConfig: Record<string, unknown>[] | null
+  scheduleSummary: Record<string, unknown> | null
+  status: string
+  createdAt: string
+  updatedAt: string
+}
+
+export interface CreateTrainInput {
+  trainNumber: string
+  trainName: string
+  operatorName?: string
+  routeSummary?: {
+    origin?: string
+    destination?: string
+  }
+  scheduleSummary?: {
+    departure?: string
+    arrival?: string
+  }
+  status?: string
+}
+
+export async function fetchTrains<T = TrainRecord[]>(): Promise<T> {
   return apiFetch<T>("/api/trains")
+}
+
+export async function createTrain(
+  data: CreateTrainInput
+): Promise<TrainRecord> {
+  return apiFetch<TrainRecord>("/api/trains", {
+    method: "POST",
+    body: JSON.stringify(data),
+  })
 }
 
 export async function fetchAvailability<T = unknown>(params?: {
