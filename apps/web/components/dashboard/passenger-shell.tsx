@@ -2,15 +2,10 @@
 
 import * as React from "react"
 import Link from "next/link"
-import {
-  MotionConfig,
-  motion,
-  useReducedMotion,
-} from "motion/react"
+import { MotionConfig } from "motion/react"
 import {
   ChevronRightIcon,
   LogOutIcon,
-  MenuIcon,
   SearchIcon,
   Settings2Icon,
   TicketIcon,
@@ -27,12 +22,11 @@ import {
 } from "@/components/ui/popover"
 import { Separator } from "@/components/ui/separator"
 import {
-  Sheet,
-  SheetContent,
-  SheetDescription,
-  SheetHeader,
-  SheetTitle,
-} from "@/components/ui/sheet"
+  Sidebar,
+  SidebarInset,
+  SidebarProvider,
+  SidebarTrigger,
+} from "@/components/ui/sidebar"
 import {
   PASSENGER_SECTIONS,
   PassengerNav,
@@ -40,6 +34,13 @@ import {
   type PassengerSection,
 } from "@/components/dashboard/passenger-nav"
 import { ThemeToggle } from "@/components/dashboard/theme-toggle"
+
+const SECTION_LABELS: Record<PassengerSection, string> = {
+  overview: "Overview",
+  bookings: "My bookings",
+  lookup: "Guest lookup",
+  profile: "Profile",
+}
 
 function useActiveSection() {
   const [active, setActive] = React.useState<PassengerSection>("overview")
@@ -194,137 +195,73 @@ function AccountMenu({
 
 export function PassengerShell({ children }: { children: React.ReactNode }) {
   const [active, setActive] = useActiveSection()
-  const [mobileOpen, setMobileOpen] = React.useState(false)
-  const [pendingSection, setPendingSection] =
-    React.useState<PassengerSection | null>(null)
   const { data: session, isPending } = authClient.useSession()
-  const reduce = useReducedMotion() ?? false
   const user = session?.user
-
-  const handleMobileNavigate = React.useCallback(
-    (section?: PassengerSection) => {
-      setMobileOpen(false)
-      if (section) setPendingSection(section)
-    },
-    []
-  )
-
-  function handleSheetOpenChangeComplete(open: boolean) {
-    if (open || !pendingSection) return
-
-    const section = pendingSection
-    setPendingSection(null)
-
-    document.getElementById(section)?.scrollIntoView({
-      behavior: reduce ? "auto" : "smooth",
-      block: "start",
-    })
-    window.history.replaceState(null, "", `#${section}`)
-  }
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-svh bg-background">
-        <div className="lg:grid lg:min-h-svh lg:grid-cols-[272px_minmax(0,1fr)]">
-          <aside className="sticky top-0 hidden h-svh border-r border-border/70 bg-card/40 lg:flex lg:flex-col">
-            <PassengerNav
-              active={active}
-              onSelect={setActive}
-              layoutId="passenger-nav-desktop"
-              user={user}
-              isPending={isPending}
-            />
-          </aside>
+      <SidebarProvider className="min-h-svh bg-background">
+        <Sidebar className="border-r border-border/70">
+          <PassengerNav
+            active={active}
+            onSelect={setActive}
+            user={user}
+            isPending={isPending}
+          />
+        </Sidebar>
 
-          <div className="flex min-w-0 flex-col">
-            <header className="sticky top-0 z-40 border-b border-border/70 bg-background/80 backdrop-blur-xl">
-              <div className="flex h-16 items-center gap-2 px-4 sm:px-6">
-                <Button
-                  type="button"
-                  variant="ghost"
-                  size="icon"
-                  aria-label="Open passenger navigation"
-                  onClick={() => setMobileOpen(true)}
-                  className="size-9 shrink-0 rounded-md border border-border/70 lg:hidden"
-                >
-                  <MenuIcon className="size-4" aria-hidden="true" />
-                </Button>
-
-                <Brand className="lg:hidden" />
-
-                <div className="hidden items-center gap-2 lg:flex">
-                  <span className="font-mono text-[0.64rem] tracking-[0.16em] text-muted-foreground uppercase">
-                    Passenger account
-                  </span>
-                  <ChevronRightIcon
-                    className="size-3.5 text-muted-foreground/70"
-                    aria-hidden="true"
-                  />
-                  <span className="text-sm font-medium text-foreground">
-                    Overview
-                  </span>
-                </div>
-
-                <div className="ml-auto flex items-center gap-2">
-                  <Link href="/#search" className="hidden sm:inline-flex">
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      className="rounded-md bg-background/70"
-                    >
-                      <SearchIcon className="size-3.5" aria-hidden="true" />
-                      Search trains
-                    </Button>
-                  </Link>
-
-                  <ThemeToggle />
-
-                  <AccountMenu user={user} isPending={isPending} />
-                </div>
-              </div>
-            </header>
-
-            <main id="main" tabIndex={-1} className="flex-1 outline-none">
-              {children}
-            </main>
-          </div>
-        </div>
-
-        <Sheet
-          open={mobileOpen}
-          onOpenChange={setMobileOpen}
-          onOpenChangeComplete={handleSheetOpenChangeComplete}
+        <SidebarInset
+          id="main"
+          tabIndex={-1}
+          className="min-w-0 bg-background outline-none"
         >
-          <SheetContent
-            side="left"
-            className="w-[300px] gap-0 border-r border-border/80 bg-card p-0 sm:max-w-[300px]"
-          >
-            <SheetHeader className="sr-only">
-              <SheetTitle>Passenger navigation</SheetTitle>
-              <SheetDescription>
-                Move between the passenger overview, bookings, guest lookup and
-                profile sections.
-              </SheetDescription>
-            </SheetHeader>
-
-            <motion.div
-              initial={reduce ? false : { x: -16, opacity: 0 }}
-              animate={{ x: 0, opacity: 1 }}
-              transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-              className="h-full"
-            >
-              <PassengerNav
-                active={active}
-                onSelect={setActive}
-                onNavigate={handleMobileNavigate}
-                layoutId="passenger-nav-mobile"
-                user={user}
-                isPending={isPending}
+          <header className="sticky top-0 z-40 border-b border-border/70 bg-background/80 backdrop-blur-xl">
+            <div className="flex h-16 items-center gap-2 px-4 sm:px-6">
+              <SidebarTrigger
+                aria-label="Open passenger navigation"
+                className="size-9 shrink-0 rounded-md border border-border/70"
               />
-            </motion.div>
-          </SheetContent>
-        </Sheet>
-      </div>
+
+              <Brand className="md:hidden" />
+
+              <div className="hidden items-center gap-2 md:flex">
+                <span className="font-mono text-[0.64rem] tracking-[0.16em] text-muted-foreground uppercase">
+                  Passenger account
+                </span>
+                <ChevronRightIcon
+                  className="size-3.5 text-muted-foreground/70"
+                  aria-hidden="true"
+                />
+                <span
+                  aria-live="polite"
+                  className="text-sm font-medium text-foreground"
+                >
+                  {SECTION_LABELS[active]}
+                </span>
+              </div>
+
+              <div className="ml-auto flex items-center gap-2">
+                <Link href="/#search" className="hidden sm:inline-flex">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    className="rounded-md bg-background/70"
+                  >
+                    <SearchIcon className="size-3.5" aria-hidden="true" />
+                    Search trains
+                  </Button>
+                </Link>
+
+                <ThemeToggle />
+
+                <AccountMenu user={user} isPending={isPending} />
+              </div>
+            </div>
+          </header>
+
+          <div className="flex-1">{children}</div>
+        </SidebarInset>
+      </SidebarProvider>
     </MotionConfig>
   )
 }

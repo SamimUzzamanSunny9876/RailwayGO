@@ -42,6 +42,7 @@ const navLinks = [
   { href: "#trains", label: "Trains" },
   { href: "#bookings", label: "My Bookings" },
   { href: "#support", label: "Support" },
+  { href: "/dashboard", label: "Dashboard" },
 ] as const
 
 const subscribe = () => () => {}

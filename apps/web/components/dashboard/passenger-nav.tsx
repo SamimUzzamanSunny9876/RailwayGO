@@ -2,7 +2,6 @@
 
 import * as React from "react"
 import Link from "next/link"
-import { motion } from "motion/react"
 import {
   ArrowRightIcon,
   KeyRoundIcon,
@@ -15,6 +14,19 @@ import {
 
 import { Brand } from "@/components/layout/brand"
 import { cn } from "@/lib/utils"
+import {
+  SidebarContent,
+  SidebarFooter,
+  SidebarGroup,
+  SidebarGroupContent,
+  SidebarGroupLabel,
+  SidebarHeader,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  SidebarSeparator,
+  useSidebar,
+} from "@/components/ui/sidebar"
 
 export const PASSENGER_SECTIONS = [
   "overview",
@@ -73,175 +85,173 @@ function NavGroup({
   label,
   items,
   active,
-  layoutId,
-  onSelect,
-  onNavigate,
+  onSectionClick,
 }: {
   label: string
   items: NavItem[]
   active: PassengerSection
-  layoutId: string
-  onSelect: (section: PassengerSection) => void
-  onNavigate?: (section?: PassengerSection) => void
+  onSectionClick: (section: PassengerSection) => void
 }) {
   return (
-    <div>
-      <p className="px-2.5 font-mono text-[0.6rem] font-medium tracking-[0.18em] text-muted-foreground uppercase">
+    <SidebarGroup>
+      <SidebarGroupLabel className="font-mono text-[0.6rem] font-medium tracking-[0.18em] text-sidebar-foreground/60 uppercase">
         {label}
-      </p>
+      </SidebarGroupLabel>
 
-      <div className="relative mt-2">
-        <span
-          aria-hidden="true"
-          className="absolute top-4 bottom-4 left-[13px] w-px bg-border/80"
-        />
-
-        <ul className="space-y-0.5">
+      <SidebarGroupContent>
+        <SidebarMenu className="gap-0.5">
           {items.map((item) => {
             const isActive = active === item.id
 
             return (
-              <li key={item.id}>
-                <a
-                  href={item.href}
+              <SidebarMenuItem key={item.id}>
+                <SidebarMenuButton
+                  render={<a href={item.href} />}
+                  isActive={isActive}
                   aria-current={isActive ? "page" : undefined}
-                  onClick={() => {
-                    onSelect(item.id)
-                    onNavigate?.(item.id)
-                  }}
+                  onClick={() => onSectionClick(item.id)}
                   className={cn(
-                    "group relative flex items-center gap-3 rounded-md py-2 pr-2.5 pl-0 text-sm transition-colors focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none",
+                    "h-9 gap-2.5 rounded-md px-2.5 font-medium",
                     isActive
-                      ? "font-medium text-foreground"
-                      : "text-muted-foreground hover:text-foreground"
+                      ? "bg-sidebar-accent text-sidebar-accent-foreground shadow-[inset_2px_0_0_var(--sidebar-primary)]"
+                      : "text-sidebar-foreground/70 hover:text-sidebar-foreground"
                   )}
                 >
-                  {isActive ? (
-                    <motion.span
-                      aria-hidden="true"
-                      layoutId={layoutId}
-                      transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                      className="absolute inset-0 -z-0 rounded-md bg-accent/70 ring-1 ring-border/60"
-                    />
-                  ) : null}
-
-                  <span
+                  <item.icon
                     className={cn(
-                      "relative z-10 flex size-7 shrink-0 items-center justify-center rounded-full border transition-colors",
-                      isActive
-                        ? "border-primary bg-primary text-primary-foreground shadow-[0_4px_12px_-6px_var(--primary)]"
-                        : "border-border bg-background text-muted-foreground group-hover:border-primary/40 group-hover:text-primary"
+                      "size-4 shrink-0",
+                      isActive ? "text-sidebar-primary" : "text-current"
                     )}
-                  >
-                    <item.icon className="size-3.5" aria-hidden="true" />
-                  </span>
-
-                  <span className="relative z-10 truncate">{item.label}</span>
+                    aria-hidden="true"
+                  />
+                  <span className="truncate">{item.label}</span>
 
                   {item.badge ? (
-                    <span className="relative z-10 ml-auto rounded-full border border-border/80 bg-background/70 px-1.5 py-0.5 font-mono text-[0.55rem] tracking-[0.1em] text-muted-foreground uppercase">
+                    <span className="ml-auto rounded-full border border-sidebar-border bg-sidebar px-1.5 py-0.5 font-mono text-[0.55rem] tracking-[0.1em] text-sidebar-foreground/60 uppercase">
                       {item.badge}
                     </span>
                   ) : null}
-                </a>
-              </li>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
             )
           })}
-        </ul>
-      </div>
-    </div>
+        </SidebarMenu>
+      </SidebarGroupContent>
+    </SidebarGroup>
   )
 }
 
 export function PassengerNav({
   active,
   onSelect,
-  onNavigate,
-  layoutId,
   user,
   isPending,
 }: {
   active: PassengerSection
   onSelect: (section: PassengerSection) => void
-  onNavigate?: (section?: PassengerSection) => void
-  layoutId: string
   user?: { name?: string | null; email?: string | null } | null
   isPending?: boolean
 }) {
-  return (
-    <div className="flex h-full min-h-0 flex-col">
-      <div className="shrink-0 px-4 pt-5 pb-4">
-        <Brand />
-        <p className="mt-3 font-mono text-[0.6rem] tracking-[0.18em] text-muted-foreground uppercase">
-          Passenger workspace
-        </p>
-      </div>
+  const { isMobile, setOpenMobile } = useSidebar()
 
-      <div className="shrink-0 px-3">
+  const handleSectionClick = React.useCallback(
+    (section: PassengerSection) => {
+      onSelect(section)
+
+      if (!isMobile) return
+
+      // Close the mobile sheet, then align the requested section once the
+      // sheet has released its scroll lock.
+      setOpenMobile(false)
+      const reduceMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches
+      window.setTimeout(() => {
+        document.getElementById(section)?.scrollIntoView({
+          behavior: reduceMotion ? "auto" : "smooth",
+          block: "start",
+        })
+      }, 240)
+    },
+    [isMobile, onSelect, setOpenMobile]
+  )
+
+  return (
+    <>
+      <SidebarHeader className="gap-3 border-b border-sidebar-border/70 p-3">
+        <div className="px-1 pt-1">
+          <Brand />
+          <p className="mt-3 font-mono text-[0.6rem] tracking-[0.18em] text-sidebar-foreground/60 uppercase">
+            Passenger workspace
+          </p>
+        </div>
+
         <div className="relative overflow-hidden rounded-lg border border-primary/20 bg-primary/[0.06] p-3.5">
           <div
             aria-hidden="true"
             className="absolute -top-8 -right-6 size-24 rounded-full border border-primary/15"
           />
-          <p className="relative text-sm font-medium text-foreground">
+          <p className="relative text-sm font-medium text-sidebar-foreground">
             Ready for the next trip?
           </p>
-          <p className="relative mt-1 text-xs leading-relaxed text-muted-foreground">
+          <p className="relative mt-1 text-xs leading-relaxed text-sidebar-foreground/70">
             Search routes and compare available journeys.
           </p>
           <Link
             href="/#search"
-            onClick={() => onNavigate?.()}
+            onClick={() => setOpenMobile(false)}
             className="relative mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-primary transition-colors hover:text-primary/80 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
           >
             Search trains
             <ArrowRightIcon className="size-3.5" aria-hidden="true" />
           </Link>
         </div>
-      </div>
+      </SidebarHeader>
 
-      <div className="min-h-0 flex-1 space-y-6 overflow-y-auto px-3 py-5">
+      <SidebarContent className="px-1 py-2">
         <NavGroup
           label="Workspace"
           items={workspaceNav}
           active={active}
-          layoutId={layoutId}
-          onSelect={onSelect}
-          onNavigate={onNavigate}
+          onSectionClick={handleSectionClick}
         />
 
         <NavGroup
           label="Account"
           items={accountNav}
           active={active}
-          layoutId={layoutId}
-          onSelect={onSelect}
-          onNavigate={onNavigate}
+          onSectionClick={handleSectionClick}
         />
 
-        <Link
-          href="/sign-out"
-          onClick={() => onNavigate?.()}
-          className="group flex items-center gap-3 rounded-md py-1.5 pr-2.5 pl-0 text-sm text-muted-foreground transition-colors hover:text-destructive focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
-        >
-          <span className="flex size-7 shrink-0 items-center justify-center rounded-full border border-border bg-background text-muted-foreground transition-colors group-hover:border-destructive/30 group-hover:text-destructive">
-            <LogOutIcon className="size-3.5" aria-hidden="true" />
-          </span>
-          Sign out
-        </Link>
-      </div>
+        <SidebarGroup className="mt-auto">
+          <SidebarMenu>
+            <SidebarMenuItem>
+              <SidebarMenuButton
+                render={<Link href="/sign-out" />}
+                onClick={() => setOpenMobile(false)}
+                className="gap-2.5 px-2.5 text-sidebar-foreground/70 hover:bg-destructive/10 hover:text-destructive"
+              >
+                <LogOutIcon className="size-4" aria-hidden="true" />
+                <span className="truncate">Sign out</span>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+          </SidebarMenu>
+        </SidebarGroup>
+      </SidebarContent>
 
-      <div className="shrink-0 border-t border-border/70 p-3">
+      <SidebarSeparator className="bg-sidebar-border/70" />
+
+      <SidebarFooter className="gap-2 p-3">
         {isPending ? (
           <div className="flex items-center gap-2.5" aria-hidden="true">
-            <span className="size-9 animate-pulse rounded-full bg-muted" />
+            <span className="size-9 animate-pulse rounded-full bg-sidebar-accent" />
             <div className="flex-1 space-y-1.5">
-              <span className="block h-2.5 w-24 animate-pulse rounded bg-muted" />
-              <span className="block h-2 w-32 animate-pulse rounded bg-muted/70" />
+              <span className="block h-2.5 w-24 animate-pulse rounded bg-sidebar-accent" />
+              <span className="block h-2 w-32 animate-pulse rounded bg-sidebar-accent/70" />
             </div>
           </div>
         ) : user ? (
-          <div className="flex items-center gap-2.5 rounded-lg border border-border/70 bg-background/70 p-2">
+          <div className="flex items-center gap-2.5 rounded-lg border border-sidebar-border/70 bg-sidebar p-2">
             <span
               aria-hidden="true"
               className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary/12 font-mono text-[0.7rem] font-semibold text-primary ring-1 ring-primary/25"
@@ -249,20 +259,22 @@ export function PassengerNav({
               {getInitials(user.name)}
             </span>
             <div className="min-w-0 flex-1">
-              <p className="truncate text-xs font-semibold text-foreground">
+              <p className="truncate text-xs font-semibold text-sidebar-foreground">
                 {user.name || "Passenger"}
               </p>
-              <p className="truncate font-mono text-[0.62rem] text-muted-foreground">
+              <p className="truncate font-mono text-[0.62rem] text-sidebar-foreground/60">
                 {user.email}
               </p>
             </div>
           </div>
         ) : (
-          <div className="rounded-lg border border-dashed border-border/80 p-2.5 text-center">
-            <p className="text-xs font-medium text-foreground">Not signed in</p>
+          <div className="rounded-lg border border-dashed border-sidebar-border p-2.5 text-center">
+            <p className="text-xs font-medium text-sidebar-foreground">
+              Not signed in
+            </p>
             <Link
               href="/sign-in"
-              onClick={() => onNavigate?.()}
+              onClick={() => setOpenMobile(false)}
               className="mt-1 inline-flex text-xs font-semibold text-primary underline-offset-4 hover:underline"
             >
               Sign in to your account
@@ -270,10 +282,10 @@ export function PassengerNav({
           </div>
         )}
 
-        <p className="mt-2.5 px-1 font-mono text-[0.55rem] tracking-[0.12em] text-muted-foreground/80 uppercase">
+        <p className="px-1 font-mono text-[0.55rem] tracking-[0.12em] text-sidebar-foreground/70 uppercase">
           Frontend preview
         </p>
-      </div>
-    </div>
+      </SidebarFooter>
+    </>
   )
 }
