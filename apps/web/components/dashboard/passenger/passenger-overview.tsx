@@ -43,13 +43,13 @@ import {
   SheetHeader,
   SheetTitle,
 } from "@/components/ui/sheet"
-import { getInitials } from "@/components/dashboard/passenger-nav"
+import { getInitials } from "@/components/dashboard/passenger/passenger-nav"
 import {
   bookingFilters,
   sampleBookings,
   type BookingFilter,
   type SampleBooking,
-} from "@/components/dashboard/bookings-data"
+} from "@/components/dashboard/passenger/bookings-data"
 
 import heroViaduct from "@/assets/images/hero-viaduct.jpeg"
 import tileSignal from "@/assets/images/tile-signal.jpeg"

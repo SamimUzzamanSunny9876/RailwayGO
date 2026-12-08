@@ -1,6 +1,6 @@
 import type { ReactNode } from "react"
 
-import { PassengerShell } from "@/components/dashboard/passenger-shell"
+import { PassengerShell } from "@/components/dashboard/passenger/passenger-shell"
 
 export default function PassengerDashboardLayout({
   children,

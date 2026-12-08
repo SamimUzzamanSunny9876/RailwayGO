@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 
-import { PassengerOverview } from "@/components/dashboard/passenger-overview"
+import { PassengerOverview } from "@/components/dashboard/passenger/passenger-overview"
 
 export const metadata: Metadata = {
   title: "Passenger overview — RailwayGO",

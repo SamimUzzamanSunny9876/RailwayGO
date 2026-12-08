@@ -1,11 +1,13 @@
-import React from 'react';
+import type { Metadata } from "next"
 
-const OperatorDashboardPage = () => {
-    return (
-        <div>
-            OperatorDashboardPage
-        </div>
-    );
-};
+import { OperatorDashboard } from "@/components/dashboard/operator/operator-dashboard"
 
-export default OperatorDashboardPage;
+export const metadata: Metadata = {
+  title: "Operator overview — RailwayGO",
+  description:
+    "Your RailwayGO operator workspace: train schedule status, passenger manifest, seat inventory and boarding checks.",
+}
+
+export default function OperatorDashboardPage() {
+  return <OperatorDashboard />
+}

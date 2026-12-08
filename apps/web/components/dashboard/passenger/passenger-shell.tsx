@@ -32,8 +32,8 @@ import {
   PassengerNav,
   getInitials,
   type PassengerSection,
-} from "@/components/dashboard/passenger-nav"
-import { ThemeToggle } from "@/components/dashboard/theme-toggle"
+} from "@/components/dashboard/passenger/passenger-nav"
+import { ThemeToggle } from "@/components/dashboard/passenger/theme-toggle"
 
 const SECTION_LABELS: Record<PassengerSection, string> = {
   overview: "Overview",
