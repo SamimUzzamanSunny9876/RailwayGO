@@ -8,6 +8,7 @@ import { toast } from "sonner";
 import {
   AlertCircleIcon,
   ArrowRightIcon,
+  CameraIcon,
   EyeIcon,
   EyeOffIcon,
   Loader2Icon,
@@ -16,6 +17,7 @@ import {
   ShieldCheckIcon,
   TrainFrontIcon,
   UserIcon,
+  XIcon,
 } from "lucide-react";
 
 import { authClient } from "@/lib/auth-client";
@@ -24,13 +26,47 @@ import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
+function resizeImageToDataUrl(file: File, maxSize = 256): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error("Failed to read image file."));
+    reader.onload = () => {
+      const img = new window.Image();
+      img.onerror = () => reject(new Error("Invalid image file."));
+      img.onload = () => {
+        const scale = Math.min(maxSize / img.width, maxSize / img.height, 1);
+        const width = Math.round(img.width * scale);
+        const height = Math.round(img.height * scale);
+
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+
+        const ctx = canvas.getContext("2d");
+        if (!ctx) {
+          reject(new Error("Could not process image."));
+          return;
+        }
+
+        ctx.drawImage(img, 0, 0, width, height);
+        resolve(canvas.toDataURL("image/jpeg", 0.85));
+      };
+      img.src = reader.result as string;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
 export default function SignUpPage() {
   const router = useRouter();
   const { data: session, isPending: isSessionPending } = authClient.useSession();
+  const fileInputRef = React.useRef<HTMLInputElement>(null);
 
   const [name, setName] = React.useState("");
   const [email, setEmail] = React.useState("");
   const [password, setPassword] = React.useState("");
+  const [image, setImage] = React.useState<string | null>(null);
+  const [isProcessingImage, setIsProcessingImage] = React.useState(false);
   const [showPassword, setShowPassword] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = React.useState(false);
@@ -40,6 +76,41 @@ export default function SignUpPage() {
       router.replace("/dashboard");
     }
   }, [session, isSessionPending, router]);
+
+  async function handleImageChange(event: React.ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0];
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+      toast.error("Please select a valid image file (PNG, JPG, WebP).");
+      return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+      toast.error("Image must be smaller than 5MB.");
+      return;
+    }
+
+    setIsProcessingImage(true);
+    try {
+      const dataUrl = await resizeImageToDataUrl(file, 256);
+      setImage(dataUrl);
+    } catch {
+      toast.error("Could not process the selected image.");
+    } finally {
+      setIsProcessingImage(false);
+      if (fileInputRef.current) {
+        fileInputRef.current.value = "";
+      }
+    }
+  }
+
+  function handleRemoveImage() {
+    setImage(null);
+    if (fileInputRef.current) {
+      fileInputRef.current.value = "";
+    }
+  }
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -65,11 +136,13 @@ export default function SignUpPage() {
       name: name.trim(),
       email: email.trim(),
       password,
+      ...(image ? { image } : {}),
       callbackURL: "/dashboard",
     });
 
     if (signUpError) {
-      const msg = signUpError.message ?? "Could not create your account. Try again.";
+      const msg =
+        signUpError.message ?? "Could not create your account. Try again.";
       setError(msg);
       toast.error("Sign-up failed", { description: msg });
       setIsSubmitting(false);
@@ -120,17 +193,26 @@ export default function SignUpPage() {
 
           <div className="journey-spine mt-8 space-y-5 text-sm">
             <div className="relative">
-              <span className="journey-spine-node -left-6 top-1" aria-hidden="true" />
-              <p className="font-medium text-foreground">Instant Passenger Access</p>
+              <span
+                className="journey-spine-node -left-6 top-1"
+                aria-hidden="true"
+              />
+              <p className="font-medium text-foreground">
+                Instant Passenger Access
+              </p>
               <p className="text-xs text-muted-foreground">
                 Every new account starts with the passenger role automatically.
               </p>
             </div>
             <div className="relative">
-              <span className="journey-spine-node -left-6 top-1" aria-hidden="true" />
+              <span
+                className="journey-spine-node -left-6 top-1"
+                aria-hidden="true"
+              />
               <p className="font-medium text-foreground">Verified Checkout</p>
               <p className="text-xs text-muted-foreground">
-                Secure SSLCommerz hand-off with server-side transaction verification.
+                Secure SSLCommerz hand-off with server-side transaction
+                verification.
               </p>
             </div>
           </div>
@@ -170,6 +252,73 @@ export default function SignUpPage() {
               </div>
 
               <form onSubmit={handleSubmit} className="space-y-4">
+                <div className="flex items-center gap-4">
+                  <div className="relative">
+                    <button
+                      type="button"
+                      onClick={() => fileInputRef.current?.click()}
+                      disabled={isSubmitting || isProcessingImage}
+                      aria-label="Upload profile picture"
+                      className="group relative flex size-16 items-center justify-center overflow-hidden rounded-full border border-dashed border-border bg-muted/50 transition-colors hover:border-primary/60 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none disabled:opacity-50"
+                    >
+                      {isProcessingImage ? (
+                        <Loader2Icon className="size-5 animate-spin text-muted-foreground" />
+                      ) : image ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img
+                          src={image}
+                          alt="Profile preview"
+                          className="size-full object-cover"
+                        />
+                      ) : (
+                        <CameraIcon className="size-5 text-muted-foreground transition-colors group-hover:text-primary" />
+                      )}
+                    </button>
+
+                    {image && !isSubmitting && (
+                      <button
+                        type="button"
+                        onClick={handleRemoveImage}
+                        aria-label="Remove profile picture"
+                        className="absolute -top-1 -right-1 flex size-5 items-center justify-center rounded-full border border-border bg-card text-muted-foreground shadow-xs transition-colors hover:border-destructive hover:text-destructive"
+                      >
+                        <XIcon className="size-3" />
+                      </button>
+                    )}
+
+                    <input
+                      ref={fileInputRef}
+                      id="profile-image"
+                      type="file"
+                      accept="image/png,image/jpeg,image/webp"
+                      onChange={handleImageChange}
+                      disabled={isSubmitting || isProcessingImage}
+                      className="sr-only"
+                    />
+                  </div>
+
+                  <div className="min-w-0 flex-1">
+                    <Label
+                      htmlFor="profile-image"
+                      className="font-mono text-[0.68rem] tracking-[0.14em] text-muted-foreground uppercase"
+                    >
+                      Profile Picture{" "}
+                      <span className="font-normal lowercase">(optional)</span>
+                    </Label>
+                    <p className="mt-1 text-xs text-muted-foreground">
+                      JPG, PNG or WebP up to 5MB.
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => fileInputRef.current?.click()}
+                      disabled={isSubmitting || isProcessingImage}
+                      className="mt-1 text-xs font-medium text-primary underline-offset-4 hover:underline disabled:opacity-50"
+                    >
+                      {image ? "Change photo" : "Upload photo"}
+                    </button>
+                  </div>
+                </div>
+
                 <div className="space-y-1.5">
                   <Label
                     htmlFor="name"
@@ -249,7 +398,9 @@ export default function SignUpPage() {
                     <button
                       type="button"
                       onClick={() => setShowPassword((prev) => !prev)}
-                      aria-label={showPassword ? "Hide password" : "Show password"}
+                      aria-label={
+                        showPassword ? "Hide password" : "Show password"
+                      }
                       className="absolute top-1/2 right-3 -translate-y-1/2 text-muted-foreground transition-colors hover:text-foreground"
                     >
                       {showPassword ? (
@@ -282,7 +433,7 @@ export default function SignUpPage() {
                   <Button
                     type="submit"
                     size="lg"
-                    disabled={isSubmitting}
+                    disabled={isSubmitting || isProcessingImage}
                     className="group mt-2 h-11 w-full rounded-md text-sm font-semibold shadow-sm"
                   >
                     {isSubmitting ? (
